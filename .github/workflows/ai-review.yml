@@ -1,0 +1,133 @@
+name: Gemini AI Code & PR Review
+
+on:
+  push:
+    branches-ignore:
+      - 'gh-pages'
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  ai-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gemini AI Review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import subprocess
+          import urllib.error
+          import urllib.request
+
+          event = os.environ["EVENT_NAME"]
+          head_sha = os.environ["HEAD_SHA"]
+          before_sha = os.environ.get("BEFORE_SHA", "")
+          base_ref = os.environ.get("BASE_REF", "")
+          pr_number = os.environ.get("PR_NUMBER", "")
+          repo = os.environ["REPO"]
+          gemini_key = os.environ["GEMINI_API_KEY"]
+          gh_token = os.environ["GITHUB_TOKEN"]
+
+          excludes = [
+              ":!*.meta", ":!*.prefab", ":!*.anim", ":!*.controller",
+              ":!*.unity", ":!*.mat", ":!*.asset", ":!*.png", ":!*.jpg",
+              ":!*.jpeg", ":!*.gif", ":!*.webp", ":!*.svg", ":!*.ico",
+              ":!*.fbx", ":!*.obj", ":!*.wav", ":!*.mp3", ":!*.ogg",
+              ":!package-lock.json", ":!yarn.lock", ":!pnpm-lock.yaml"
+          ]
+
+          if event == "pull_request" and base_ref:
+              cmd = ["git", "diff", f"origin/{base_ref}...{head_sha}", "--", "."] + excludes
+          elif before_sha and before_sha != "0" * 40:
+              cmd = ["git", "diff", before_sha, head_sha, "--", "."] + excludes
+          else:
+              cmd = ["git", "show", "--format=", head_sha, "--", "."] + excludes
+
+          diff = subprocess.check_output(cmd, text=True, errors="replace").strip()
+          if not diff:
+              print("No code changes found to review (only excluded/asset files changed).")
+              raise SystemExit(0)
+
+          max_chars = 25000
+          truncated = False
+          if len(diff) > max_chars:
+              diff = diff[:max_chars]
+              truncated = True
+
+          prompt = (
+              "You are a senior software engineer reviewing a Git diff.\n"
+              "Provide a concise, actionable code review in Markdown covering:\n"
+              "1. **Summary** of what changed\n"
+              "2. **Bugs / Logic Issues** (if any)\n"
+              "3. **Security / Performance** concerns (if any)\n"
+              "4. **Suggestions** for cleaner code\n"
+              "If everything looks good, say so briefly.\n"
+              + ("\n(Note: Diff was truncated to 25,000 characters.)\n" if truncated else "")
+              + f"\n```diff\n{diff}\n```"
+          )
+
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+          payload = json.dumps({
+              "contents": [{"parts": [{"text": prompt}]}]
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              url,
+              data=payload,
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              review_text = data["candidates"][0]["content"]["parts"][0]["text"]
+          except Exception as e:
+              print(f"Gemini API call failed: {e}")
+              raise SystemExit(1)
+
+          header = f"## 🤖 Gemini AI Review (`{head_sha[:7]}`)\n\n"
+          full_comment = header + review_text
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as f:
+                  f.write(full_comment + "\n")
+
+          if event == "pull_request" and pr_number:
+              gh_url = f"https://api.github.com/repos/{repo}/issues/{pr_number}/comments"
+          else:
+              gh_url = f"https://api.github.com/repos/{repo}/commits/{head_sha}/comments"
+
+          gh_req = urllib.request.Request(
+              gh_url,
+              data=json.dumps({"body": full_comment}).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {gh_token}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(gh_req, timeout=30) as resp:
+              print(f"Posted review comment to GitHub (status {resp.status}).")
+          EOF
