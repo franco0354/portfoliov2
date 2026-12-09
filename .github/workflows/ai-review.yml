@@ -85,7 +85,29 @@ jobs:
               + f"\n```diff\n{diff}\n```"
           )
 
-          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+          models_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={gemini_key}"
+          with urllib.request.urlopen(models_url, timeout=30) as mresp:
+              models_data = json.loads(mresp.read().decode("utf-8")).get("models", [])
+
+          candidates = [
+              m["name"] for m in models_data
+              if "generateContent" in m.get("supportedGenerationMethods", [])
+              and "gemini" in m.get("name", "").lower()
+              and not any(x in m["name"].lower() for x in ("embedding", "tts", "image", "audio", "robotics"))
+          ]
+          flash_models = [n for n in candidates if "flash" in n.lower() and "lite" not in n.lower()]
+          if "models/gemini-flash-latest" in candidates:
+              model_name = "models/gemini-flash-latest"
+          elif flash_models:
+              model_name = sorted(flash_models)[-1]
+          elif candidates:
+              model_name = sorted(candidates)[-1]
+          else:
+              print("No generateContent-capable Gemini models found for this API key.")
+              raise SystemExit(1)
+
+          print(f"Using model: {model_name}")
+          url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={gemini_key}"
           payload = json.dumps({
               "contents": [{"parts": [{"text": prompt}]}]
           }).encode("utf-8")
