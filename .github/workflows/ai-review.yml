@@ -94,12 +94,12 @@ jobs:
               m["name"] for m in models_data
               if "generateContent" in m.get("supportedGenerationMethods", [])
               and "gemini" in m.get("name", "").lower()
-              and not any(x in m["name"].lower() for x in ("embedding", "tts", "image", "audio", "robotics"))
+              and not any(x in m["name"].lower() for x in ("embedding", "tts", "image", "audio", "robotics", "omni", "live"))
           ]
           flash_models = [n for n in candidates if "flash" in n.lower() and "lite" not in n.lower()]
           lite_models = [n for n in candidates if "flash" in n.lower() and "lite" in n.lower()]
           ordered_models = []
-          for m in (["models/gemini-flash-latest"] + sorted(flash_models, reverse=True) + sorted(lite_models, reverse=True)):
+          for m in (["models/gemini-flash-latest", "models/gemini-flash-lite-latest"] + sorted(flash_models, reverse=True) + sorted(lite_models, reverse=True)):
               if m in candidates and m not in ordered_models:
                   ordered_models.append(m)
           if not ordered_models:
@@ -114,7 +114,7 @@ jobs:
 
           review_text = None
           last_error = None
-          for model_name in ordered_models[:4]:
+          for model_name in ordered_models[:6]:
               url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={gemini_key}"
               for attempt in range(2):
                   print(f"Trying model: {model_name} (attempt {attempt + 1})")
@@ -125,7 +125,7 @@ jobs:
                       method="POST",
                   )
                   try:
-                      with urllib.request.urlopen(req, timeout=60) as resp:
+                      with urllib.request.urlopen(req, timeout=90) as resp:
                           data = json.loads(resp.read().decode("utf-8"))
                       review_text = data["candidates"][0]["content"]["parts"][0]["text"]
                       break
@@ -139,7 +139,8 @@ jobs:
                   except Exception as e:
                       last_error = f"{model_name}: {e}"
                       print(f"Attempt failed: {last_error}")
-                      break
+                      time.sleep(2)
+                      continue
               if review_text:
                   break
 
