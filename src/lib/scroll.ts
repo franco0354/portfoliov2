@@ -1,41 +1,56 @@
 import type Lenis from "lenis";
-import { SMOOTH_SCROLL_OPTIONS } from "@/lib/smooth-scroll-config";
+import { ease } from "./motion";
 
-let lenisInstance: Lenis | null = null;
+const [x1, y1, x2, y2] = ease.inOut;
 
-export function setLenis(instance: Lenis | null) {
-  lenisInstance = instance;
+/** Cubic-bezier evaluator for Lenis' `easing` option (t → progress). */
+function bezier(t: number) {
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+  // Newton-Raphson: solve x(u) = t, then evaluate y(u).
+  let u = t;
+  for (let i = 0; i < 6; i++) {
+    const x = ((ax * u + bx) * u + cx) * u - t;
+    const dx = (3 * ax * u + 2 * bx) * u + cx;
+    if (Math.abs(dx) < 1e-6) break;
+    u -= x / dx;
+  }
+  return ((ay * u + by) * u + cy) * u;
 }
 
-export function getLenis() {
-  return lenisInstance;
-}
+/**
+ * Scroll to a section by id, then move focus to it so keyboard and screen
+ * reader users land where sighted users do. Updates the URL hash.
+ */
+export function scrollToId(id: string, lenis: Lenis | null, reduced: boolean) {
+  const target = document.getElementById(id);
+  if (!target) return false;
 
-function getHeaderHeight() {
-  return window.matchMedia("(min-width: 640px)").matches ? 64 : 56;
-}
-
-export function scrollToSection(href: string) {
-  const id = href.replace("#", "");
-  const element = document.getElementById(id);
-  if (!element) return;
-
-  const offset = -getHeaderHeight();
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (lenisInstance && !prefersReducedMotion) {
-    lenisInstance.scrollTo(element, {
-      offset,
-      duration: SMOOTH_SCROLL_OPTIONS.duration,
-      lerp: SMOOTH_SCROLL_OPTIONS.lerp,
-    });
+  if (lenis) {
+    lenis.scrollTo(target, { duration: 1.4, easing: bezier });
   } else {
-    element.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   }
 
-  window.history.pushState(null, "", href);
+  if (window.location.hash !== `#${id}`) {
+    window.history.pushState(null, "", `#${id}`);
+  }
+  if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
+  return true;
+}
+
+export function scrollToTop(lenis: Lenis | null, reduced: boolean) {
+  if (lenis) {
+    lenis.scrollTo(0, { duration: 1.6, easing: bezier });
+  } else {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  }
+  if (window.location.hash) {
+    window.history.pushState(null, "", window.location.pathname);
+  }
 }

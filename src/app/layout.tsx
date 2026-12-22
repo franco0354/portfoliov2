@@ -1,74 +1,116 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { ViewTransitions } from "next-view-transitions";
+import { CommandPaletteHost } from "@/components/layout/command-palette-host";
+import { Cursor } from "@/components/layout/cursor";
+import { Footer } from "@/components/layout/footer";
+import { GridOverlay } from "@/components/layout/grid-overlay";
+import { Header } from "@/components/layout/header";
+import { SkipLink } from "@/components/layout/skip-link";
+import { Providers } from "@/components/providers/providers";
+import { profile } from "@/content/profile";
+import { jsonLdScript, personJsonLd } from "@/lib/seo";
+import "@/styles/globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const display = localFont({
+  src: "../assets/fonts/GeneralSans-Variable.woff2",
+  variable: "--font-display-face",
+  weight: "200 700",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const sans = localFont({
+  src: "../assets/fonts/Geist-Latin-Variable.woff2",
+  variable: "--font-sans-face",
+  weight: "100 900",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const siteUrl = "https://francogregorio.com";
+const mono = localFont({
+  src: "../assets/fonts/GeistMono-Latin-Variable.woff2",
+  variable: "--font-mono-face",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "Menlo", "monospace"],
+});
+
+const serif = localFont({
+  src: "../assets/fonts/InstrumentSerif-Italic.woff2",
+  variable: "--font-serif-face",
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+});
+
+const title = `${profile.name}, ${profile.role}`;
 
 export const metadata: Metadata = {
-  title: "Franco Gregorio — Full-Stack Web & Mobile Developer",
-  description:
-    "Portfolio of Franco Gregorio — Full-Stack Web & Mobile Developer building multi-tenant Next.js platforms, real-time React Native apps, and BigQuery/dbt analytics pipelines.",
-  metadataBase: new URL(siteUrl),
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(profile.url),
+  title: { default: title, template: `%s · ${profile.name}` },
+  description: profile.description,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: profile.url }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Franco Gregorio — Full-Stack Web & Mobile Developer",
-    description:
-      "Full-Stack Web & Mobile Developer shipping multi-tenant Next.js platforms, real-time React Native apps, and Fivetran/BigQuery/dbt analytics pipelines.",
-    url: siteUrl,
-    siteName: "Franco Gregorio",
     type: "website",
+    url: profile.url,
+    siteName: profile.name,
+    title,
+    description: profile.positioning,
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Franco Gregorio — Full-Stack Web & Mobile Developer",
-    description:
-      "Full-Stack Web & Mobile Developer shipping multi-tenant Next.js platforms, real-time React Native apps, and modern data pipelines.",
+    title,
+    description: profile.positioning,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#0b0b0c",
+  colorScheme: "dark light",
+};
+
+/** Runs before first paint: flags JS (for progressive-enhancement styles). */
+const bootScript = `document.documentElement.classList.add('js');`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
-    >
-      <body
+    <ViewTransitions>
+      <html
+        lang="en"
+        data-theme="dark"
         suppressHydrationWarning
-        className="bg-background font-sans text-foreground antialiased selection:bg-primary/15 selection:text-primary"
+        className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-      </body>
-    </html>
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }}
+          />
+        </head>
+        <body id="top">
+          <Providers>
+            <SkipLink />
+            <Header />
+            <main id="content" tabIndex={-1} className="outline-none">
+              {children}
+            </main>
+            <Footer />
+            <Cursor />
+            <GridOverlay />
+            <CommandPaletteHost />
+          </Providers>
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }

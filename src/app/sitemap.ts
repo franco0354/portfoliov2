@@ -1,12 +1,13 @@
-import { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from "next";
+import { profile } from "@/content/profile";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://francogregorio.com',
+      url: profile.url,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: "monthly",
       priority: 1,
     },
-  ]
+  ];
 }

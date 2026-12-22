@@ -1,0 +1,489 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+
+/* Tailwind theme mapped to tokens. The default palette, shadows and radii are
+   reset so the stock Tailwind look can't leak in. */
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --radius-*: initial;
+  --breakpoint-3xl: 120rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  --text-mono: 0.75rem;
+  --text-mono--line-height: 1.4;
+  --text-mono--letter-spacing: 0.08em;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+  --text-base--line-height: 1.6;
+  --text-lead: clamp(1.25rem, 1.08rem + 0.74vw, 1.75rem);
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.015em;
+  --text-h3: clamp(1.5rem, 1.17rem + 1.48vw, 2.5rem);
+  --text-h3--line-height: 1.05;
+  --text-h3--letter-spacing: -0.025em;
+  --text-h2: clamp(2.5rem, 1.67rem + 3.7vw, 5.5rem);
+  --text-h2--line-height: 0.95;
+  --text-h2--letter-spacing: -0.035em;
+  --text-display: clamp(3rem, 9vw, 9rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.035em;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-live: var(--live);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-display-face), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: var(--font-serif-face), "Times New Roman", serif;
+
+  --spacing-section: var(--section-y);
+  --spacing-gutter: var(--gutter);
+  --spacing-margin: var(--margin);
+  --spacing-header: var(--header-h);
+}
+
+/* ── Layout utilities ─────────────────────────────────────────────── */
+
+@utility container-x {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+@utility grid-layout {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility hairline {
+  border-color: var(--line);
+}
+
+/* Underline that wipes in from the left and out to the right. Applied to the
+   text span. The parent needs the `group` class. */
+@utility link-wipe {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.15em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 500ms var(--ease-out-expo);
+  }
+
+  :where(.group):hover &::after,
+  :where(.group):focus-visible &::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: var(--header-h);
+    background: var(--bg);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ── Progressive enhancement: controls that need JS stay hidden without it ── */
+
+html:not(.js) [data-requires-js] {
+  display: none !important;
+}
+
+/* ── Grain (static tile, rasterized once) ─────────────────────────── */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* ── Lenis ────────────────────────────────────────────────────────── */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ── Custom cursor: hide the native one only when ours is active ──── */
+
+html[data-cursor="on"],
+html[data-cursor="on"] * {
+  cursor: none !important;
+}
+
+html[data-cursor="on"] :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+.cursor-root {
+  opacity: 0;
+  mix-blend-mode: difference;
+  transition: opacity 300ms var(--ease-out-expo);
+  will-change: transform;
+}
+
+.cursor-root[data-visible="true"] {
+  opacity: 1;
+}
+
+.cursor-root[data-state="label"] {
+  mix-blend-mode: normal;
+}
+
+.cursor-disc {
+  position: absolute;
+  top: -44px;
+  left: -44px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0.09);
+  transition:
+    transform 550ms var(--ease-out-expo),
+    background-color 250ms linear,
+    scale 200ms var(--ease-out-expo);
+}
+
+.cursor-root[data-state="link"] .cursor-disc {
+  transform: scale(0.42);
+}
+
+.cursor-root[data-state="label"] .cursor-disc {
+  transform: scale(1);
+  background: var(--accent);
+}
+
+.cursor-root[data-pressed="true"] .cursor-disc {
+  scale: 0.85;
+}
+
+.cursor-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  color: var(--on-accent);
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+.cursor-root[data-state="label"] .cursor-label {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+/* ── Availability pulse ───────────────────────────────────────────── */
+
+@keyframes live-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes colon-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* ── Mobile menu (popover API, works without JS) ───────────────────── */
+
+.menu-sheet {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  opacity: 0;
+  translate: 0 -2%;
+  transition:
+    opacity 400ms var(--ease-out-expo),
+    translate 600ms var(--ease-out-expo),
+    overlay 400ms allow-discrete,
+    display 400ms allow-discrete;
+}
+
+.menu-sheet:popover-open {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  .menu-sheet:popover-open {
+    opacity: 0;
+    translate: 0 -2%;
+  }
+}
+
+/* ── Footer wordmark: sized to fill the container width ────────────── */
+
+.wordmark-wrap {
+  container-type: inline-size;
+}
+
+.wordmark {
+  font-size: 14.05cqi;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  margin-left: -0.05em;
+  padding-bottom: 0.26em;
+}
+
+/* Clip only the bottom edge so letters can rise from below without the
+   negative tracking cropping their side bearings. */
+.wordmark-mask {
+  display: inline-block;
+  clip-path: inset(-50% -50% -0.3em -50%);
+}
+
+/* ── Command palette (cmdk) ───────────────────────────────────────── */
+
+.cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgb(0 0 0 / 0.5);
+  animation: cmdk-fade 300ms var(--ease-out-expo);
+}
+
+.cmdk-content {
+  position: fixed;
+  top: min(20vh, 160px);
+  left: 50%;
+  z-index: 96;
+  width: min(560px, calc(100vw - 2 * var(--margin)));
+  translate: -50% 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--fg);
+  animation: cmdk-in 400ms var(--ease-out-expo);
+}
+
+.cmdk-input {
+  flex: 1;
+  height: 52px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 0.9375rem;
+  outline: none;
+}
+
+.cmdk-input::placeholder {
+  color: var(--muted);
+}
+
+.cmdk-list {
+  max-height: min(420px, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+}
+
+.cmdk [cmdk-group-heading] {
+  padding: 12px 10px 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cmdk [cmdk-item] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  user-select: none;
+}
+
+.cmdk [cmdk-item][data-selected="true"] {
+  background: var(--line);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+@keyframes cmdk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cmdk-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+/* ── View transitions (theme swap + page navigation) ──────────────── */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-in-out-quart);
+}
+
+html[data-vt="theme"]::view-transition-old(root),
+html[data-vt="theme"]::view-transition-new(root) {
+  animation-duration: 450ms;
+}
+
+/* ── Reduced motion: opacity only, no movement ────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .menu-sheet {
+    translate: none;
+  }
+}

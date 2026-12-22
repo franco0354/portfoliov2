@@ -1,0 +1,8 @@
+.next
+.github
+node_modules
+public
+resume
+package-lock.json
+next-env.d.ts
+*.md

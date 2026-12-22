@@ -14,14 +14,10 @@ const browserCandidates = [
   "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
 ];
 
-const browserPath = browserCandidates.find((candidate) =>
-  fs.existsSync(candidate)
-);
+const browserPath = browserCandidates.find((candidate) => fs.existsSync(candidate));
 
 if (!browserPath) {
-  console.error(
-    "Could not locate Chrome or Edge executable to render the resume PDF."
-  );
+  console.error("Could not locate Chrome or Edge executable to render the resume PDF.");
   process.exit(1);
 }
 
@@ -42,10 +38,10 @@ execFileSync(
     `--print-to-pdf=${outputPdf}`,
     fileUrl,
   ],
-  { stdio: "inherit" }
+  { stdio: "inherit" },
 );
 
 const stats = fs.statSync(outputPdf);
 console.log(
-  `Generated ${outputPdf} (${stats.size.toLocaleString()} bytes) using ${path.basename(browserPath)}`
+  `Generated ${outputPdf} (${stats.size.toLocaleString()} bytes) using ${path.basename(browserPath)}`,
 );

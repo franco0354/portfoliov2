@@ -1,0 +1,78 @@
+/*
+ * Design tokens: Direction A "Signal".
+ * Every fg/bg pairing below was checked against WCAG 2.2 AA.
+ * --accent is for fills and decoration. --accent-ink is the text-safe variant.
+ */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0b0b0c;
+  --surface: #131315;
+  --fg: #ededec; /* 16.79:1 on bg */
+  --muted: #8a8a8e; /* 5.72:1 on bg · 5.40:1 on surface */
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --accent: #ff5b1f;
+  --accent-ink: #ff5b1f; /* 6.34:1 on bg */
+  --on-accent: #0b0b0c; /* 6.34:1 on accent */
+  --live: #3ddc84;
+  --grain-opacity: 0.035;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f4f3ef;
+  --surface: #eae8e2;
+  --fg: #111111; /* 17.01:1 */
+  --muted: #66666b; /* 5.14:1 on bg · 4.66:1 on surface */
+  --line: rgb(17 17 17 / 0.1);
+  --line-strong: rgb(17 17 17 / 0.2);
+  --accent: #ff5b1f;
+  --accent-ink: #b8400e; /* 5.01:1 on bg · 4.54:1 on surface */
+  --on-accent: #0b0b0c;
+  --live: #1f9d55;
+  --grain-opacity: 0.05;
+  color-scheme: light;
+}
+
+:root {
+  /* Grid */
+  --cols: 4;
+  --gutter: 16px;
+  --margin: 20px;
+  --container-max: 2000px;
+  --header-h: 64px;
+
+  /* Rhythm */
+  --section-y: clamp(96px, 12vw, 208px);
+
+  /* Motion (mirrors src/lib/motion.ts) */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 200ms;
+  --dur-reveal: 800ms;
+  --dur-hero: 1200ms;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --cols: 8;
+    --gutter: 24px;
+    --margin: 32px;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --cols: 12;
+    --gutter: 32px;
+    --margin: clamp(40px, 4vw, 80px);
+    --header-h: 72px;
+  }
+}
+
+@media (min-width: 120rem) {
+  :root {
+    --gutter: 40px;
+  }
+}
