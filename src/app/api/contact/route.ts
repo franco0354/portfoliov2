@@ -89,13 +89,13 @@ export async function POST(request: Request) {
     const clientResult = await resend.emails.send({
       from: fromEmail,
       to: email,
-      subject: "Thanks for reaching out — I received your message",
+      subject: "Thanks for reaching out — Franco Gregorio",
       html: `
         <h2>Hi ${escapeHtml(name)},</h2>
-        <p>Thanks for contacting me through my portfolio. I received your message and will get back to you within 24 hours.</p>
+        <p>Thanks for getting in touch via <a href="https://francogregorio.com">francogregorio.com</a>. I received your message and will reply within 24 hours.</p>
         <p><strong>Your message:</strong></p>
         <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
-        <p>Best regards,<br />Franco Gregorio</p>
+        <p>Best regards,<br />Franco Gregorio<br />Full-Stack Web &amp; Mobile Developer</p>
       `,
     });
 

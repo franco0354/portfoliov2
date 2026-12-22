@@ -18,6 +18,7 @@ import {
   Clock,
   Expand,
   ExternalLink,
+  FileText,
   Mail,
   MapPin,
   Menu,
@@ -37,6 +38,7 @@ import photo3 from "@/app/assets/img/image-3.jpg";
 import photo4 from "@/app/assets/img/image-4.jpg";
 import photo5 from "@/app/assets/img/image-5.jpg";
 import analyticsImg from "@/app/assets/img/analytics.png";
+import reboluzyonImg from "@/app/assets/img/reboluzyon.png";
 import pinoyCodexImg from "@/app/assets/img/PinoyCodex.png";
 import messengerImg from "@/app/assets/img/messanger.png";
 import todoListImg from "@/app/assets/img/todolist.png";
@@ -71,22 +73,40 @@ const coreSkills = [
   "React",
   "Next.js",
   "React Native",
-  "Firebase",
-  "Supabase",
   "TypeScript",
+  "Node.js",
+  "Supabase",
+  "Firebase",
+  "BigQuery",
 ];
 
 const galleryPhotos = [
-  { id: "2", src: photo2, alt: "About gallery photo 1" },
-  { id: "3", src: photo3, alt: "About gallery photo 2" },
-  { id: "4", src: photo4, alt: "About gallery photo 3" },
-  { id: "5", src: photo5, alt: "About gallery photo 4" },
+  {
+    id: "2",
+    src: photo2,
+    alt: "CCSIT IT Summit 2025 — Blitz Programming Competition Champion",
+  },
+  {
+    id: "3",
+    src: photo3,
+    alt: "ICT Technolympics 2023 — Hardware & Systems Troubleshooting",
+  },
+  {
+    id: "4",
+    src: photo4,
+    alt: "ICT Cohort — Campus Event at ICP Senior High",
+  },
+  {
+    id: "5",
+    src: photo5,
+    alt: "Collaborative Code Review & Debugging Session",
+  },
 ];
 
 const highlights = [
-  { label: "Full Stack", value: "Web development" },
-  { label: "Focus", value: "UI + backend systems" },
-  { label: "Approach", value: "Team & solo delivery" },
+  { label: "Current Role", value: "Web Developer @ Enrolla (AU · Remote)" },
+  { label: "Core Focus", value: "Web, Mobile & Data Pipelines" },
+  { label: "Academic", value: "BS Computer Science · GWA 1.50" },
 ];
 
 const philosophyPrinciples = [
@@ -94,25 +114,25 @@ const philosophyPrinciples = [
     index: "01",
     title: "Readable by default",
     description:
-      "Clear naming, small focused functions, and early returns keep logic easy to scan at a glance.",
+      "Descriptive naming, small focused functions, and early returns keep complex logic scannable for any engineer.",
   },
   {
     index: "02",
-    title: "DRY & consistent",
+    title: "Modular & consistent",
     description:
-      "Repeated patterns become reusable components, with Prettier and shared style guides keeping the codebase uniform.",
+      "Shared patterns become composable UI and data modules, with TypeScript and Prettier enforcing codebase uniformity.",
   },
   {
     index: "03",
-    title: "Comments with purpose",
+    title: "Intent over noise",
     description:
-      "When complexity appears, comments explain why—not just what—so future changes stay safe and intentional.",
+      "Code explains what happens; comments explain why—capturing trade-offs, invariants, and edge cases so refactors stay safe.",
   },
   {
     index: "04",
-    title: "Quality guardrails",
+    title: "Production guardrails",
     description:
-      "Feature-based organization, regular refactors, tests, and ESLint catch issues before they reach production.",
+      "Feature-based structure, strict linting, type safety, and iterative refactors catch regressions long before deployment.",
   },
 ];
 
@@ -150,6 +170,12 @@ const technologies: {
   { label: "Fivetran", year: 2024, category: "Backend & Data" },
   { label: "Resend", year: 2024, category: "Backend & Data" },
   { label: "Unity", year: 2024, category: "Tools" },
+  { label: "React Native", year: 2025, category: "Frontend" },
+  { label: "dbt", year: 2026, category: "Backend & Data" },
+  { label: "MySQL", year: 2023, category: "Backend & Data" },
+  { label: "REST APIs", year: 2023, category: "Backend & Data" },
+  { label: "Docker", year: 2025, category: "Tools" },
+  { label: "Webflow", year: 2024, category: "Frontend" },
 ];
 
 const projectFilters = ["All", "Next.js", "Supabase", "Firebase", "Tailwind"];
@@ -158,27 +184,39 @@ const projects = [
   {
     id: 6,
     image: analyticsImg,
-    title: "Analytics",
+    title: "Enrolla Analytics",
     description:
-      "An analytics dashboard for tracking website traffic and user behavior. Built to help businesses understand their audience and make data-driven decisions.",
+      "Multi-tenant enrollment marketing analytics platform tracking Google and Meta ad spend, leads, and campaign pacing in one place, powered by passwordless email-code auth, Supabase, Zustand, Fivetran, BigQuery, dbt, and Resend.",
     stack: [
       "Next.js",
+      "TypeScript",
       "Supabase",
       "Tailwind",
       "Zustand",
       "Fivetran",
       "BigQuery",
+      "dbt",
       "Resend",
     ],
-    link: "https://admanagerenrolla.vercel.app/",
+    link: "https://analytics.enrolla.com/",
     github: "https://github.com/akatsuki0354/analytics-dashboard",
+  },
+  {
+    id: 7,
+    image: reboluzyonImg,
+    title: "ReboluZyon",
+    description:
+      "Third-person zombie survival game built in Unity 6 featuring Wave Survival and Battle Royale modes, paired with a bilingual (FIL/EN) Next.js web showcase, interactive lore dossier, and Windows/itch.io download portal.",
+    stack: ["Unity 6", "Next.js", "TypeScript", "Tailwind"],
+    link: "https://reboluzyon.vercel.app/",
+    github: "#",
   },
   {
     id: 1,
     image: pinoyCodexImg,
-    title: "Pinoy Codex",
+    title: "Pinoy Code X",
     description:
-      "A beginner-friendly platform for learning the fundamentals of coding and programming. Built to help newcomers take their first steps into software development with clear lessons and practical examples.",
+      "Curated developer resource hub organizing UI libraries, code snippets, roadmaps, icon packs, AI tools, databases, hosting platforms, and component generators behind Email, Google, and Facebook OAuth.",
     stack: ["Next.js", "Supabase", "Tailwind"],
     link: "https://pinoycodex.vercel.app/",
     github: "#",
@@ -188,7 +226,7 @@ const projects = [
     image: messengerImg,
     title: "Messenger App",
     description:
-      "Stay connected with the people who matter through real-time messaging. Enjoy a fast, secure, and user-friendly experience designed for meaningful conversations—anytime, anywhere.",
+      "Real-time chat application with Email, Google, and Facebook authentication, live Firestore messaging, and a responsive split-panel interface built with Next.js and shadcn/ui.",
     stack: ["shadcn", "Tailwind", "Next.js", "Firebase"],
     link: "https://new-messenger-app-4yo8.vercel.app/",
     github: "https://github.com/akatsuki0354/practice_app_messenger",
@@ -198,7 +236,7 @@ const projects = [
     image: todoListImg,
     title: "Todo List",
     description:
-      "Organize your day with ease. This todo app helps you track daily tasks, set priorities, and stay productive—all in one simple, intuitive interface built for clarity and focus.",
+      "Minimal task manager supporting instant creation, completion tracking, inline editing, and deletion, backed by Firebase persistence and reusable shadcn/ui components.",
     stack: ["shadcn", "Tailwind", "Next.js", "Firebase"],
     link: "https://todo-app2-bice.vercel.app/",
     github: "https://github.com/akatsuki0354/todo-app2",
@@ -208,7 +246,7 @@ const projects = [
     image: weatherImg,
     title: "Weather",
     description:
-      "Get real-time weather updates by searching any location. Stay informed with accurate forecasts, temperature readings, and current conditions—wherever you are in the world.",
+      "Global weather dashboard powered by WeatherAPI, displaying live temperatures, daily highs and lows, sunrise and sunset schedules, wind metrics, coordinates, and lunar phases.",
     stack: ["Tailwind", "Next.js", "Firebase"],
     link: "https://franco-weather.vercel.app/",
     github: "https://github.com/akatsuki0354/weather",
@@ -216,9 +254,9 @@ const projects = [
   {
     id: 5,
     image: scannerImg,
-    title: "Scanner Mobile",
+    title: "QR-A2 Mobile Scanner",
     description:
-      "A lightweight, fast QR code scanner built for mobile. Scan and decode QR codes effortlessly on the go—ideal for everyday tasks, events, and quick access to links or information.",
+      "Lightweight Android QR scanner engineered to decode student and contact records on the fly and share results directly through native Android sharing flows with Firebase support.",
     stack: ["Firebase"],
     link: "#",
     github: "#",
@@ -226,11 +264,11 @@ const projects = [
 ];
 
 const HERO_GREETINGS = [
-  "Hi! I'm Franco!",
-  "I build web apps.",
-  "I build mobile apps.",
-  "I craft clean UIs.",
-  "Let's build together.",
+  "Hi, I'm Franco.",
+  "Full-stack web apps.",
+  "Cross-platform mobile.",
+  "Modern data pipelines.",
+  "Built to scale.",
 ];
 
 function CardCorners() {
@@ -653,17 +691,16 @@ export default function Page() {
                   />
                 </h1>
                 <p className="font-mono text-sm font-medium text-primary sm:text-base">
-                  Full Stack Web Developer
+                  Full-Stack Web &amp; Mobile Developer
                 </p>
               </div>
 
               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                I create modern web and mobile applications using React,
-                Next.js, React Native, TypeScript, Firebase, Supabase, and
-                Node.js. I also build data-driven dashboards and analytics
-                platforms with BigQuery, GA4, and Fivetran, delivering fast,
-                scalable applications with clean user experiences and reliable
-                backend systems.
+                I design and ship full-stack web apps, cross-platform mobile
+                experiences, and multi-tenant analytics platforms. From Next.js
+                and React Native interfaces to Supabase, Firebase, Fivetran,
+                BigQuery, and dbt pipelines, I focus on clean architecture, fast
+                UX, and reliable production systems.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -681,6 +718,15 @@ export default function Page() {
                   className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-all hover:border-primary/50 hover:bg-secondary active:scale-[0.98]"
                 >
                   <span>Get in touch</span>
+                </a>
+                <a
+                  href="/FrancoGregorioResume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-all hover:border-primary/50 hover:bg-secondary active:scale-[0.98]"
+                >
+                  <FileText className="size-4 text-primary" />
+                  <span>Resume</span>
                 </a>
               </div>
 
@@ -765,9 +811,8 @@ export default function Page() {
                 Who I Am
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                A closer look at the person behind the projects—my approach to
-                building, the principles I follow, and the stack I use to bring
-                products from idea to production.
+                How I approach engineering—from multi-tenant web platforms and
+                data pipelines to real-time mobile apps and maintainable code.
               </p>
             </div>
 
@@ -780,17 +825,18 @@ export default function Page() {
               >
                 <CardCorners />
                 <h3 className="mb-3 text-lg font-semibold text-foreground">
-                  Building with clarity and purpose
+                  Engineering across the full stack
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  I&apos;m a creative problem-solver and passionate web
-                  developer who loves turning ideas into interactive,
-                  user-focused experiences. I believe great design meets great
-                  function, and I aim to build websites that not only look
-                  good—but feel right to use. Alongside crafting seamless
-                  interfaces, I also enjoy building reliable and scalable
-                  back-end systems that keep everything running smoothly behind
-                  the scenes.
+                  I&apos;m a Full-Stack Web &amp; Mobile Developer focused on
+                  turning complex product and analytics requirements into fast,
+                  reliable software. Currently building multi-tenant fintech
+                  platforms and Fivetran/BigQuery/dbt data pipelines remotely
+                  for Enrolla (Australia), after shipping real-time React Native
+                  and Firestore features at SnapTrail. Grounded in a BS in
+                  Computer Science (GWA 1.50/1.00), I take ownership from
+                  architecture and interface polish through backend isolation
+                  and production performance.
                 </p>
               </div>
 
@@ -888,8 +934,8 @@ export default function Page() {
                   Technologies I Work With
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  A toolkit built across frontend, backend, and product
-                  delivery—from interface polish to data and deployment.
+                  The languages, frameworks, databases, and data-engineering
+                  tools I use to ship production software end to end.
                 </p>
               </div>
 
@@ -969,11 +1015,9 @@ export default function Page() {
                   Projects
                 </h2>
                 <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Explore a curated selection of projects that reflect my skills
-                  in design, development, and problem-solving. From full-stack
-                  web apps to mobile tools, each build showcases my commitment
-                  to creating functional, performant, and visually polished
-                  digital experiences.
+                  Selected web, mobile, and analytics builds—from multi-tenant
+                  warehouse dashboards and developer directories to real-time
+                  messaging and utility apps.
                 </p>
               </div>
 
@@ -1134,7 +1178,8 @@ export default function Page() {
                 Timeline
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Milestones across engineering roles, competitions, and academic
+                Career milestones across fintech web engineering, mobile
+                development, programming competitions, and computer science
                 foundations.
               </p>
             </div>
@@ -1156,48 +1201,49 @@ export default function Page() {
                     2026 — Enrolla
                   </h3>
                   <span className="rounded-md bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-primary">
-                    April 2026 – Present
+                    April 2026 – Present · Australia (Remote)
                   </span>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Working as a{" "}
+                  Working remotely as a{" "}
                   <strong className="font-medium text-foreground">
                     Web Developer
                   </strong>{" "}
                   at{" "}
                   <strong className="font-medium text-foreground">
                     ENROLLA
-                  </strong>
-                  , an early-stage fintech startup focused on building modern
-                  financial tools.
+                  </strong>{" "}
+                  (Australia), an early-stage fintech startup building modern
+                  financial and analytics tools.
                 </p>
                 <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
                   <li>
-                    Building and maintaining data pipelines (Ads → Fivetran →
-                    BigQuery → dbt)
+                    Engineered and maintained end-to-end analytics pipelines
+                    ingesting ad platform data through Fivetran into BigQuery
+                    and dbt for client reporting.
                   </li>
                   <li>
-                    Designing multi-tenant systems with proper data isolation
-                    and security
+                    Architected multi-tenant web application features with
+                    strict tenant-level data isolation, role-based access, and
+                    Supabase authentication.
                   </li>
                   <li>
-                    Modeling and transforming data for analytics, reporting, and
-                    business insights
+                    Modeled and transformed raw warehouse datasets into
+                    structured analytics layers powering real-time dashboards
+                    and business reporting.
                   </li>
                   <li>
-                    Developing dashboards and reporting tools using Next.js
+                    Built responsive reporting interfaces and operational
+                    dashboards in Next.js, React, TypeScript, and Tailwind CSS.
                   </li>
                   <li>
-                    Implementing secure authentication and authorization with
-                    Supabase
-                  </li>
-                  <li>
-                    Optimizing performance across frontend and backend systems
+                    Profiled and optimized frontend rendering and backend query
+                    performance across high-volume reporting views.
                   </li>
                 </ul>
               </article>
 
-              {/* 2025 — SnapTrail */}
+              {/* 2025–2026 — SnapTrail */}
               <article
                 data-aos="fade-up"
                 data-aos-delay="150"
@@ -1210,18 +1256,14 @@ export default function Page() {
                 />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-semibold text-foreground sm:text-xl">
-                    2025 — SnapTrail
+                    2025 – 2026 — SnapTrail
                   </h3>
                   <span className="rounded-md bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
-                    2025
+                    May 2025 – July 2026 · Philippines (Remote)
                   </span>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  I am currently{" "}
-                  <strong className="font-medium text-foreground">
-                    collaborating on projects
-                  </strong>{" "}
-                  at{" "}
+                  Worked remotely at{" "}
                   <a
                     href="https://snaptrail.app/"
                     target="_blank"
@@ -1230,12 +1272,12 @@ export default function Page() {
                   >
                     SnapTrail
                   </a>{" "}
-                  as a{" "}
+                  (Philippines) as a{" "}
                   <strong className="font-medium text-foreground">
-                    Full Stack App Developer
+                    Mobile Developer
                   </strong>
-                  , where I build and maintain cross-platform mobile
-                  applications using{" "}
+                  , building and maintaining cross-platform mobile applications
+                  with{" "}
                   <strong className="font-medium text-foreground">
                     React Native
                   </strong>{" "}
@@ -1251,47 +1293,46 @@ export default function Page() {
                 </h4>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
                   <li>
-                    Developed and integrated new features to improve
-                    functionality and deliver a smoother, more engaging user
-                    experience.
+                    Built real-time Firestore data synchronization and CRUD
+                    workflows supporting live content updates across
+                    cross-platform React Native apps.
                   </li>
                   <li>
-                    Debugged, optimized, and restructured codebases to improve
-                    performance, scalability, and long-term maintainability.
+                    Designed and shipped an in-app group chat feature alongside
+                    critical stability fixes to improve user engagement and
+                    session retention.
                   </li>
                   <li>
-                    Mentored and supported new hires through onboarding, code
-                    reviews, and hands-on technical guidance.
+                    Collaborated across a distributed engineering team via Git
+                    and GitHub pull requests, structured code reviews, and CI/CD
+                    release workflows.
                   </li>
                   <li>
-                    Collaborated with a distributed team using Git and GitHub
-                    for version control, pull requests, and CI/CD workflows.
-                  </li>
-                  <li>
-                    Proactively proposed and implemented efficient solutions to
-                    complex technical challenges across the product.
+                    Refactored legacy mobile components to improve runtime
+                    performance, long-term maintainability, and onboarding speed
+                    for new developers.
                   </li>
                 </ul>
 
                 <div className="mt-6 grid grid-cols-1 items-center gap-5 rounded-lg border border-border bg-background p-4 sm:grid-cols-12">
                   <div className="space-y-1.5 sm:col-span-7">
                     <p className="font-mono text-xs font-medium uppercase tracking-wider text-primary">
-                      Achievement
+                      Achievement · April 2025
                     </p>
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                      On April 3, I won the{" "}
+                      Placed 1st (Champion) in the{" "}
                       <strong className="font-medium text-foreground">
-                        Champion Blitz programming competition
+                        CCSIT IT Summit 2025 Blitz Programming Competition
                       </strong>
-                      , competing against 2nd, 3rd, and 4th-year college
-                      students and placing first—a milestone that reinforced my
-                      passion for problem-solving under pressure.
+                      , competing against 2nd, 3rd, and 4th-year CS/IT
+                      students—a milestone that sharpened my algorithmic
+                      problem-solving under pressure.
                     </p>
                   </div>
                   <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-border bg-secondary sm:col-span-5">
                     <Image
                       src={photo2}
-                      alt="Champion Blitz Competition"
+                      alt="CCSIT IT Summit 2025 — Blitz Programming Competition Champion"
                       fill
                       sizes="(max-width: 640px) 100vw, 35vw"
                       className="object-cover"
@@ -1300,7 +1341,7 @@ export default function Page() {
                 </div>
               </article>
 
-              {/* 2023 — College */}
+              {/* 2023 — Immaculate College Institution */}
               <article
                 data-aos="fade-up"
                 data-aos-delay="150"
@@ -1313,20 +1354,29 @@ export default function Page() {
                 />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-semibold text-foreground sm:text-xl">
-                    2023 — College
+                    2023 — Immaculate College Institution
                   </h3>
                   <span className="rounded-md bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
-                    2023
+                    2023 · Santa Maria, Bulacan
                   </span>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  I began my college journey pursuing a{" "}
+                  Pursued a{" "}
                   <strong className="font-medium text-foreground">
-                    Bachelor of Science in Information Systems
+                    Bachelor of Science in Computer Science
+                  </strong>{" "}
+                  (Major in Software Engineering · Minor in Data Science) at{" "}
+                  <strong className="font-medium text-foreground">
+                    Immaculate College Institution
+                  </strong>{" "}
+                  in Santa Maria, Bulacan, earning a{" "}
+                  <strong className="font-medium text-foreground">
+                    General Weighted Average (GWA) of 1.50 / 1.00
                   </strong>
-                  , where I built a strong foundation in flowcharts, programming
-                  fundamentals, and systems thinking. Over time, I expanded into
-                  web development with modern frameworks such as{" "}
+                  . Coursework covered Data Structures &amp; Algorithms,
+                  Software Engineering, Operating Systems, Database Systems, and
+                  Web &amp; Mobile Development—paired with hands-on full-stack
+                  builds in{" "}
                   <strong className="font-medium text-foreground">React</strong>
                   ,{" "}
                   <strong className="font-medium text-foreground">
@@ -1336,12 +1386,11 @@ export default function Page() {
                   <strong className="font-medium text-foreground">
                     TypeScript
                   </strong>
-                  , combining theory with hands-on projects that prepared me for
-                  real-world development work.
+                  .
                 </p>
               </article>
 
-              {/* 2022 — Research */}
+              {/* 2021 — Research */}
               <article
                 data-aos="fade-up"
                 data-aos-delay="150"
@@ -1354,33 +1403,30 @@ export default function Page() {
                 />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-semibold text-foreground sm:text-xl">
-                    2022 — Research
+                    2021 — ICT Research Award
                   </h3>
                   <span className="rounded-md bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">
-                    2021 – 2022
+                    March 2021
                   </span>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  I started learning{" "}
+                  Began learning{" "}
                   <strong className="font-medium text-foreground">
                     web development
                   </strong>{" "}
-                  in 2021. During senior high school, I deepened my skills and
-                  began building personal projects from the ground up. When our
-                  capstone research project started, I took an active role in
-                  presenting and discussing our work with faculty. Our group was
-                  recognized as{" "}
+                  in 2021 and building projects from scratch. In March 2021, I
+                  led technical walkthroughs during our senior high school
+                  capstone defense, where our group was awarded{" "}
                   <strong className="font-medium text-foreground">
                     Best in Research
                   </strong>{" "}
-                  in the ICT Strand—a proud moment that confirmed my interest in
-                  building thoughtful, well-documented solutions.
+                  in the Information and Communications Technology (ICT) Strand.
                 </p>
                 <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-border bg-secondary">
                     <Image
                       src={planing1}
-                      alt="Research Project 1"
+                      alt="ICT Capstone Research — System Architecture Planning"
                       fill
                       sizes="(max-width: 640px) 100vw, 45vw"
                       className="object-cover"
@@ -1389,7 +1435,7 @@ export default function Page() {
                   <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-border bg-secondary">
                     <Image
                       src={planing2}
-                      alt="Research Project 2"
+                      alt="ICT Capstone Research — Team Testing & Review"
                       fill
                       sizes="(max-width: 640px) 100vw, 45vw"
                       className="object-cover"
@@ -1412,10 +1458,8 @@ export default function Page() {
                 Contact
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Have a project in mind, a collaboration opportunity, or just
-                want to say hello? I&apos;d love to hear from you. I&apos;m
-                always open to connecting and exploring new opportunities in web
-                development, mobile apps, and thoughtful product design.
+                Have a role, product build, or technical collaboration in mind?
+                Reach out directly or send a note below—I reply within 24 hours.
               </p>
             </div>
 
@@ -1436,9 +1480,8 @@ export default function Page() {
                     Let&apos;s build something great together
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    Whether you have a project in mind, need a developer for
-                    your team, or simply want to connect—I&apos;d love to hear
-                    from you.
+                    Open to full-stack web, mobile, and analytics engineering
+                    opportunities—both remote teams and freelance engagements.
                   </p>
                 </div>
 
@@ -1497,14 +1540,17 @@ export default function Page() {
                         <p className="text-xs font-medium text-muted-foreground">
                           Phone
                         </p>
-                        <p className="font-medium text-foreground">
-                          +63 912 345 6789
-                        </p>
+                        <a
+                          href="tel:+639505654693"
+                          className="font-medium text-foreground transition-colors hover:text-primary"
+                        >
+                          +63 950 565 4693
+                        </a>
                       </div>
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleCopy("phone", "+63 912 345 6789")}
+                      onClick={() => handleCopy("phone", "+63 950 565 4693")}
                       aria-label="Copy phone number"
                       className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-border bg-background px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
                     >
@@ -1548,9 +1594,8 @@ export default function Page() {
                     Send a Message
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Have a question, a project idea, or a collaboration in mind?
-                    Send me a message and I&apos;ll get back to you as soon as I
-                    can.
+                    Share your goals, stack, or timeline and I&apos;ll follow up
+                    shortly.
                   </p>
                 </div>
 
@@ -1668,7 +1713,7 @@ export default function Page() {
             <p className="text-xs text-muted-foreground">
               Open to{" "}
               <span className="font-medium text-foreground">
-                Collaborations &amp; Freelance Projects
+                Full-Stack Roles &amp; Freelance Projects
               </span>
             </p>
             <div className="flex items-center gap-3">

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Franco Gregorio — Resume</title>
+    <style>
+      @page {
+        size: letter;
+        margin: 0.38in 0.48in;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        background: #ffffff;
+        color: #111827;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 9.25pt;
+        line-height: 1.32;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: #111827;
+        text-decoration: none;
+      }
+
+      .page {
+        max-width: 7.62in;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      header {
+        text-align: center;
+        margin-bottom: 7pt;
+      }
+
+      h1 {
+        font-size: 16.5pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #0f172a;
+        margin-bottom: 1.5pt;
+      }
+
+      .role-subtitle {
+        font-size: 9.5pt;
+        font-weight: 600;
+        color: #334155;
+        letter-spacing: 0.02em;
+        margin-bottom: 3pt;
+      }
+
+      .contact-line {
+        font-size: 8.6pt;
+        color: #1f2937;
+        line-height: 1.32;
+      }
+
+      .contact-line .sep {
+        margin: 0 4.5pt;
+        color: #6b7280;
+      }
+
+      /* Sections */
+      section {
+        margin-top: 6.5pt;
+        break-inside: avoid;
+      }
+
+      h2 {
+        font-size: 9.4pt;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: #0f172a;
+        border-bottom: 0.9pt solid #1f2937;
+        padding-bottom: 1.5pt;
+        margin-bottom: 4pt;
+      }
+
+      .summary-text {
+        text-align: left;
+        color: #1f2937;
+      }
+
+      /* Entries */
+      .entry {
+        margin-bottom: 5.5pt;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10pt;
+      }
+
+      .entry-title {
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .entry-org-note {
+        font-weight: 400;
+        color: #374151;
+      }
+
+      .entry-meta {
+        font-size: 8.7pt;
+        color: #1f2937;
+        white-space: nowrap;
+      }
+
+      .entry-subtitle {
+        font-style: italic;
+        color: #1f2937;
+      }
+
+      .entry-date {
+        font-size: 8.7pt;
+        font-style: italic;
+        color: #374151;
+        white-space: nowrap;
+      }
+
+      .project-stack {
+        font-weight: 400;
+        font-style: italic;
+        color: #374151;
+      }
+
+      .project-link {
+        font-size: 8.6pt;
+        color: #1f2937;
+        white-space: nowrap;
+      }
+
+      ul {
+        margin-top: 2pt;
+        padding-left: 13pt;
+      }
+
+      li {
+        margin-bottom: 1.5pt;
+        color: #1f2937;
+      }
+
+      li:last-child {
+        margin-bottom: 0;
+      }
+
+      .edu-detail {
+        margin-top: 1.5pt;
+        color: #1f2937;
+      }
+
+      .award-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10pt;
+        margin-bottom: 2pt;
+      }
+
+      .award-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .skills-list {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 0;
+      }
+
+      .skills-list li {
+        margin-bottom: 1.8pt;
+      }
+
+      .skill-label {
+        font-weight: 700;
+        color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Franco Gregorio</h1>
+        <p class="role-subtitle">Full-Stack Web &amp; Mobile Developer</p>
+        <p class="contact-line">
+          <span>Bulacan, Philippines</span>
+          <span class="sep">|</span>
+          <a href="tel:+639505654693">+63 950 565 4693</a>
+          <span class="sep">|</span>
+          <a href="mailto:francogregorio2004@gmail.com">francogregorio2004@gmail.com</a>
+        </p>
+        <p class="contact-line">
+          <a href="https://francogregorio.com">francogregorio.com</a>
+          <span class="sep">|</span>
+          <a href="https://www.linkedin.com/in/franco-gregorio-1ba17a277">linkedin.com/in/franco-gregorio-1ba17a277</a>
+          <span class="sep">|</span>
+          <a href="https://github.com/franco0354">github.com/franco0354</a>
+        </p>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p class="summary-text">
+          Full-Stack Web &amp; Mobile Developer specializing in TypeScript, React, Next.js, React Native, and modern data pipelines. Experienced in shipping multi-tenant fintech analytics platforms (Fivetran, BigQuery, dbt, Supabase) and real-time cross-platform mobile apps (Firebase/Firestore) with clean architecture and responsive UX.
+        </p>
+      </section>
+
+      <section>
+        <h2>Work Experience</h2>
+
+        <div class="entry">
+          <div class="row">
+            <span class="entry-title">
+              ENROLLA <span class="entry-org-note">(Early-Stage Fintech Startup)</span>
+            </span>
+            <span class="entry-meta">Australia · Remote</span>
+          </div>
+          <div class="row">
+            <span class="entry-subtitle">Web Developer</span>
+            <span class="entry-date">April 2026 – Present</span>
+          </div>
+          <ul>
+            <li>Engineered and maintained end-to-end analytics pipelines ingesting ad platform data via Fivetran into BigQuery and dbt for client reporting.</li>
+            <li>Architected multi-tenant web features with strict tenant-level data isolation, role-based access, and Supabase auth.</li>
+            <li>Modeled raw warehouse datasets into structured analytics layers powering real-time dashboards and client reporting.</li>
+            <li>Built responsive reporting interfaces and operational dashboards using Next.js, React, TypeScript, and Tailwind CSS.</li>
+            <li>Profiled and optimized frontend rendering and backend query performance across high-volume reporting views.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <span class="entry-title">SNAPTRAIL</span>
+            <span class="entry-meta">Philippines · Remote</span>
+          </div>
+          <div class="row">
+            <span class="entry-subtitle">Mobile Developer</span>
+            <span class="entry-date">May 2025 – July 2026</span>
+          </div>
+          <ul>
+            <li>Built real-time Firestore data synchronization and CRUD workflows supporting live content updates in React Native apps.</li>
+            <li>Designed and shipped an in-app group chat feature alongside critical stability fixes to boost engagement and retention.</li>
+            <li>Collaborated across a distributed engineering team via Git/GitHub PRs, structured code reviews, and CI/CD workflows.</li>
+            <li>Refactored legacy mobile components to improve runtime performance, maintainability, and onboarding for new hires.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+
+        <div class="entry">
+          <div class="row">
+            <span class="entry-title">
+              Enrolla Analytics
+              <span class="project-stack">| Next.js, TypeScript, Supabase, BigQuery, Fivetran, dbt, Zustand, Resend</span>
+            </span>
+            <a class="project-link" href="https://analytics.enrolla.com/">analytics.enrolla.com</a>
+          </div>
+          <ul>
+            <li>Built a multi-tenant enrollment marketing analytics platform tracking Google and Meta ad spend, leads, and campaign pacing with passwordless email-code authentication and warehouse-backed BigQuery/dbt reporting.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <span class="entry-title">
+              ReboluZyon
+              <span class="project-stack">| Unity 6, C#, Next.js, TypeScript, Tailwind CSS</span>
+            </span>
+            <a class="project-link" href="https://reboluzyon.vercel.app/">reboluzyon.vercel.app</a>
+          </div>
+          <ul>
+            <li>Developed a third-person zombie survival game in Unity 6 featuring Wave Survival and Battle Royale modes, paired with a bilingual (FIL/EN) Next.js showcase, interactive lore dossier, and direct Windows/itch.io download portal.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+
+        <div class="entry">
+          <div class="row">
+            <span class="entry-title">IMMACULATE COLLEGE INSTITUTION</span>
+            <span class="entry-meta">Santa Maria, Bulacan</span>
+          </div>
+          <div class="row">
+            <span class="entry-subtitle">BS Computer Science — Major in Software Engineering, Minor in Data Science</span>
+            <span class="entry-date">2023</span>
+          </div>
+          <p class="edu-detail">
+            <strong>General Weighted Average (GWA):</strong> 1.50 / 1.00
+          </p>
+          <p class="edu-detail">
+            <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Software Engineering, Operating Systems, Database Systems, Web &amp; Mobile Dev
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Awards &amp; Achievements</h2>
+
+        <div class="award-row">
+          <span>
+            <strong>Champion, Blitz Programming Competition (CCSIT IT Summit)</strong> — 1st place vs. 2nd–4th year CS/IT students
+          </span>
+          <span class="entry-date">April 2025</span>
+        </div>
+        <div class="award-row">
+          <span>
+            <strong>Best in Research, Information and Communications Technology (ICT)</strong> — Capstone research recognition
+          </span>
+          <span class="entry-date">March 2021</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <ul class="skills-list">
+          <li>
+            <span class="skill-label">Languages:</span>
+            TypeScript, JavaScript (ES6+), SQL, Python, HTML5, CSS3
+          </li>
+          <li>
+            <span class="skill-label">Frontend &amp; Mobile:</span>
+            React, Next.js, React Native, Tailwind CSS, Zustand, shadcn/ui, Webflow
+          </li>
+          <li>
+            <span class="skill-label">Backend &amp; Databases:</span>
+            Node.js, Supabase, Firebase (Firestore &amp; Auth), MySQL, REST APIs
+          </li>
+          <li>
+            <span class="skill-label">Data &amp; DevOps:</span>
+            Google BigQuery, Fivetran, dbt, Git, GitHub, Docker, CI/CD
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

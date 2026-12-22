@@ -18,12 +18,26 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = "https://francogregorio.com";
 
 export const metadata: Metadata = {
-  title: "Franco Gregorio — Full Stack Web Developer",
+  title: "Franco Gregorio — Full-Stack Web & Mobile Developer",
   description:
-    "Portfolio of Franco Gregorio, a Full Stack Web Developer building modern web applications, mobile apps, and data-driven dashboards.",
+    "Portfolio of Franco Gregorio — Full-Stack Web & Mobile Developer building multi-tenant Next.js platforms, real-time React Native apps, and BigQuery/dbt analytics pipelines.",
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "Franco Gregorio — Full-Stack Web & Mobile Developer",
+    description:
+      "Full-Stack Web & Mobile Developer shipping multi-tenant Next.js platforms, real-time React Native apps, and Fivetran/BigQuery/dbt analytics pipelines.",
+    url: siteUrl,
+    siteName: "Franco Gregorio",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Franco Gregorio — Full-Stack Web & Mobile Developer",
+    description:
+      "Full-Stack Web & Mobile Developer shipping multi-tenant Next.js platforms, real-time React Native apps, and modern data pipelines.",
   },
   robots: {
     index: true,
