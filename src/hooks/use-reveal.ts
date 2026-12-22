@@ -51,8 +51,14 @@ export function useReveal<T extends HTMLElement>() {
             aria: "auto",
             autoSplit: true,
             onSplit(self) {
+              // Preserve tight display leading (0.95) without clipping descenders (g, y, p).
+              self.masks.forEach((mask) => {
+                const node = mask as HTMLElement;
+                node.style.paddingBottom = "0.18em";
+                node.style.marginBottom = "-0.18em";
+              });
               return gsap.from(self.lines, {
-                yPercent: 115,
+                yPercent: 120,
                 duration: dur.reveal,
                 stagger: 0.07,
                 ease: gsapEase.out,

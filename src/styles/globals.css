@@ -369,6 +369,101 @@ html[data-custom-cursor="on"] :is(input, textarea, [contenteditable="true"]) {
   }
 }
 
+/* ── Portrait technical grid (matches hero 24px field) ────────────── */
+
+.portrait-backdrop {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--fg) 16%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 24px 24px;
+}
+
+/* ── Experience native <details> expand (zero JS) ─────────────────── */
+
+.exp-details {
+  interpolate-size: allow-keywords;
+}
+
+.exp-details > summary {
+  list-style: none;
+}
+
+.exp-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.exp-details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    block-size 550ms var(--ease-out-expo),
+    opacity 400ms var(--ease-out-expo),
+    content-visibility 550ms allow-discrete;
+}
+
+.exp-details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.exp-details .exp-plus-v {
+  transition: transform 400ms var(--ease-out-expo);
+}
+
+.exp-details[open] .exp-plus-v {
+  transform: scaleY(0);
+}
+
+/* ── Infinite CSS marquee (two rows, pauses on hover/focus) ───────── */
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee[data-reverse="true"] .marquee-track {
+  animation-direction: reverse;
+  animation-duration: 42s;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* ── Contact giant email (container-sized to prevent overflow) ────── */
+
+.contact-email-wrap {
+  container-type: inline-size;
+}
+
+.contact-email {
+  font-size: clamp(1.2rem, 5.15cqi, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
 /* ── Footer wordmark: sized to fill the container width ────────────── */
 
 .wordmark-wrap {
@@ -502,5 +597,23 @@ html[data-vt="theme"]::view-transition-new(root) {
 
   .menu-sheet {
     translate: none;
+  }
+
+  .marquee {
+    mask-image: none;
+    overflow: visible;
+    padding-inline: var(--margin);
+  }
+
+  .marquee-track {
+    animation: none !important;
+    flex-shrink: 1;
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
+  .marquee-track[aria-hidden="true"] {
+    display: none;
   }
 }
