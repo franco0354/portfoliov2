@@ -10,6 +10,7 @@ import { useUi } from "@/components/providers/ui-provider";
 import { useLenis } from "@/hooks/use-lenis";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { profile } from "@/content/profile";
+import { workItems } from "@/content/work";
 import { copyText } from "@/lib/clipboard";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
 
@@ -73,6 +74,15 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
           action: () => goToSection(s.id),
         })),
       ],
+    },
+    {
+      heading: "Case Studies",
+      items: workItems.map((item) => ({
+        label: item.title,
+        hint: item.year,
+        keywords: item.stack,
+        action: () => router.push(`/work/${item.slug}`),
+      })),
     },
     {
       heading: "Actions",

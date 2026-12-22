@@ -1,0 +1,65 @@
+<CaseSection index="01" title="Problem">
+
+Colleges running enrollment campaigns across Google Ads and Meta Ads had to reconcile spend, lead volume and monthly pacing across separate ad managers and ad-hoc spreadsheets.
+
+Each institution also required **strict tenant boundaries**: marketing staff at one college could never see another college's ad accounts, spend figures or lead counts, and account admins needed a frictionless way to grant access without managing passwords.
+
+</CaseSection>
+
+<CaseSection index="02" title="Approach">
+
+We split the system into two deliberate halves: a **warehouse-backed analytics layer** that normalizes multi-platform ad data on a schedule, and a **multi-tenant Next.js web application** that enforces tenant scoping at both authentication and query boundaries.
+
+<EnrollaPipelineDiagram />
+
+- **Ingestion & modeling:** Ad platform connectors sync Google and Meta performance tables via **Fivetran** into raw **BigQuery** schemas. **dbt** transforms raw tables into clean, tested staging and reporting marts keyed by tenant, channel and date so UI queries never run expensive ad-hoc joins across raw payloads.
+- **Authentication & isolation:** Users sign in with a **passwordless email verification code** delivered through **Resend** and backed by **Supabase Auth**. Session claims map each verified user to an authorized college tenant and role before any warehouse query executes.
+- **Dashboard state & UI:** Reporting views are built with **Next.js**, **TypeScript**, **Tailwind CSS** and **Zustand** for filter synchronization (date windows, channel splits and pacing targets), profiled to avoid unnecessary re-renders on dense reporting tables.
+
+</CaseSection>
+
+<CaseSection index="03" title="Key Decisions & Trade-offs">
+
+<DecisionList>
+  <Decision title="Pre-aggregated dbt marts over live ad-API queries" tradeoff="Freshness vs. predictability">
+    Querying Google and Meta APIs directly per page load hits rate limits and slows down multi-month pacing charts. Modeling daily and campaign-level rollups in dbt inside BigQuery gave every dashboard view predictable query plans at the trade-off of scheduled sync intervals instead of second-by-second live ticks.
+  </Decision>
+
+<Decision title="Passwordless email-code sign-in" tradeoff="Friction vs. admin control">
+  Enrollment teams turn over frequently and rarely want another password to reset. Issuing one-time
+  email codes tied to an institution's existing Enrolla team roster eliminated password support
+  tickets while keeping onboarding governed by each college's own admins.
+</Decision>
+
+  <Decision title="Server-enforced tenant scoping on every query" tradeoff="Boilerplate vs. safety">
+    Rather than trusting client-selected tenant IDs, server routes resolve tenant access from the authenticated Supabase session before building parameterized BigQuery filters. That adds an explicit authorization check per route, but closes cross-tenant data leakage by design.
+  </Decision>
+</DecisionList>
+
+</CaseSection>
+
+<CaseSection index="04" title="Results">
+
+Because Enrolla Analytics is an active employer product, client spend numbers and internal telemetry stay confidential. The outcomes shipped in production:
+
+<OutcomeList
+  items={[
+    {
+      label: "Unified cross-channel reporting",
+      detail:
+        "Consolidated Google Ads and Meta Ads spend, leads and campaign pacing into a single warehouse-backed web view for college teams.",
+    },
+    {
+      label: "Multi-tenant isolation in production",
+      detail:
+        "Shipped role-based access and tenant-scoped queries behind passwordless Supabase + Resend email-code authentication.",
+    },
+    {
+      label: "Structured analytics foundation",
+      detail:
+        "Replaced fragile raw-table lookups with modular dbt models in BigQuery, simplifying new reporting metrics and improving view responsiveness.",
+    },
+  ]}
+/>
+
+</CaseSection>

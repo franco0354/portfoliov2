@@ -1,0 +1,31 @@
+<CaseSection index="01" title="Problem">
+
+Built to explore real-time state synchronization, presence and multi-provider authentication on the web — handling live message streams cleanly across desktop split-panel layouts and narrow mobile screens.
+
+</CaseSection>
+
+<CaseSection index="02" title="Approach">
+
+- **Real-time messaging:** Connected **Next.js** directly to **Firebase Firestore** snapshot listeners so incoming messages and conversation updates render immediately without manual polling.
+- **Authentication & layout:** Implemented Email, Google and Facebook sign-in via **Firebase Auth**, gating a responsive split-panel inbox and thread interface styled with **Tailwind CSS**.
+
+</CaseSection>
+
+<CaseSection index="03" title="Results">
+
+<OutcomeList
+  items={[
+    {
+      label: "Sub-second Firestore sync",
+      detail:
+        "Delivered live message updates across connected clients using Firestore real-time subscriptions — patterns I later scaled in production React Native apps at SnapTrail.",
+    },
+    {
+      label: "Open-source reference",
+      detail:
+        "Published full source code on GitHub covering multi-provider auth and real-time chat state management.",
+    },
+  ]}
+/>
+
+</CaseSection>

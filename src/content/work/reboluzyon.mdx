@@ -1,0 +1,45 @@
+<CaseSection index="01" title="Problem">
+
+ReboluZyon started as a solo third-person zombie survival game set in a collapsed 2036 Philippine city. Shipping the Unity 6 build was only half the problem — players also needed a fast, self-hosted destination to understand the world, compare game modes and download the Windows build directly without jumping through cluttered storefront pages.
+
+</CaseSection>
+
+<CaseSection index="02" title="Approach">
+
+- **Game architecture (Unity 6 & C#):** Built modular runtime managers for `PlayerController` + `ThirdPersonCamera`, pooled undead waves (`ZombieSpawner` + `RoundManager`), rival AI combatants (`RivalSurvivorSpawner` + `BattleRoyaleHUD`), dynamic house loot spawners, 67 ambush trigger zones and an overhead `MinimapCamera` HUD.
+- **Bilingual web showcase (Next.js & TypeScript):** Built an editorial companion site at `reboluzyon.vercel.app` with instant **Filipino / English (`FIL / EN`)** switching, a classified lore dossier (_Proyekto Bigas_), visual breakdowns of Wave Survival and Battle Royale modes, and a direct Windows/itch.io download flow.
+
+</CaseSection>
+
+<CaseSection index="03" title="Key Decisions & Trade-offs">
+
+<DecisionList>
+  <Decision title="Object-pooled enemy spawning" tradeoff="Upfront memory vs. frame stability">
+    Wave Survival spawns escalating clusters of zombies across 20 map spawn points. Pooling enemies instead of calling instantiate/destroy mid-wave eliminated garbage-collection frame spikes during dense combat.
+  </Decision>
+
+  <Decision title="First-class bilingual copy (FIL / EN)" tradeoff="Authoring effort vs. identity">
+    Because the story is grounded in a Philippine setting, translating every section between natural Filipino and English kept the lore authentic for local players while remaining accessible internationally.
+  </Decision>
+</DecisionList>
+
+</CaseSection>
+
+<CaseSection index="04" title="Results">
+
+<OutcomeList
+  items={[
+    {
+      label: "Two playable survival modes",
+      detail:
+        "Shipped both Wave Survival and Battle Royale modes in Unity 6 with third-person combat, scavenging and a live tactical minimap.",
+    },
+    {
+      label: "Direct distribution portal",
+      detail:
+        "Launched the bilingual Next.js dossier and direct Windows download portal so players go from landing page to playable build in one click.",
+    },
+  ]}
+/>
+
+</CaseSection>

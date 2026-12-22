@@ -485,6 +485,31 @@ html[data-custom-cursor="on"] :is(input, textarea, [contenteditable="true"]) {
   clip-path: inset(-50% -50% -0.3em -50%);
 }
 
+/* ── Case study fullscreen lightbox (<dialog>) ────────────────────── */
+
+.lightbox-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+  z-index: 100;
+}
+
+.lightbox-dialog::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+.lightbox-dialog[open] {
+  animation: cmdk-fade 280ms var(--ease-out-expo);
+}
+
 /* ── Command palette (cmdk) ───────────────────────────────────────── */
 
 .cmdk-overlay {
