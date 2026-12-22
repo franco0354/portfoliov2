@@ -1,12 +1,12 @@
 import { Hero } from "@/components/sections/hero";
+import { SelectedWork } from "@/components/sections/work/selected-work";
 import { SectionHeader } from "@/components/ui/section-header";
 
 /*
- * Sections 02–08 are anchors with headers only for now. Each one is replaced
- * by its real implementation in Steps 4–5.
+ * Sections 03–08 are anchors with headers only for now. They get their real
+ * implementations in Step 5.
  */
-const sections = [
-  { id: "work", index: "02", label: "Selected Work", aside: "2023 — 2026" },
+const placeholders = [
   { id: "about", index: "03", label: "About" },
   { id: "experience", index: "04", label: "Experience", aside: "2025 — Now" },
   { id: "capabilities", index: "05", label: "Capabilities" },
@@ -19,7 +19,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      {sections.map((s) => (
+      <SelectedWork />
+      {placeholders.map((s) => (
         <section
           key={s.id}
           id={s.id}

@@ -191,6 +191,22 @@ html:not(.js) [data-requires-js] {
   display: none !important;
 }
 
+/* Without JS, the carousel degrades to a native horizontal scroll-snap rail
+   aligned to the container grid from 360px to 2560px. With JS, Embla's custom
+   align function owns the exact grid-aligned offset on every slide. */
+html:not(.js) .work-track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(
+    var(--margin),
+    calc((100% - var(--container-max)) / 2 + var(--margin))
+  );
+}
+
+html:not(.js) .work-track-inner {
+  padding-inline: max(var(--margin), calc((100% - var(--container-max)) / 2 + var(--margin)));
+}
+
 /* ── Grain (static tile, rasterized once) ─────────────────────────── */
 
 body::after {
