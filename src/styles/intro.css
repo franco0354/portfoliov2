@@ -1,0 +1,248 @@
+/*
+ * Intro + hero reveal. CSS only, starting at first paint, so nothing waits on
+ * hydration (protects LCP) and it all works with JS disabled.
+ * html[data-intro] is set by the boot script on the first desktop visit per session.
+ */
+
+:root {
+  --hero-delay: 120ms;
+}
+
+html[data-intro] {
+  --hero-delay: 1500ms;
+}
+
+/* ── Preloader ─────────────────────────────────────────────────────── */
+
+.preloader {
+  display: none;
+}
+
+html[data-intro] .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) / 2 - 0.5rem) var(--margin) var(--margin);
+  background: var(--bg);
+  color: var(--fg);
+  clip-path: inset(0 0 0 0);
+  pointer-events: none;
+  animation: curtain-up 900ms var(--ease-in-out-quart) 1100ms forwards;
+}
+
+.pre-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.pre-strip {
+  display: flex;
+  flex-direction: column;
+}
+
+.pre-strip > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.pre-roll-h {
+  animation: roll-1 1000ms steps(1, end) 80ms forwards;
+}
+
+.pre-roll-t {
+  animation: roll-10 1000ms steps(10, end) 80ms forwards;
+}
+
+.pre-roll-o {
+  animation: roll-10 100ms steps(10, end) 80ms 10 forwards;
+}
+
+.pre-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: bar-fill 1000ms linear 80ms forwards;
+}
+
+@keyframes roll-1 {
+  to {
+    transform: translateY(-1em);
+  }
+}
+
+@keyframes roll-10 {
+  to {
+    transform: translateY(-10em);
+  }
+}
+
+@keyframes bar-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes curtain-up {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+/* ── Hero headline ─────────────────────────────────────────────────── */
+
+/* Each line is its own mask. The clip extends past the line box so
+   descenders and the serif italic aren't cropped once revealed. The offset
+   (--o) is measured in grid columns. */
+.hero-line {
+  display: block;
+  padding-left: calc((100% + var(--gutter)) / var(--cols) * var(--o, 0));
+  clip-path: inset(-0.25em -0.5em -0.3em -0.5em);
+}
+
+@media (min-width: 40rem) {
+  .hero-line {
+    white-space: nowrap;
+  }
+}
+
+.hero-line > span {
+  display: block;
+  animation: hero-line-in var(--dur-hero) var(--ease-out-expo) both;
+  animation-delay: calc(var(--hero-delay) + var(--i, 0) * 80ms);
+}
+
+.hero-meta {
+  animation: hero-fade-up 900ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--hero-delay) + 550ms);
+}
+
+/* The full stop is a literal pixel: the hero's one accent mark. */
+.pixel-dot {
+  display: inline-block;
+  width: 0.13em;
+  height: 0.13em;
+  margin-left: 0.05em;
+  background: var(--accent);
+  animation: pixel-in 500ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--hero-delay) + 1150ms);
+}
+
+/* Scroll cue: a segment travelling down a hairline. */
+.scroll-cue {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: translateY(-100%);
+  animation: cue 2.4s var(--ease-in-out-quart) infinite;
+  animation-delay: calc(var(--hero-delay) + 1600ms);
+}
+
+/* Poster for the WebGL field: same spacing and dot size, faded at the edges.
+   It's hidden once the shader has drawn its first frame. */
+.hero-field {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--fg) calc(var(--field-alpha) * 100%), transparent) 0.95px,
+    transparent 1.5px
+  );
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 72%, transparent 100%);
+  opacity: 0;
+  animation: hero-fade 1600ms var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--hero-delay) + 700ms);
+}
+
+.hero-field canvas {
+  opacity: 0;
+  transition: opacity 600ms linear;
+}
+
+.hero-field[data-live] {
+  background-image: none;
+}
+
+.hero-field[data-live] canvas {
+  opacity: 1;
+}
+
+@keyframes hero-line-in {
+  from {
+    transform: translate3d(0, 130%, 0);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@keyframes hero-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pixel-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes opacity-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: no preloader, opacity only. These selectors outrank the
+   global * reset, so the fades keep a perceptible duration. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] .preloader {
+    display: none;
+  }
+
+  .hero-line > span,
+  .hero-meta,
+  .pixel-dot {
+    animation-name: opacity-in !important;
+    animation-duration: 500ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  .scroll-cue::after {
+    animation: none !important;
+    transform: none;
+    opacity: 0.4;
+  }
+}

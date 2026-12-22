@@ -6,6 +6,7 @@ import { Cursor } from "@/components/layout/cursor";
 import { Footer } from "@/components/layout/footer";
 import { GridOverlay } from "@/components/layout/grid-overlay";
 import { Header } from "@/components/layout/header";
+import { Preloader } from "@/components/layout/preloader";
 import { SkipLink } from "@/components/layout/skip-link";
 import { Providers } from "@/components/providers/providers";
 import { profile } from "@/content/profile";
@@ -78,8 +79,10 @@ export const viewport: Viewport = {
   colorScheme: "dark light",
 };
 
-/** Runs before first paint: flags JS (for progressive-enhancement styles). */
-const bootScript = `document.documentElement.classList.add('js');`;
+/** Runs before first paint. Flags JS (for progressive-enhancement styles) and
+ *  decides whether to play the intro: desktop + fine pointer + no reduced
+ *  motion + first visit this session. */
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var ok=matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;if(ok&&!sessionStorage.getItem('fg:intro')){d.setAttribute('data-intro','');sessionStorage.setItem('fg:intro','1');}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -100,6 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body id="top">
           <Providers>
             <SkipLink />
+            <Preloader />
             <Header />
             <main id="content" tabIndex={-1} className="outline-none">
               {children}

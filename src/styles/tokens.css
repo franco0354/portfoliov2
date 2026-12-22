@@ -17,6 +17,7 @@
   --on-accent: #0b0b0c; /* 6.34:1 on accent */
   --live: #3ddc84;
   --grain-opacity: 0.035;
+  --field-alpha: 0.14;
   color-scheme: dark;
 }
 
@@ -32,6 +33,7 @@
   --on-accent: #0b0b0c;
   --live: #1f9d55;
   --grain-opacity: 0.05;
+  --field-alpha: 0.34;
   color-scheme: light;
 }
 

@@ -24,7 +24,7 @@ export function Cursor() {
   const labelRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    document.documentElement.dataset.cursor = active ? "on" : "off";
+    document.documentElement.dataset.customCursor = active ? "on" : "off";
     if (!active) return;
 
     const root = rootRef.current;

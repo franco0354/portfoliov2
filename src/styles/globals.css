@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./intro.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
@@ -224,12 +225,12 @@ html.lenis body {
 
 /* ── Custom cursor: hide the native one only when ours is active ──── */
 
-html[data-cursor="on"],
-html[data-cursor="on"] * {
+html[data-custom-cursor="on"],
+html[data-custom-cursor="on"] * {
   cursor: none !important;
 }
 
-html[data-cursor="on"] :is(input, textarea, [contenteditable="true"]) {
+html[data-custom-cursor="on"] :is(input, textarea, [contenteditable="true"]) {
   cursor: text !important;
 }
 

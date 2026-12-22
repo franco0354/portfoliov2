@@ -53,16 +53,16 @@ export function Header() {
           {profile.name}
         </NavLink>
 
-        <div className="hidden items-center gap-8 lg:col-span-5 lg:col-start-4 lg:flex">
+        <div className="hidden items-center gap-6 lg:col-span-4 lg:col-start-4 lg:flex xl:col-span-5">
           <Availability />
           <LocalTime className="hidden xl:block" />
         </div>
 
         <nav
           aria-label="Primary"
-          className="hidden sm:col-span-4 sm:col-start-4 sm:flex lg:col-span-3 lg:col-start-9"
+          className="hidden sm:col-span-4 sm:col-start-4 sm:flex lg:col-span-3 lg:col-start-8 xl:col-start-9"
         >
-          <ul className="flex items-center gap-6 lg:gap-8">
+          <ul className="flex items-center gap-6 xl:gap-8">
             {nav.map((item) => (
               <li key={item.href}>
                 <NavLink
@@ -79,7 +79,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="col-span-1 col-start-4 flex items-center justify-end gap-1 sm:col-start-8 lg:col-start-12">
+        <div className="col-span-1 col-start-4 flex items-center justify-end gap-1 sm:col-start-8 lg:col-span-2 lg:col-start-11 xl:col-span-1 xl:col-start-12">
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
