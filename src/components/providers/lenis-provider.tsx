@@ -1,8 +1,9 @@
 "use client";
 
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { createContext, useEffect, useRef, useState } from "react";
+import { FINE_POINTER, useMediaQuery } from "@/hooks/use-media-query";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { onGsapReady } from "@/lib/gsap";
 import { lenisOptions } from "@/lib/motion";
@@ -10,30 +11,39 @@ import { lenisOptions } from "@/lib/motion";
 export const LenisContext = createContext<Lenis | null>(null);
 
 /**
- * Smooth scroll. Skipped entirely under prefers-reduced-motion (native scroll).
- * Once GSAP loads, ScrollTrigger is synced to Lenis.
+ * Smooth scroll for fine-pointer devices only (`syncTouch` is false, so touch
+ * devices always use native scrolling and never pay Lenis' bundle or rAF cost).
+ * Loaded lazily after hydration and disabled under prefers-reduced-motion.
  */
 export function LenisProvider({ children }: { children: React.ReactNode }) {
+  const fine = useMediaQuery(FINE_POINTER);
   const reduced = useReducedMotion();
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const pathname = usePathname();
   const firstPath = useRef(true);
 
   useEffect(() => {
-    if (reduced) return;
-    const instance = new Lenis({ ...lenisOptions, autoRaf: true });
-    setLenis(instance);
-    onGsapReady(({ ScrollTrigger }) => {
-      instance.on("scroll", ScrollTrigger.update);
+    if (!fine || reduced) return;
+
+    let cancelled = false;
+    let instance: Lenis | null = null;
+
+    void import("lenis").then(({ default: LenisCtor }) => {
+      if (cancelled) return;
+      instance = new LenisCtor({ ...lenisOptions, autoRaf: true });
+      setLenis(instance);
+      onGsapReady(({ ScrollTrigger }) => {
+        instance?.on("scroll", ScrollTrigger.update);
+      });
     });
+
     return () => {
-      instance.destroy();
+      cancelled = true;
+      instance?.destroy();
       setLenis(null);
     };
-  }, [reduced]);
+  }, [fine, reduced]);
 
-  // After a client navigation, reset Lenis' internal target so it doesn't
-  // animate from the previous page's scroll position.
   useEffect(() => {
     if (firstPath.current) {
       firstPath.current = false;

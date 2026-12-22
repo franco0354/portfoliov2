@@ -103,6 +103,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               alt={item.coverAlt}
               fill
               priority
+              fetchPriority="high"
               placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 92vw"
               className="object-cover object-top"

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { loadGsap } from "@/lib/gsap";
+import { loadGsap, waitForScrollIntent } from "@/lib/gsap";
 
 /**
  * Giant footer wordmark. Letters rise out of individual masks, scrubbed to the
@@ -19,27 +19,30 @@ export function Wordmark({ text }: { text: string }) {
     let cancelled = false;
     let revert: (() => void) | undefined;
 
-    void loadGsap().then(({ gsap }) => {
-      if (cancelled) return;
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          "[data-letter]",
-          { yPercent: 150 },
-          {
-            yPercent: 0,
-            ease: "none",
-            stagger: 0.035,
-            scrollTrigger: {
-              trigger: root,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: 0.8,
+    void waitForScrollIntent()
+      .then(() => (cancelled ? null : loadGsap()))
+      .then((bundle) => {
+        if (cancelled || !bundle) return;
+        const { gsap } = bundle;
+        const ctx = gsap.context(() => {
+          gsap.fromTo(
+            "[data-letter]",
+            { yPercent: 150 },
+            {
+              yPercent: 0,
+              ease: "none",
+              stagger: 0.035,
+              scrollTrigger: {
+                trigger: root,
+                start: "top bottom",
+                end: "bottom bottom",
+                scrub: 0.8,
+              },
             },
-          },
-        );
-      }, root);
-      revert = () => ctx.revert();
-    });
+          );
+        }, root);
+        revert = () => ctx.revert();
+      });
 
     return () => {
       cancelled = true;

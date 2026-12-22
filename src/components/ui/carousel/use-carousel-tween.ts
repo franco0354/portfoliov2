@@ -42,6 +42,7 @@ export function useCarouselTween(
 
       slides.forEach((slide, index) => {
         const card = slide.querySelector<HTMLElement>("[data-slide-card]");
+        const frame = slide.querySelector<HTMLElement>("[data-slide-media]");
         const media = slide.querySelector<HTMLElement>("[data-slide-parallax]");
         const snap = snaps[index] ?? 0;
         const diff = snap - progress;
@@ -50,12 +51,20 @@ export function useCarouselTween(
         if (card) {
           if (reduced) {
             card.style.transform = "";
-            card.style.opacity = "";
           } else {
             const scale = clamp(1 - abs * 0.22, minScale, 1);
-            const opacity = clamp(1 - abs * 1.35, minOpacity, 1);
             card.style.transform = `scale(${scale.toFixed(4)})`;
-            card.style.opacity = opacity.toFixed(4);
+          }
+        }
+
+        // Dim only the image frame on non-active slides so text metadata keeps
+        // full WCAG 2.2 AA contrast at all times.
+        if (frame) {
+          if (reduced) {
+            frame.style.opacity = "";
+          } else {
+            const opacity = clamp(1 - abs * 1.25, minOpacity, 1);
+            frame.style.opacity = opacity.toFixed(4);
           }
         }
 

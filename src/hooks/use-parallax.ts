@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { loadGsap } from "@/lib/gsap";
+import { loadGsap, waitForScrollIntent } from "@/lib/gsap";
 
 type Options = {
   /** Travel in percent of element height (-amount to +amount). 7% ≈ 0.88x scroll speed. */
@@ -26,26 +26,29 @@ export function useParallax<T extends HTMLElement>({ amount = 7 }: Options = {})
     let cancelled = false;
     let revert: (() => void) | undefined;
 
-    void loadGsap().then(({ gsap }) => {
-      if (cancelled) return;
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          target,
-          { yPercent: -amount },
-          {
-            yPercent: amount,
-            ease: "none",
-            scrollTrigger: {
-              trigger,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
+    void waitForScrollIntent()
+      .then(() => (cancelled ? null : loadGsap()))
+      .then((bundle) => {
+        if (cancelled || !bundle) return;
+        const { gsap } = bundle;
+        const ctx = gsap.context(() => {
+          gsap.fromTo(
+            target,
+            { yPercent: -amount },
+            {
+              yPercent: amount,
+              ease: "none",
+              scrollTrigger: {
+                trigger,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
             },
-          },
-        );
-      }, trigger);
-      revert = () => ctx.revert();
-    });
+          );
+        }, trigger);
+        revert = () => ctx.revert();
+      });
 
     return () => {
       cancelled = true;

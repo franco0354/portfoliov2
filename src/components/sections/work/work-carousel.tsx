@@ -151,11 +151,12 @@ export function WorkCarousel({ items }: Props) {
                   <NavLink
                     href={`/work/${item.slug}`}
                     draggable={false}
+                    data-slide-media
                     onClick={(e) => {
                       if (moved.current) e.preventDefault();
                     }}
                     aria-label={`Read ${item.title} case study`}
-                    className="group block overflow-hidden rounded-md border border-line bg-surface transition-colors duration-300 hover:border-line-strong"
+                    className="group block overflow-hidden rounded-md border border-line bg-surface transition-colors duration-300 will-change-[opacity] hover:border-line-strong"
                   >
                     <ParallaxFrame
                       amount={3.5}

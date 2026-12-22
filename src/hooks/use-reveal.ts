@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { loadGsap } from "@/lib/gsap";
+import { loadGsap, waitForScrollIntent } from "@/lib/gsap";
 import { dur, gsapEase, stagger } from "@/lib/motion";
 
 /**
@@ -26,6 +26,8 @@ export function useReveal<T extends HTMLElement>() {
     let revert: (() => void) | undefined;
 
     const init = async () => {
+      await waitForScrollIntent();
+      if (cancelled) return;
       const [{ gsap, SplitText }] = await Promise.all([loadGsap(), document.fonts.ready]);
       if (cancelled) return;
 

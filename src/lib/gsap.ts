@@ -9,7 +9,36 @@ export type GsapBundle = {
 };
 
 let bundle: Promise<GsapBundle> | null = null;
+let scrollReady: Promise<void> | null = null;
 const listeners = new Set<(b: GsapBundle) => void>();
+
+/**
+ * Resolves once the user begins scrolling (or immediately if already scrolled
+ * or deep-linked to a hash). Keeps GSAP parsing and SplitText measurements off
+ * the critical initial load window for fast mobile TBT/INP.
+ */
+export function waitForScrollIntent(): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  if (window.scrollY > 4 || window.location.hash) return Promise.resolve();
+
+  scrollReady ??= new Promise<void>((resolve) => {
+    const done = () => {
+      window.removeEventListener("scroll", done);
+      window.removeEventListener("wheel", done);
+      window.removeEventListener("touchstart", done);
+      window.removeEventListener("keydown", onKey);
+      resolve();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowDown", "PageDown", "Space", "End", "Tab"].includes(e.code)) done();
+    };
+    window.addEventListener("scroll", done, { passive: true, once: true });
+    window.addEventListener("wheel", done, { passive: true, once: true });
+    window.addEventListener("touchstart", done, { passive: true, once: true });
+    window.addEventListener("keydown", onKey, { passive: true });
+  });
+  return scrollReady;
+}
 
 /**
  * GSAP is kept out of the first-load bundle. The hero animates with CSS, so

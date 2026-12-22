@@ -14,7 +14,6 @@
     "resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^15.5.31",

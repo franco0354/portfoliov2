@@ -1,16 +1,12 @@
 "use client";
 
-import { AnimatePresence } from "motion/react";
-import * as m from "motion/react-m";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { ViewToggle, type WorkView } from "@/components/sections/work/view-toggle";
 import { WorkCarousel } from "@/components/sections/work/work-carousel";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { workItems } from "@/content/work";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { onGsapReady } from "@/lib/gsap";
-import { ease } from "@/lib/motion";
 
 const WorkIndex = dynamic(() =>
   import("@/components/sections/work/work-index").then((mod) => mod.WorkIndex),
@@ -23,7 +19,6 @@ const WorkIndex = dynamic(() =>
  */
 export function SelectedWork() {
   const [view, setView] = useState<WorkView>("carousel");
-  const reduced = useReducedMotion();
   const mounted = useRef(false);
 
   useEffect(() => {
@@ -68,29 +63,13 @@ export function SelectedWork() {
       </RevealScope>
 
       <div className="mt-10 sm:mt-12">
-        <AnimatePresence mode="wait" initial={false}>
+        <div key={view} className="view-fade">
           {view === "carousel" ? (
-            <m.div
-              key="carousel"
-              initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduced ? 0 : -8 }}
-              transition={{ duration: reduced ? 0.25 : 0.4, ease: ease.out }}
-            >
-              <WorkCarousel items={workItems} />
-            </m.div>
+            <WorkCarousel items={workItems} />
           ) : (
-            <m.div
-              key="index"
-              initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduced ? 0 : -8 }}
-              transition={{ duration: reduced ? 0.25 : 0.4, ease: ease.out }}
-            >
-              <WorkIndex items={workItems} />
-            </m.div>
+            <WorkIndex items={workItems} />
           )}
-        </AnimatePresence>
+        </div>
       </div>
     </section>
   );

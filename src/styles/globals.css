@@ -369,6 +369,17 @@ html[data-custom-cursor="on"] :is(input, textarea, [contenteditable="true"]) {
   }
 }
 
+.view-fade {
+  animation: view-fade-in 420ms var(--ease-out-expo) both;
+}
+
+@keyframes view-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
 /* ── Portrait technical grid (matches hero 24px field) ────────────── */
 
 .portrait-backdrop {

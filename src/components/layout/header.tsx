@@ -83,12 +83,12 @@ export function Header() {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            aria-label="Open command menu"
+            aria-label={isMac ? "⌘K, open command menu" : "Ctrl K, open command menu"}
             data-requires-js
             aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
             className="hidden h-7 items-center rounded-sm border border-line-strong px-2 label-mono text-[0.6875rem] whitespace-nowrap text-muted transition-colors duration-200 hover:border-fg hover:text-fg sm:inline-flex"
           >
-            {isMac ? "⌘K" : "Ctrl K"}
+            <kbd className="font-mono">{isMac ? "⌘K" : "Ctrl K"}</kbd>
           </button>
           <ThemeToggle className="hidden sm:inline-flex" />
           <MobileMenu />
