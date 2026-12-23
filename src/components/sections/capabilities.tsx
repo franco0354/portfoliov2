@@ -1,11 +1,10 @@
-import { Marquee } from "@/components/ui/marquee";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { SectionHeader } from "@/components/ui/section-header";
-import { capabilityGroups, marqueeRows } from "@/content/capabilities";
+import { capabilityGroups } from "@/content/capabilities";
 
 /**
  * 05 Capabilities. Grouped typographic text lists (zero logo soup, zero
- * progress bars) followed by a two-row opposite-direction CSS marquee.
+ * progress bars).
  */
 export function Capabilities() {
   return (
@@ -45,11 +44,6 @@ export function Capabilities() {
           </div>
         </div>
       </RevealScope>
-
-      <div aria-label="Technology marquee" className="mt-16 sm:mt-20 lg:mt-24">
-        <Marquee items={marqueeRows[0]} />
-        <Marquee items={marqueeRows[1]} reverse className="-mt-px" />
-      </div>
     </section>
   );
 }

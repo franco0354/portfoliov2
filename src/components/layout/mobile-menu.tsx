@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Availability } from "@/components/layout/availability";
 import { LocalTime } from "@/components/layout/local-time";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { NavLink } from "@/components/ui/nav-link";
@@ -85,7 +84,6 @@ export function MobileMenu() {
 
           <div className="mt-auto space-y-6 pb-8">
             <div className="space-y-2">
-              <Availability showDetail />
               <LocalTime />
             </div>
             <div className="flex items-end justify-between border-t border-line pt-5">

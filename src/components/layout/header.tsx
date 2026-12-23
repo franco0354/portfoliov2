@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Availability } from "@/components/layout/availability";
 import { LocalTime } from "@/components/layout/local-time";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
@@ -54,7 +53,6 @@ export function Header() {
         </NavLink>
 
         <div className="hidden items-center gap-6 lg:col-span-4 lg:col-start-4 lg:flex xl:col-span-5">
-          <Availability />
           <LocalTime className="hidden xl:block" />
         </div>
 
