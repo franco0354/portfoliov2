@@ -52,8 +52,20 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-quart: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 200ms;
+  --dur-reduced: 200ms;
+  --dur-mark: 300ms;
+  --dur-counter: 360ms;
+  --dur-row: 400ms;
+  --dur-toggle: 440ms;
+  --dur-vt-theme: 450ms;
+  --dur-row-reveal: 600ms;
+  --dur-vt: 650ms;
+  --dur-hairline: 750ms;
   --dur-reveal: 800ms;
+  --dur-clip: 850ms;
   --dur-hero: 1200ms;
+  --stagger-base: 60ms;
+  --stagger-row: 48ms;
 }
 
 @media (min-width: 40rem) {

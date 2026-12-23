@@ -70,6 +70,7 @@ export function useLerpFollow<T extends HTMLElement>({
     // the screen from where the user hovered a minute ago.
     current.current.x = target.current.x;
     current.current.y = target.current.y;
+    el.style.willChange = "transform";
     el.style.transform = `translate3d(${current.current.x.toFixed(1)}px, ${current.current.y.toFixed(1)}px, 0)`;
 
     let last = performance.now();
@@ -86,7 +87,10 @@ export function useLerpFollow<T extends HTMLElement>({
     };
 
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      el.style.willChange = "";
+    };
   }, [enabled, active, lerp]);
 
   return { ref, enabled };

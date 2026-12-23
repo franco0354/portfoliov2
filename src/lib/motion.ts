@@ -19,11 +19,22 @@ export const gsapEase = {
 /** Durations in seconds */
 export const dur = {
   micro: 0.2,
+  reduced: 0.2,
+  mark: 0.3,
+  counter: 0.36,
+  row: 0.4,
+  toggle: 0.44,
+  vtTheme: 0.45,
+  rowReveal: 0.6,
+  vt: 0.65,
+  hairline: 0.75,
   reveal: 0.8,
+  clip: 0.85,
   hero: 1.2,
 } as const;
 
 export const stagger = 0.06;
+export const staggerRow = 0.048;
 
 export const lenisOptions = {
   lerp: 0.1,
