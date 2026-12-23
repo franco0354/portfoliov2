@@ -15,12 +15,13 @@ const UiContext = createContext<UiState | null>(null);
 const CURSOR_KEY = "fg:cursor";
 
 export function UiProvider({ children }: { children: React.ReactNode }) {
-  const [cursorEnabled, setCursorEnabled] = useState(true);
+  // Default to the native system cursor; custom cursor is opt-in via ⌘K / Ctrl K.
+  const [cursorEnabled, setCursorEnabled] = useState(false);
   const [gridVisible, setGridVisible] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem(CURSOR_KEY) === "off") setCursorEnabled(false);
+    if (localStorage.getItem(CURSOR_KEY) === "on") setCursorEnabled(true);
   }, []);
 
   const toggleCursor = useCallback(() => {

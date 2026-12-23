@@ -1,8 +1,7 @@
 import Image from "next/image";
-import portrait from "@/assets/img/portrait.png";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { SectionHeader } from "@/components/ui/section-header";
-import { about } from "@/content/about";
+import { about, aboutPortrait } from "@/content/about";
 import { profile } from "@/content/profile";
 
 /**
@@ -29,7 +28,7 @@ export function About() {
               className="group portrait-backdrop relative aspect-[4/5] w-full overflow-hidden rounded-md border border-line bg-surface"
             >
               <Image
-                src={portrait}
+                src={aboutPortrait}
                 alt="Portrait of Franco Gregorio"
                 fill
                 placeholder="blur"

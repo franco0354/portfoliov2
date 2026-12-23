@@ -4,22 +4,18 @@ export type CapabilityGroup = {
   items: string[];
 };
 
+export const strongestTools = ["TypeScript", "Next.js", "Supabase", "BigQuery & dbt"] as const;
+
 export const capabilityGroups: CapabilityGroup[] = [
   {
     index: "01",
     title: "Frontend",
-    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Zustand", "HTML5 & CSS3", "Webflow"],
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Zustand", "Webflow"],
   },
   {
     index: "02",
     title: "Mobile",
-    items: [
-      "React Native",
-      "Firestore Real-Time Sync",
-      "In-App Messaging",
-      "Cross-Platform UI",
-      "Firebase Auth",
-    ],
+    items: ["React Native", "Firestore Real-Time Sync", "Firebase Auth"],
   },
   {
     index: "03",
@@ -33,7 +29,6 @@ export const capabilityGroups: CapabilityGroup[] = [
       "Google BigQuery",
       "Fivetran",
       "dbt",
-      "REST APIs",
       "Resend",
     ],
   },
@@ -42,9 +37,4 @@ export const capabilityGroups: CapabilityGroup[] = [
     title: "Infra & Tools",
     items: ["Git & GitHub", "Docker", "CI / CD", "Vercel", "Unity 6 & C#"],
   },
-];
-
-export const marqueeRows: [string[], string[]] = [
-  ["TypeScript", "Next.js", "React", "React Native", "Supabase", "BigQuery", "dbt", "Fivetran"],
-  ["Node.js", "Firebase", "SQL", "MySQL", "Tailwind CSS", "Zustand", "Docker", "Vercel"],
 ];

@@ -2,14 +2,7 @@ import { BackToTop } from "@/components/layout/back-to-top";
 import { Wordmark } from "@/components/layout/wordmark";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
-import { profile } from "@/content/profile";
-
-const index = [
-  { label: "Work", href: "/#work" },
-  { label: "About", href: "/#about" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Contact", href: "/#contact" },
-];
+import { nav, profile } from "@/content/profile";
 
 // Rendered at build time, so this is the deploy date.
 const updated = new Intl.DateTimeFormat("en-GB", {
@@ -37,7 +30,7 @@ export function Footer() {
         <div className="col-span-2 sm:col-span-2 lg:col-span-2">
           <Column title="Index">
             <ul className="space-y-2 text-sm">
-              {index.map((item) => (
+              {nav.map((item) => (
                 <li key={item.href}>
                   <NavLink href={item.href} className="group inline-flex text-fg">
                     <span className="link-wipe">{item.label}</span>

@@ -1,5 +1,7 @@
 import { Availability } from "@/components/layout/availability";
 import { HeroField } from "@/components/sections/hero-field";
+import { ArrowRight, Download } from "@/components/ui/icons";
+import { NavLink } from "@/components/ui/nav-link";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -21,12 +23,11 @@ function Line({ index, offset, children }: LineProps) {
 
 /**
  * 01 Hero. The headline is the positioning line, set as four lines stepped
- * across the grid. The reveal is CSS keyframes that start at first paint, so it
- * doesn't wait for hydration and works without JS. The field behind is a
- * lazy, optional enhancement.
+ * across the grid, followed by direct above-the-fold CTAs and metadata bar.
+ * The reveal is CSS keyframes (< 600ms, skippable, non-blocking).
  */
 export function Hero() {
-  const { role, location, since } = profile;
+  const { role, location, since, resume } = profile;
 
   return (
     <section
@@ -35,7 +36,7 @@ export function Hero() {
     >
       <HeroField />
 
-      <div className="relative container-x grid-layout flex-1 content-end pt-16 pb-10 lg:pb-14">
+      <div className="relative container-x grid-layout flex-1 content-end pt-12 pb-8 lg:pb-12">
         <h1 id="hero-title" className="col-span-full text-display">
           <Line index={0}>I build data-heavy</Line>
           <Line index={1} offset="sm:[--o:1] lg:[--o:2]">
@@ -50,6 +51,26 @@ export function Hero() {
             <span className="sr-only">.</span>
           </Line>
         </h1>
+
+        <div className="hero-meta col-span-full mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
+          <NavLink
+            href="/#work"
+            className="group inline-flex min-h-10 items-center gap-2.5 rounded-sm border border-fg bg-fg px-4 py-2.5 label-mono text-bg transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-on-accent"
+          >
+            <span>View selected work</span>
+            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </NavLink>
+
+          <a
+            href={resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-10 items-center gap-2 rounded-sm border border-line-strong px-4 py-2.5 label-mono text-fg transition-colors duration-200 hover:border-fg"
+          >
+            <Download className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:translate-y-0.5" />
+            <span>Résumé PDF</span>
+          </a>
+        </div>
 
         <div
           aria-hidden

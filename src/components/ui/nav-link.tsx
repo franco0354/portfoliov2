@@ -6,6 +6,7 @@ import type { ComponentProps } from "react";
 import { useLenis } from "@/hooks/use-lenis";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { scrollToId } from "@/lib/scroll";
+import { markRouteTransition } from "@/lib/view-transition";
 
 type Props = ComponentProps<typeof Link> & {
   href: string;
@@ -32,6 +33,8 @@ export function NavLink({ href, onNavigate, onClick, ...props }: Props) {
         const samePage = (path === "" || path === pathname) && Boolean(hash);
         if (samePage && hash && scrollToId(hash, lenis, reduced)) {
           event.preventDefault();
+        } else if (path && path !== pathname) {
+          markRouteTransition();
         }
         onNavigate?.();
       }}

@@ -1,15 +1,24 @@
 import Image from "next/image";
+import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { ArrowRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
-import type { WorkItem } from "@/content/work";
+import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 
-export function NextProject({ item }: { item: WorkItem }) {
+export function NextProject({ item, currentSlug }: { item: WorkItem; currentSlug?: string }) {
+  const enableVt = item.slug !== currentSlug;
+
   return (
     <section aria-label="Next project" className="container-x pt-20 sm:pt-28 lg:pt-32">
-      <div className="border-t border-line pt-10 sm:pt-14">
+      <div data-section-header className="relative pt-10 sm:pt-14">
+        <div
+          aria-hidden
+          data-header-line
+          className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-line"
+        />
         <NavLink
           href={`/work/${item.slug}`}
           data-cursor="View →"
+          data-reveal
           className="group grid-layout items-center gap-y-8"
         >
           <div className="col-span-full space-y-4 lg:col-span-7">
@@ -17,10 +26,10 @@ export function NextProject({ item }: { item: WorkItem }) {
               Next project <span className="ml-2 text-accent-ink">({item.index})</span>
             </p>
             <div className="flex items-baseline gap-5">
-              <h2 className="font-display text-h2 font-medium text-fg transition-transform duration-500 ease-out group-hover:translate-x-2">
+              <h2 className="font-display text-h2 font-medium text-fg transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-2 motion-safe:fine:group-hover:translate-x-2">
                 {item.title}
               </h2>
-              <ArrowRight className="size-7 shrink-0 text-muted transition-[transform,color] duration-500 ease-out group-hover:translate-x-2 group-hover:text-accent-ink sm:size-10" />
+              <ArrowRight className="size-7 shrink-0 text-muted transition-[transform,color] duration-[var(--dur-row)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-2 sm:size-10 fine:group-hover:text-accent-ink motion-safe:fine:group-hover:translate-x-2" />
             </div>
             <p className="label-mono text-muted">
               {item.role} · {item.year} · {item.stack.slice(0, 3).join(" · ")}
@@ -28,15 +37,31 @@ export function NextProject({ item }: { item: WorkItem }) {
           </div>
 
           <div className="col-span-full overflow-hidden rounded-md border border-line bg-surface lg:col-span-4 lg:col-start-9">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
-              <Image
-                src={item.cover}
-                alt={item.coverAlt}
-                fill
-                placeholder="blur"
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
+            <div
+              style={enableVt ? { viewTransitionName: `work-${item.slug}` } : undefined}
+              className={
+                enableVt
+                  ? "vt-work-cover relative aspect-[16/10] w-full overflow-hidden"
+                  : "relative aspect-[16/10] w-full overflow-hidden"
+              }
+            >
+              {isPlaceholderMedia(item.cover) ? (
+                <MediaPlaceholder
+                  label={item.cover.label}
+                  title={item.cover.title}
+                  todo={item.cover.todo}
+                  compact
+                />
+              ) : (
+                <Image
+                  src={item.cover}
+                  alt={item.coverAlt}
+                  fill
+                  placeholder="blur"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.03] motion-safe:fine:group-hover:scale-[1.03]"
+                />
+              )}
             </div>
           </div>
         </NavLink>

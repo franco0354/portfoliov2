@@ -1,0 +1,54 @@
+<CaseSection index="01" title="Problem">
+
+Everyday task lists frequently get in their own way — locking basic capture behind account walls, slow cloud sync round-trips and multi-click date pickers.
+
+Todo List (**Folio**) was designed as a quiet, local-first daily workspace that opens instantaneously, understands plain-English dates inline and stays fully operable from the keyboard.
+
+</CaseSection>
+
+<CaseSection index="02" title="Approach">
+
+- **Local-first state & 50-step history:** Built with **React 19**, **TypeScript** and **Vite 6** around a pure state reducer (`taskReducer.ts`) managing Today (with Overdue grouping), Upcoming, All tasks, Done and custom color-coded lists, paired with a 50-step Undo/Redo stack (`Ctrl/⌘ + Z`, `Ctrl/⌘ + Shift + Z`) and one-click undo toasts.
+- **Natural-language Quick-Add:** Parses relative dates (`today`, `tomorrow`, `tmr`, `next week`, `in 3 days`), weekdays (`fri`, `next monday`), calendar dates (`jan 5`, `12/28`), times (`3pm`, `14:30`, `noon`, `eod`) and inline `#list` tags as you type — with `Alt + D` to keep any detected phrase as plain text.
+- **Inline depth & keyboard-first control:** Expanding a row reveals notes, a subtask checklist with progress counts, due date/time inputs and list assignment. Every action maps to single-key shortcuts (`N` add, `/` search, `↑/↓` or `J/K` navigate, `Space`/`X` toggle, `E` edit, `Alt + ↑/↓` reorder, `1–4` switch views, `?` shortcuts overlay) alongside drag-and-drop reordering and due-date filter pills.
+- **Portable persistence & paper-and-ink theming:** Saves automatically to `localStorage` with quota-error recovery banners, one-click JSON workspace export/import, and Auto, Light and Dark paper-and-ink themes.
+
+</CaseSection>
+
+<CaseSection index="03" title="Key Decisions & Trade-offs">
+
+<DecisionList>
+  <Decision title="Local-first storage with JSON export/import" tradeoff="Cross-device sync vs. zero latency">
+    Storing tasks in `localStorage` removes sign-up friction and network latency while keeping data private to the browser. Built-in JSON export and import preserves full portability without introducing a backend dependency.
+  </Decision>
+
+  <Decision title="Custom zero-dependency date & #list parser" tradeoff="Grammar scope vs. bundle size">
+    Writing a focused deterministic parser in `dateParser.ts` avoids shipping a heavy NLP library, supports live highlight chips with an explicit `Alt + D` override, and stays straightforward to unit-test.
+  </Decision>
+</DecisionList>
+
+</CaseSection>
+
+<CaseSection index="04" title="Results">
+
+<OutcomeList
+  items={[
+    {
+      label: "Fast keyboard-first daily workflow",
+      detail:
+        "Shipped instant capture, inline editing, subtasks, due-date filters, drag-and-drop or Alt-arrow reordering and 50-step undo/redo live on Vercel.",
+    },
+    {
+      label: "Verified with Vitest & Testing Library",
+      detail:
+        "Backed natural-language date parsing, pure reducer transitions and end-to-end UI interactions with automated unit and integration tests.",
+    },
+    {
+      label: "Accessible paper-and-ink design system",
+      detail:
+        "Crafted warm Light and Dark themes using custom CSS tokens, skip links, screen-reader live announcements and reduced-motion support.",
+    },
+  ]}
+/>
+
+</CaseSection>

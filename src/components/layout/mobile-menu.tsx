@@ -1,28 +1,25 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { Availability } from "@/components/layout/availability";
 import { LocalTime } from "@/components/layout/local-time";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { NavLink } from "@/components/ui/nav-link";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { useActiveSection } from "@/hooks/use-active-section";
 import { useLenis } from "@/hooks/use-lenis";
-import { profile } from "@/content/profile";
+import { nav, profile } from "@/content/profile";
+import { cn } from "@/lib/utils";
 
 const MENU_ID = "site-menu";
-
-const links = [
-  { index: "02", label: "Work", href: "/#work" },
-  { index: "03", label: "About", href: "/#about" },
-  { index: "04", label: "Experience", href: "/#experience" },
-  { index: "08", label: "Contact", href: "/#contact" },
-];
 
 /**
  * Full-screen mobile menu built on the Popover API. It opens and closes
  * without JS, and JS adds closing on navigation plus pausing Lenis.
  */
 export function MobileMenu() {
+  const pathname = usePathname();
+  const activeSection = useActiveSection();
   const ref = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
 
@@ -66,26 +63,38 @@ export function MobileMenu() {
 
           <nav aria-label="Mobile" className="mt-10 border-t border-line">
             <ul>
-              {links.map((item) => (
-                <li key={item.href} className="border-b border-line">
-                  <NavLink
-                    href={item.href}
-                    onNavigate={close}
-                    className="flex items-baseline justify-between py-5"
+              {nav.map((item, idx) => {
+                const id = item.href.split("#")[1] ?? "";
+                const isActive = activeSection === id;
+                return (
+                  <li
+                    key={item.href}
+                    style={{ "--i": idx } as React.CSSProperties}
+                    className="menu-link-item border-b border-line"
                   >
-                    <span className="font-display text-[2.75rem] leading-none font-medium tracking-[-0.035em]">
-                      {item.label}
-                    </span>
-                    <span className="label-mono text-muted">{item.index}</span>
-                  </NavLink>
-                </li>
-              ))}
+                    <NavLink
+                      href={item.href}
+                      onNavigate={close}
+                      aria-current={isActive ? (pathname === "/" ? "location" : "page") : undefined}
+                      className="flex items-baseline justify-between py-5"
+                    >
+                      <span
+                        className={cn(
+                          "link-wipe font-display text-[2.75rem] leading-none font-medium tracking-[-0.035em]",
+                          isActive && "after:origin-left after:scale-x-100",
+                        )}
+                      >
+                        {item.label}
+                      </span>
+                    </NavLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <div className="mt-auto space-y-6 pb-8">
             <div className="space-y-2">
-              <Availability showDetail />
               <LocalTime />
             </div>
             <div className="flex items-end justify-between border-t border-line pt-5">

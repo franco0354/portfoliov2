@@ -4,8 +4,10 @@ import useEmblaCarousel from "embla-carousel-react";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { CarouselControls } from "@/components/ui/carousel/carousel-controls";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
+import { isPlaceholderMedia } from "@/content/work";
 import type { WorkMedia } from "@/content/work-gallery";
 import { useLenis } from "@/hooks/use-lenis";
 import { clamp, cn, pad } from "@/lib/utils";
@@ -118,17 +120,30 @@ export function CaseGallery({ media, projectTitle }: Props) {
 
   return (
     <section aria-labelledby="gallery-title" className="container-x pt-16 sm:pt-20 lg:pt-24">
-      <div className="grid-layout border-t border-line pt-8 sm:pt-10">
-        <div className="col-span-full flex items-baseline justify-between lg:col-span-12">
-          <div>
-            <p className="label-mono text-accent-ink">(Gallery)</p>
-            <h2 id="gallery-title" className="mt-2 font-display text-h3 font-medium text-fg">
-              Screens &amp; details
-            </h2>
+      <div data-section-header className="relative pt-8 sm:pt-10">
+        <div
+          aria-hidden
+          data-header-line
+          className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-line"
+        />
+        <div className="grid-layout">
+          <div className="col-span-full flex items-baseline justify-between lg:col-span-12">
+            <div>
+              <p data-header-meta className="label-mono text-accent-ink">
+                (Gallery)
+              </p>
+              <h2
+                id="gallery-title"
+                data-split
+                className="mt-2 font-display text-h3 font-medium text-fg"
+              >
+                Screens &amp; details
+              </h2>
+            </div>
+            <p data-header-meta className="label-mono text-muted">
+              {pad(media.length)} {media.length === 1 ? "Frame" : "Frames"}
+            </p>
           </div>
-          <p className="label-mono text-muted">
-            {pad(media.length)} {media.length === 1 ? "Frame" : "Frames"}
-          </p>
         </div>
       </div>
 
@@ -137,6 +152,7 @@ export function CaseGallery({ media, projectTitle }: Props) {
         aria-roledescription="carousel"
         aria-label={`${projectTitle} image gallery`}
         onKeyDown={handleKeyDown}
+        data-reveal
         className="mt-8 sm:mt-10"
       >
         <div className="sr-only" aria-live="polite" aria-atomic="true">
@@ -165,14 +181,19 @@ export function CaseGallery({ media, projectTitle }: Props) {
                   aria-label={`Open ${slide.alt} fullscreen`}
                   className="group relative block aspect-[16/10] w-full overflow-hidden bg-surface"
                 >
-                  <Image
-                    src={slide.src}
-                    alt={slide.alt}
-                    fill
-                    placeholder="blur"
-                    sizes="(max-width: 1024px) 100vw, 90vw"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-                  />
+                  {isPlaceholderMedia(slide) ? (
+                    <MediaPlaceholder label={slide.label} title={slide.title} todo={slide.todo} />
+                  ) : (
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      quality={95}
+                      placeholder="blur"
+                      sizes="(max-width: 1024px) 100vw, 90vw"
+                      className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.015] motion-safe:fine:group-hover:scale-[1.015]"
+                    />
+                  )}
                 </button>
               </figure>
             ))}
@@ -221,13 +242,22 @@ export function CaseGallery({ media, projectTitle }: Props) {
                         : "border-line opacity-55 hover:border-line-strong hover:opacity-90",
                     )}
                   >
-                    <Image
-                      src={slide.src}
-                      alt=""
-                      fill
-                      sizes="180px"
-                      className="object-cover object-top"
-                    />
+                    {isPlaceholderMedia(slide) ? (
+                      <MediaPlaceholder
+                        label={slide.label}
+                        title={slide.title}
+                        todo={slide.todo}
+                        compact
+                      />
+                    ) : (
+                      <Image
+                        src={slide.src}
+                        alt=""
+                        fill
+                        sizes="180px"
+                        className="object-cover object-top"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -275,13 +305,26 @@ export function CaseGallery({ media, projectTitle }: Props) {
             </div>
 
             <div className="relative my-4 flex-1">
-              <Image
-                src={current.src}
-                alt={current.alt}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
+              {isPlaceholderMedia(current) ? (
+                <div className="mx-auto flex h-full max-w-4xl items-center">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-md border border-line">
+                    <MediaPlaceholder
+                      label={current.label}
+                      title={current.title}
+                      todo={current.todo}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <Image
+                  src={current.src}
+                  alt={current.alt}
+                  fill
+                  quality={95}
+                  sizes="100vw"
+                  className="object-contain"
+                />
+              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">

@@ -1,0 +1,54 @@
+<CaseSection index="01" title="Problem">
+
+Consumer weather dashboards often crowd basic forecasts behind heavy gradients, ads and repetitive API requests every time a user toggles units or revisits a pinned city.
+
+Weather Dashboard (**Atmos**) strips the interface down to Swiss-editorial hairlines, tabular monospace telemetry and resilient multi-source forecasting that stays responsive across stations, units and offline states.
+
+</CaseSection>
+
+<CaseSection index="02" title="Approach">
+
+- **Editorial telemetry UI:** Built with **React 19** and **Tailwind CSS** using flat Light and Dark surfaces, `1px` structural borders, **Inter** paired with tabular **JetBrains Mono** readouts, and monochrome **QWeather** day/night meteorological glyphs.
+- **Forecasts & 8-cell atmospheric grid:** Combines an asymmetric hero observation header with a 24h/48h flat SVG hairline temperature curve, an expandable **10-day forecast** with min/max range bars, an 8-panel telemetry grid (Wind compass, UV scale, US EPA AQI with `PM2.5`/`PM10`/`O₃`, Humidity & Dew Point, Solar Arc & Golden Hour, 6-hour Precipitation, Barometric Pressure trend, and Cloud Deck & Moon phase) and four derived lifestyle cards (What to Wear, Outdoor Run score, Umbrella Alert, Stargazing).
+- **Interactive radar & station map:** Integrates a collapsible **Leaflet** map over grayscale **OpenStreetMap** tiles with **RainViewer** precipitation radar animation, infrared cloud canopy fallback, wind-vector overlays and a localized timeline scrubber.
+- **Swappable providers & resilience:** Routes data through `weatherService.js` supporting **Open-Meteo** (default, no API key required), optional **WeatherAPI.com**, and a deterministic offline Demo mode — backed by debounced global geocoding, official US NWS alerts and global meteorological watches.
+
+</CaseSection>
+
+<CaseSection index="03" title="Key Decisions & Trade-offs">
+
+<DecisionList>
+  <Decision title="Canonical internal metric normalization" tradeoff="Formatter boilerplate vs. instant switching">
+    Every provider response is normalized to canonical metric values once on ingestion. Toggling `°C / °F`, `km/h / mph`, `hPa / inHg` or `24h / 12h` clocks updates the entire dashboard instantaneously with zero network refetches.
+  </Decision>
+
+  <Decision title="10-minute TTL cache with stale-offline fallback" tradeoff="Storage management vs. resilience">
+    Pairing an in-memory map with a quota-pruned `localStorage` cache deduplicates in-flight station requests, speeds up switching across up to 10 pinned stations, and falls back to cached observations or Demo mode when offline.
+  </Decision>
+</DecisionList>
+
+</CaseSection>
+
+<CaseSection index="04" title="Results">
+
+<OutcomeList
+  items={[
+    {
+      label: "Keyless live telemetry & radar",
+      detail:
+        "Deployed live at atweather.vercel.app powered by Open-Meteo, RainViewer radar frames and OpenStreetMap tiles with zero API-key setup required.",
+    },
+    {
+      label: "Zero-refetch units & dual themes",
+      detail:
+        "Delivered instant switching across metric/imperial units, 12h/24h clocks and Light/Dark modes with full keyboard search (`/`) and WCAG AA contrast.",
+    },
+    {
+      label: "Tested conversion & insight engine",
+      detail:
+        "Covered unit math, compass bearings, WMO icon mapping, location deduplication and forecast summary generation with Jest unit tests.",
+    },
+  ]}
+/>
+
+</CaseSection>

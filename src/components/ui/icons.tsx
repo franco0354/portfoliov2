@@ -64,6 +64,14 @@ export function Copy(props: IconProps) {
   );
 }
 
+export function Check(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M3 8.5 6.5 12 13 4.5" />
+    </Base>
+  );
+}
+
 export function Download(props: IconProps) {
   return (
     <Base {...props}>

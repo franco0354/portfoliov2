@@ -1,29 +1,63 @@
 <CaseSection index="01" title="Problem">
 
-Built to explore real-time state synchronization, presence and multi-provider authentication on the web — handling live message streams cleanly across desktop split-panel layouts and narrow mobile screens.
+Most demo chat apps stop at appending text rows to a single shared table — skipping conversation membership checks, file upload validation, presence, and a way for reviewers to inspect the full messaging interface without creating an account first.
+
+Messenger App was rebuilt from the ground up to pair a calm two-pane web messaging interface with production-style authorization, real-time synchronization and a standalone `/preview` workspace.
 
 </CaseSection>
 
 <CaseSection index="02" title="Approach">
 
-- **Real-time messaging:** Connected **Next.js** directly to **Firebase Firestore** snapshot listeners so incoming messages and conversation updates render immediately without manual polling.
-- **Authentication & layout:** Implemented Email, Google and Facebook sign-in via **Firebase Auth**, gating a responsive split-panel inbox and thread interface styled with **Tailwind CSS**.
+- **Real-time messaging & presence:** Built on **Next.js 15**, **React 19**, **TypeScript** and **Supabase** (`@supabase/ssr`, `@supabase/supabase-js`) using Postgres Changes for messages, reactions and read receipts, **Supabase Broadcast** for live typing indicators, and **Supabase Presence** for online status with automatic reconnect resync.
+- **Direct & group conversations:** Supports 1-on-1 threads and group chats (up to 50 members) with searchable user discovery, pinning, muting, archiving, unread counters, cursor-based pagination, threaded replies, inline editing, soft deletion, emoji reactions and voice note playback.
+- **Hardened API & attachments:** Every `/api/*` route validates payloads with **Zod v4**, enforces per-user sliding-window rate limits, verifies conversation membership before reading or writing, and checks attachment uploads (up to 5 files, 25 MB each) against both MIME allowlists and magic-byte signatures before serving 1-hour private signed URLs.
+- **Editorial UI & `/preview` mode:** Styled with **Tailwind CSS v4** and **Radix UI** primitives across System, Light and Dark themes, including an interactive `/preview` route populated with realistic threads so visitors can test the layout without signing in.
 
 </CaseSection>
 
-<CaseSection index="03" title="Results">
+<CaseSection index="03" title="Key Decisions & Trade-offs">
+
+{/* TODO(franco): verify helper names (`requireAuth` / `requireParticipant`), group/attachment limits (50 members, 5 files / 25 MB, 1-hour signed URLs), and `/preview` claims match github.com/franco0354/messanger-app */}
+
+<DecisionList>
+  <Decision title="Defense-in-depth route checks alongside RLS" tradeoff="Extra server logic vs. IDOR safety">
+    Row Level Security protects tables in Postgres, while explicit server-side `requireAuth()` and `requireParticipant()` guards on every Route Handler reject unauthorized conversation reads, edits or signed-URL requests before touching storage or RPCs.
+  </Decision>
+
+<Decision
+  title="Zero-auth interactive /preview route"
+  tradeoff="Mock-data upkeep vs. immediate review"
+>
+  Gating the entire app behind OAuth hides the core two-pane thread UI from portfolio visitors.
+  Maintaining a standalone `/preview` shell with simulated threads, photo and PDF cards, reactions
+  and voice notes lets anyone evaluate the interface immediately.
+</Decision>
+
+  <Decision title="Magic-byte inspection before issuing short-lived signed URLs" tradeoff="Upload validation work vs. storage safety">
+    Checking file extensions or client MIME headers alone lets disguised payloads slip into shared storage. Validating uploads against both MIME allowlists and magic-byte signatures before serving 1-hour private signed URLs adds upload handler logic, but keeps attachment access scoped to conversation participants.
+  </Decision>
+</DecisionList>
+
+</CaseSection>
+
+<CaseSection index="04" title="Results">
 
 <OutcomeList
   items={[
     {
-      label: "Sub-second Firestore sync",
+      label: "Full-stack real-time workspace",
       detail:
-        "Delivered live message updates across connected clients using Firestore real-time subscriptions — patterns I later scaled in production React Native apps at SnapTrail.",
+        "Shipped direct and group messaging, Broadcast typing indicators, Presence status, threaded replies, reactions, voice note playback and adaptive themes live on Vercel.",
+    },
+    {
+      label: "Validated media & security headers",
+      detail:
+        "Implemented magic-byte attachment verification, 1-hour signed Storage URLs, per-user rate limiting, OAuth PKCE callback checks and strict HTTP security headers.",
     },
     {
       label: "Open-source reference",
       detail:
-        "Published full source code on GitHub covering multi-provider auth and real-time chat state management.",
+        "Published full source code on GitHub covering Next.js 15 App Router API routes, Supabase Realtime hooks and Radix-backed UI primitives.",
     },
   ]}
 />

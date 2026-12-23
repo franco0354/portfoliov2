@@ -6,7 +6,6 @@ import { Cursor } from "@/components/layout/cursor";
 import { Footer } from "@/components/layout/footer";
 import { GridOverlay } from "@/components/layout/grid-overlay";
 import { Header } from "@/components/layout/header";
-import { Preloader } from "@/components/layout/preloader";
 import { SkipLink } from "@/components/layout/skip-link";
 import { Providers } from "@/components/providers/providers";
 import { profile } from "@/content/profile";
@@ -48,7 +47,7 @@ const serif = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const title = `${profile.name}, ${profile.role}`;
+const title = `${profile.name} — ${profile.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
@@ -63,13 +62,13 @@ export const metadata: Metadata = {
     url: profile.url,
     siteName: profile.name,
     title,
-    description: profile.positioning,
+    description: profile.description,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: profile.positioning,
+    description: profile.description,
   },
   robots: { index: true, follow: true },
 };
@@ -80,9 +79,8 @@ export const viewport: Viewport = {
 };
 
 /** Runs before first paint. Flags JS (for progressive-enhancement styles) and
- *  decides whether to play the intro: desktop + fine pointer + no reduced
- *  motion + first visit this session. */
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var ok=matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;if(ok&&!sessionStorage.getItem('fg:intro')){d.setAttribute('data-intro','');sessionStorage.setItem('fg:intro','1');}}catch(e){}})();`;
+ *  lets any immediate key/pointer input skip the sub-600ms hero settle. */
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');var skip=function(){d.setAttribute('data-skip-intro','');};addEventListener('pointerdown',skip,{once:true,passive:true});addEventListener('keydown',skip,{once:true,passive:true});setTimeout(function(){removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);},650);})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -103,7 +101,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body id="top">
           <Providers>
             <SkipLink />
-            <Preloader />
             <Header />
             <main id="content" tabIndex={-1} className="outline-none">
               {children}

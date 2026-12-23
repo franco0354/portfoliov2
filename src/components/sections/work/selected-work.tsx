@@ -1,76 +1,181 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ViewToggle, type WorkView } from "@/components/sections/work/view-toggle";
 import { WorkCarousel } from "@/components/sections/work/work-carousel";
 import { RevealScope } from "@/components/ui/reveal-scope";
+import { SectionHeader } from "@/components/ui/section-header";
 import { workItems } from "@/content/work";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { onGsapReady } from "@/lib/gsap";
+import { cssEase, durMs } from "@/lib/motion";
 
-const WorkIndex = dynamic(() =>
-  import("@/components/sections/work/work-index").then((mod) => mod.WorkIndex),
-);
+const loadWorkIndex = () =>
+  import("@/components/sections/work/work-index").then((mod) => mod.WorkIndex);
+
+const WorkIndex = dynamic(loadWorkIndex);
 
 /**
  * 02 Selected Work. Pairs an editorial horizontal Embla carousel with a
- * scannable Index table view. Switching views refreshes GSAP ScrollTrigger so
- * downstream section reveals stay accurate.
+ * scannable Index table view. View swaps reserve stage height during exit to
+ * avoid CLS and refresh ScrollTrigger strictly when the incoming entrance settles.
  */
 export function SelectedWork() {
-  const [view, setView] = useState<WorkView>("carousel");
-  const mounted = useRef(false);
+  const [activeView, setActiveView] = useState<WorkView>("carousel");
+  const [renderedView, setRenderedView] = useState<WorkView>("carousel");
+  const [switchSeq, setSwitchSeq] = useState(0);
+  const reduced = useReducedMotion();
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const transitionIdRef = useRef(0);
+  const exitAnimRef = useRef<Animation | null>(null);
+  const preloadedRef = useRef(false);
+
+  const preloadIndex = useCallback((view: WorkView) => {
+    if (view === "index" && !preloadedRef.current) {
+      preloadedRef.current = true;
+      void loadWorkIndex();
+    }
+  }, []);
+
+  const refreshScrollTrigger = useCallback(() => {
+    onGsapReady(({ ScrollTrigger }) => ScrollTrigger.refresh());
+  }, []);
+
+  const handleViewMounted = useCallback(() => {
+    const stage = stageRef.current;
+    if (stage) stage.style.minHeight = "";
+  }, []);
+
+  const handleViewEnterComplete = useCallback(() => {
+    refreshScrollTrigger();
+  }, [refreshScrollTrigger]);
 
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
-    const id = window.setTimeout(() => {
-      onGsapReady(({ ScrollTrigger }) => ScrollTrigger.refresh());
-    }, 360);
-    return () => window.clearTimeout(id);
-  }, [view]);
+    return () => {
+      exitAnimRef.current?.cancel();
+    };
+  }, []);
+
+  const handleViewChange = useCallback(
+    (next: WorkView) => {
+      if (next === activeView) return;
+      preloadIndex(next);
+      setActiveView(next);
+
+      const id = ++transitionIdRef.current;
+      exitAnimRef.current?.cancel();
+      exitAnimRef.current = null;
+
+      const stage = stageRef.current;
+      const content = contentRef.current;
+
+      // Rapid toggle back to the still-mounted view before exit finishes: settle smoothly back in.
+      if (next === renderedView) {
+        if (content) {
+          const recover = content.animate(
+            [
+              { opacity: Number(getComputedStyle(content).opacity) || 0 },
+              { opacity: 1, transform: "translate3d(0, 0, 0)" },
+            ],
+            {
+              duration: durMs.micro,
+              easing: cssEase.out,
+              fill: "none",
+            },
+          );
+          exitAnimRef.current = recover;
+          void recover.finished
+            .then(() => {
+              if (transitionIdRef.current !== id) return;
+              content.style.willChange = "";
+              if (stage) stage.style.minHeight = "";
+            })
+            .catch(() => {});
+        } else if (stage) {
+          stage.style.minHeight = "";
+        }
+        return;
+      }
+
+      if (stage) {
+        stage.style.minHeight = `${stage.offsetHeight}px`;
+      }
+
+      if (!content || typeof content.animate !== "function") {
+        setRenderedView(next);
+        setSwitchSeq((n) => n + 1);
+        return;
+      }
+
+      const exitMs = Math.round(reduced ? durMs.reduced * 0.7 : durMs.micro * 0.9);
+      content.style.willChange = reduced ? "opacity" : "transform, opacity";
+
+      const anim = content.animate(
+        reduced
+          ? [{ opacity: 1 }, { opacity: 0 }]
+          : [
+              { opacity: 1, transform: "translate3d(0, 0, 0)" },
+              { opacity: 0, transform: "translate3d(0, -8px, 0)" },
+            ],
+        {
+          duration: exitMs,
+          easing: reduced ? "ease-out" : cssEase.inOut,
+          fill: "forwards",
+        },
+      );
+
+      exitAnimRef.current = anim;
+
+      void anim.finished
+        .then(() => {
+          if (transitionIdRef.current !== id) return;
+          anim.cancel();
+          content.style.willChange = "";
+          exitAnimRef.current = null;
+          setRenderedView(next);
+          setSwitchSeq((n) => n + 1);
+        })
+        .catch(() => {});
+    },
+    [activeView, preloadIndex, reduced, renderedView],
+  );
 
   return (
     <section id="work" aria-labelledby="work-title" className="pt-section">
       <RevealScope>
-        <header className="container-x">
-          <div className="grid-layout border-t border-line pt-5">
-            <p className="col-span-1 label-mono text-muted lg:col-span-2">(02)</p>
-            <p className="col-span-3 label-mono text-fg sm:col-span-4 lg:col-span-4 lg:col-start-3">
-              Selected Work
-            </p>
-            <p className="hidden text-right label-mono text-muted sm:col-span-3 sm:col-start-6 sm:block lg:col-span-3 lg:col-start-10">
-              2024 — 2026
-            </p>
+        <SectionHeader
+          id="work"
+          index="02"
+          label="Selected Work"
+          aside="2024 — 2026"
+          title="Six builds, shipped end to end."
+          action={
+            <ViewToggle view={activeView} onChange={handleViewChange} onIntent={preloadIndex} />
+          }
+        />
+
+        <div ref={stageRef} data-reveal className="mt-10 sm:mt-12">
+          <div ref={contentRef}>
+            {renderedView === "carousel" ? (
+              <WorkCarousel
+                items={workItems}
+                animateEntrance={switchSeq > 0}
+                onMounted={handleViewMounted}
+                onEnterComplete={handleViewEnterComplete}
+              />
+            ) : (
+              <WorkIndex
+                items={workItems}
+                onMounted={handleViewMounted}
+                onEnterComplete={handleViewEnterComplete}
+              />
+            )}
           </div>
-
-          <div className="mt-12 grid-layout items-end gap-y-6 sm:mt-16 lg:mt-20">
-            <h2
-              id="work-title"
-              data-split
-              className="col-span-full text-h2 lg:col-span-7 lg:col-start-3"
-            >
-              Four builds, shipped end to end.
-            </h2>
-
-            <div className="col-span-full lg:col-span-3 lg:col-start-10 lg:justify-self-end">
-              <ViewToggle view={view} onChange={setView} />
-            </div>
-          </div>
-        </header>
-      </RevealScope>
-
-      <div className="mt-10 sm:mt-12">
-        <div key={view} className="view-fade">
-          {view === "carousel" ? (
-            <WorkCarousel items={workItems} />
-          ) : (
-            <WorkIndex items={workItems} />
-          )}
         </div>
-      </div>
+      </RevealScope>
     </section>
   );
 }

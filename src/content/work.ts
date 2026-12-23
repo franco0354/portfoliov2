@@ -1,8 +1,34 @@
 import type { StaticImageData } from "next/image";
 import analyticsCover from "@/assets/img/analytics.png";
-import messengerCover from "@/assets/img/messenger.png";
+import messengerCover from "@/assets/img/work/messenger-cover.webp";
 import pinoyCodeXCover from "@/assets/img/work/pinoy-code-x-cover.webp";
 import reboluzyonCover from "@/assets/img/work/reboluzyon-cover.webp";
+import todoListCover from "@/assets/img/work/todo-list-cover.webp";
+import weatherCover from "@/assets/img/work/weather-cover.webp";
+import { githubRepo } from "@/content/links";
+
+export type WorkPlaceholderMedia = {
+  kind: "placeholder";
+  label: string;
+  title: string;
+  alt: string;
+  caption: string;
+  todo: string;
+};
+
+export type WorkImageMedia = {
+  kind?: "image";
+  src: StaticImageData;
+  alt: string;
+  caption: string;
+};
+
+export type WorkMedia = WorkImageMedia | WorkPlaceholderMedia;
+export type WorkCover = StaticImageData | WorkPlaceholderMedia;
+
+export function isPlaceholderMedia(media: WorkCover | WorkMedia): media is WorkPlaceholderMedia {
+  return "kind" in media && media.kind === "placeholder";
+}
 
 export type WorkItem = {
   slug: string;
@@ -14,7 +40,9 @@ export type WorkItem = {
   timeline: string;
   summary: string;
   stack: string[];
-  cover: StaticImageData;
+  /** Extra search terms for the command palette beyond `stack`. */
+  keywords?: string[];
+  cover: WorkCover;
   coverAlt: string;
   live?: string;
   github?: string;
@@ -41,9 +69,13 @@ export const workItems: WorkItem[] = [
       "Zustand",
       "Resend",
     ],
+    keywords: ["enrollment", "analytics", "edtech"],
+    // TODO(franco): add screenshot — swap `analyticsCover` for an anonymized campaign pacing & spend dashboard (and keep this login screen last in work-gallery.ts)
     cover: analyticsCover,
     coverAlt: "Enrolla Analytics passwordless sign-in screen for college marketing teams",
     live: "https://analytics.enrolla.com/",
+    // TODO(franco): confirm handle — uses akatsuki0354 instead of canonical franco0354
+    // TODO(franco): confirm it is OK to publish a public link to the Enrolla Analytics employer repository (or remove `github`)
     github: "https://github.com/akatsuki0354/analytics-dashboard",
   },
   {
@@ -72,6 +104,7 @@ export const workItems: WorkItem[] = [
     summary:
       "Curated developer resource directory organizing UI libraries, code snippets, roadmaps, icon packs, databases and hosting tools behind Supabase OAuth.",
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    // TODO(franco): add screenshot — replace `pinoyCodeXCover` (currently shows '0' category counts) with a populated directory screenshot showing non-zero counts
     cover: pinoyCodeXCover,
     coverAlt: "Pinoy Code X login and categorized developer resource overview",
     live: "https://pinoycodex.vercel.app/",
@@ -80,16 +113,52 @@ export const workItems: WorkItem[] = [
     slug: "messenger-app",
     index: "04",
     title: "Messenger App",
-    year: "2024",
+    year: "2026",
     role: "Solo · Full-Stack",
     team: "Solo",
-    timeline: "2024",
+    timeline: "2026",
     summary:
-      "Real-time chat application with Email, Google and Facebook sign-in, live Firestore synchronization and a responsive split-panel layout.",
-    stack: ["Next.js", "Firebase", "Firestore", "Tailwind CSS"],
+      "Real-time messaging web app with direct and group conversations, Supabase Broadcast typing indicators, presence, voice notes, reactions and signed file attachments.",
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Radix UI", "Zod"],
     cover: messengerCover,
-    coverAlt: "Messenger App split-screen authentication interface",
-    github: "https://github.com/akatsuki0354/practice_app_messenger",
+    coverAlt:
+      "Messenger App dark two-pane workspace showing conversation list, media and PDF attachments, reactions and voice note player",
+    live: "https://messenger-app-i.vercel.app/",
+    github: githubRepo("messanger-app"),
+  },
+  {
+    slug: "weather-dashboard",
+    index: "05",
+    title: "Weather Dashboard",
+    year: "2026",
+    role: "Solo · Frontend",
+    team: "Solo",
+    timeline: "2026",
+    summary:
+      "Swiss-editorial weather instrument (Atmos) delivering 48-hour SVG temperature curves, 10-day forecasts, an 8-cell atmospheric telemetry grid, lifestyle guidance and live RainViewer radar maps.",
+    stack: ["React", "Tailwind CSS", "Leaflet", "Open-Meteo", "RainViewer"],
+    cover: weatherCover,
+    coverAlt:
+      "Atmos Weather Dashboard dark mode showing current station telemetry, saved cities and 24-hour SVG temperature curve",
+    live: "https://atweather.vercel.app/",
+    github: githubRepo("weather"),
+  },
+  {
+    slug: "todo-list",
+    index: "06",
+    title: "Todo List",
+    year: "2026",
+    role: "Solo · Frontend",
+    team: "Solo",
+    timeline: "2026",
+    summary:
+      "Local-first, keyboard-driven daily task manager (Folio) with natural-language date parsing, inline #list tagging, subtasks, 50-step undo/redo history and JSON backup.",
+    stack: ["React", "TypeScript", "Vite", "Vitest"],
+    cover: todoListCover,
+    coverAlt:
+      "Folio Todo List dark paper-and-ink workspace with Today view, custom lists sidebar and an inline expanded task card with subtasks",
+    live: "https://folio-todo-app.vercel.app/",
+    github: githubRepo("Folio"),
   },
 ];
 

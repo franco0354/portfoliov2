@@ -50,6 +50,10 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     if (!window.location.hash) lenis?.scrollTo(0, { immediate: true, force: true });
+    const frame = requestAnimationFrame(() => {
+      onGsapReady(({ ScrollTrigger }) => ScrollTrigger.refresh());
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pathname, lenis]);
 
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;

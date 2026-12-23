@@ -13,6 +13,7 @@ import { profile } from "@/content/profile";
 import { workItems } from "@/content/work";
 import { copyText } from "@/lib/clipboard";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
+import { markRouteTransition } from "@/lib/view-transition";
 
 type Props = { open: boolean; onOpenChange: (open: boolean) => void };
 
@@ -28,9 +29,7 @@ const sections = [
   { label: "About", id: "about", index: "03" },
   { label: "Experience", id: "experience", index: "04" },
   { label: "Capabilities", id: "capabilities", index: "05" },
-  { label: "Principles", id: "principles", index: "06" },
-  { label: "Lab", id: "lab", index: "07" },
-  { label: "Contact", id: "contact", index: "08" },
+  { label: "Contact", id: "contact", index: "06" },
 ];
 
 /** ⌘K palette. Loaded on first open, so it costs nothing until it's used. */
@@ -80,8 +79,11 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
       items: workItems.map((item) => ({
         label: item.title,
         hint: item.year,
-        keywords: item.stack,
-        action: () => router.push(`/work/${item.slug}`),
+        keywords: item.keywords ? [...item.stack, ...item.keywords] : item.stack,
+        action: () => {
+          markRouteTransition();
+          router.push(`/work/${item.slug}`);
+        },
       })),
     },
     {
@@ -98,7 +100,7 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
         },
         { label: "Toggle theme", keywords: ["dark", "light", "mode"], action: switchTheme },
         {
-          label: cursorEnabled ? "Use system cursor" : "Use custom cursor",
+          label: cursorEnabled ? "Use system cursor" : "Enable custom cursor",
           keywords: ["pointer", "mouse", "accessibility"],
           action: toggleCursor,
         },

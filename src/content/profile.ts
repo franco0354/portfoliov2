@@ -1,3 +1,5 @@
+import { GITHUB_HANDLE, GITHUB_URL } from "@/content/links";
+
 /**
  * Identity and contact details. This is the single source of truth: the header,
  * hero, contact section, JSON-LD, OG images and command palette all read from here.
@@ -15,7 +17,7 @@ export const profile = {
   role: "Full-Stack Engineer",
   positioning: "I build data-heavy web products, from the warehouse to the pixel.",
   description:
-    "Franco Gregorio is a full-stack engineer in Bulacan, Philippines, building multi-tenant Next.js platforms, real-time React Native apps and BigQuery/dbt analytics pipelines.",
+    "Full-Stack Engineer in Bulacan, PH building data-heavy web products — multi-tenant Next.js platforms, BigQuery/dbt pipelines, and real-time React Native apps.",
   location: {
     city: "Bulacan",
     region: "Bulacan",
@@ -34,7 +36,7 @@ export const profile = {
   url: "https://francogregorio.com",
   resume: "/FrancoGregorioResume.pdf",
   socials: [
-    { label: "GitHub", handle: "franco0354", href: "https://github.com/franco0354" },
+    { label: "GitHub", handle: GITHUB_HANDLE, href: GITHUB_URL },
     {
       label: "LinkedIn",
       handle: "franco-gregorio-dev",
@@ -44,10 +46,11 @@ export const profile = {
   currentCompany: { name: "Enrolla", url: "https://enrolla.com" },
 } as const;
 
-export type NavItem = { index: string; label: string; href: string };
+export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
-  { index: "02", label: "Work", href: "/#work" },
-  { index: "03", label: "About", href: "/#about" },
-  { index: "08", label: "Contact", href: "/#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ];
