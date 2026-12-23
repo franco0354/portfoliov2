@@ -3,6 +3,7 @@ import messengerAuth from "@/assets/img/work/messenger-auth.webp";
 import messengerCover from "@/assets/img/work/messenger-cover.webp";
 import messengerDetails from "@/assets/img/work/messenger-details.webp";
 import messengerLight from "@/assets/img/work/messenger-light.webp";
+import pinoyCodeXCover from "@/assets/img/work/pinoy-code-x-cover.webp";
 import reboluzyonCover from "@/assets/img/work/reboluzyon-cover.webp";
 import reboluzyonDossier from "@/assets/img/work/reboluzyon-dossier.webp";
 import reboluzyonFil from "@/assets/img/work/reboluzyon-fil.webp";
@@ -16,7 +17,7 @@ import weatherCover from "@/assets/img/work/weather-cover.webp";
 import weatherLight from "@/assets/img/work/weather-light.webp";
 import weatherRadar from "@/assets/img/work/weather-radar.webp";
 import weatherTelemetry from "@/assets/img/work/weather-telemetry.webp";
-import { enrollaDashboardSlot, pinoyCodeXDirectorySlot, type WorkMedia } from "@/content/work";
+import type { WorkMedia } from "@/content/work";
 
 export type { WorkMedia } from "@/content/work";
 
@@ -25,17 +26,8 @@ export type { WorkMedia } from "@/content/work";
  *  Ordering convention: strongest product screen first, auth/login screens last. */
 export const workGalleries: Record<string, WorkMedia[]> = {
   "enrolla-analytics": [
-    enrollaDashboardSlot,
-    {
-      kind: "placeholder",
-      label: "Enrolla · Reporting Table",
-      title: "Tenant-scoped Google & Meta Ads breakdown table (anonymized)",
-      alt: "Placeholder slot for anonymized Enrolla Analytics channel breakdown and reporting table",
-      caption:
-        "Tenant-isolated reporting table comparing Google Ads and Meta Ads leads, CPL and date-window filters.",
-      // TODO(franco): add screenshot — anonymized Enrolla channel breakdown / reporting table
-      todo: "TODO(franco): add screenshot — anonymized Enrolla reporting table",
-    },
+    // TODO(franco): add screenshot — prepend anonymized campaign pacing & spend dashboard here
+    // TODO(franco): add screenshot — prepend anonymized Google & Meta Ads reporting table here
     {
       src: analyticsLogin,
       alt: "Enrolla Analytics passwordless email-code authentication portal",
@@ -70,19 +62,13 @@ export const workGalleries: Record<string, WorkMedia[]> = {
       caption: "Core combat, loot spawner, ambush zones and tactical minimap architecture.",
     },
   ],
-  // Note: the previous pinoy-code-x-cover.webp screenshot displayed '0' category counts and
-  // was intentionally removed so no zero-count UI appears on the site.
   "pinoy-code-x": [
-    pinoyCodeXDirectorySlot,
+    // TODO(franco): add screenshot — replace `pinoyCodeXCover` (shows '0' counts) with populated directory + filtered category screenshots
     {
-      kind: "placeholder",
-      label: "Pinoy Code X · Category View",
-      title: "Filtered category view with populated tool cards",
-      alt: "Placeholder slot for Pinoy Code X filtered category page showing real developer resources",
+      src: pinoyCodeXCover,
+      alt: "Pinoy Code X authentication and resource directory overview",
       caption:
-        "Category detail view displaying curated UI libraries, code snippets and roadmaps with search and tags.",
-      // TODO(franco): add screenshot — Pinoy Code X filtered category view with real populated listings
-      todo: "TODO(franco): add screenshot — Pinoy Code X populated category listing",
+        "Split authentication entry with Email, Google and Facebook OAuth alongside categorized resource directory.",
     },
   ],
   "messenger-app": [
@@ -104,16 +90,7 @@ export const workGalleries: Record<string, WorkMedia[]> = {
       caption:
         "Conversation details overlay exposing pin, mute, archive and delete controls backed by authenticated Route Handlers.",
     },
-    {
-      kind: "placeholder",
-      label: "Messenger · Mobile Thread",
-      title: "Active chat thread on mobile viewport (390px)",
-      alt: "Placeholder slot for Messenger App active conversation thread on mobile",
-      caption:
-        "Responsive single-pane mobile conversation view showing active thread, reactions and attachment composer.",
-      // TODO(franco): add screenshot — Messenger App active chat thread on mobile viewport (~390px)
-      todo: "TODO(franco): add screenshot — Messenger App mobile active chat thread",
-    },
+    // TODO(franco): add screenshot — insert mobile viewport (~390px) active chat thread here (before login screen)
     {
       src: messengerAuth,
       alt: "Messenger App landing page with live thread showcase and multi-provider sign-in card",
