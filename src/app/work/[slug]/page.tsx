@@ -66,28 +66,42 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(workJsonLd) }}
       />
 
-      <RevealScope>
+      <RevealScope afterRouteTransition>
         {/* Top bar + Title */}
         <header className="container-x">
-          <div className="grid-layout items-baseline gap-y-4 border-b border-line pb-5">
-            <div className="col-span-2 lg:col-span-3">
-              <NavLink
-                href="/#work"
-                className="group inline-flex items-center gap-2 label-mono text-muted transition-colors hover:text-fg"
-              >
-                <ArrowLeft className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
-                <span className="link-wipe">Selected Work</span>
-              </NavLink>
-            </div>
+          <div className="relative pb-5">
+            <div data-stagger-in className="grid-layout items-baseline gap-y-4">
+              <div className="col-span-2 lg:col-span-3">
+                <NavLink
+                  href="/#work"
+                  className="group inline-flex items-center gap-2 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
+                >
+                  <ArrowLeft className="size-3.5 transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:-translate-x-1 motion-safe:fine:group-hover:-translate-x-1" />
+                  <span className="link-wipe">Selected Work</span>
+                </NavLink>
+              </div>
 
-            <p className="col-span-2 text-right label-mono text-muted sm:col-span-6 lg:col-span-3 lg:col-start-10">
-              Case Study <span className="ml-1.5 text-accent-ink">({item.index})</span>
-            </p>
+              <p className="col-span-2 text-right label-mono text-muted sm:col-span-6 lg:col-span-3 lg:col-start-10">
+                Case Study <span className="ml-1.5 text-accent-ink">({item.index})</span>
+              </p>
+            </div>
+            <div
+              aria-hidden
+              data-header-line
+              data-stagger-in
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-line"
+            />
           </div>
 
           <div className="mt-10 grid-layout gap-y-6 sm:mt-14">
-            <h1 className="col-span-full text-h2 lg:col-span-9">{item.title}</h1>
-            <p className="col-span-full max-w-[58ch] text-lead text-muted lg:col-span-8">
+            <h1 data-split data-stagger-in className="col-span-full text-h2 lg:col-span-9">
+              {item.title}
+            </h1>
+            <p
+              data-reveal
+              data-stagger-in
+              className="col-span-full max-w-[58ch] text-lead text-muted lg:col-span-8"
+            >
               {item.summary}
             </p>
           </div>
@@ -97,7 +111,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         <div className="container-x mt-10 sm:mt-14">
           <div
             style={{ viewTransitionName: `work-${item.slug}` }}
-            className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface lg:aspect-[16/9]"
+            className="vt-work-cover relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface"
           >
             {isPlaceholderMedia(item.cover) ? (
               <MediaPlaceholder
@@ -110,6 +124,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 src={item.cover}
                 alt={item.coverAlt}
                 fill
+                quality={95}
                 priority
                 fetchPriority="high"
                 placeholder="blur"
@@ -122,28 +137,35 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
         {/* Overview meta grid */}
         <div className="container-x mt-10 sm:mt-12">
-          <dl className="grid-layout gap-y-8 border-y border-line py-7">
-            <div className="col-span-2 sm:col-span-4 lg:col-span-2">
+          <dl
+            data-reveal-group
+            data-stagger-in
+            className="grid-layout gap-y-8 border-y border-line py-7"
+          >
+            <div data-reveal-item className="col-span-2 sm:col-span-4 lg:col-span-2">
               <dt className="label-mono text-muted">Role</dt>
               <dd className="mt-2 text-sm text-fg">{item.role}</dd>
             </div>
 
-            <div className="col-span-2 sm:col-span-4 lg:col-span-2 lg:col-start-3">
+            <div data-reveal-item className="col-span-2 sm:col-span-4 lg:col-span-2 lg:col-start-3">
               <dt className="label-mono text-muted">Timeline</dt>
               <dd className="mt-2 text-sm text-fg">{item.timeline}</dd>
             </div>
 
-            <div className="col-span-2 sm:col-span-4 lg:col-span-3 lg:col-start-5">
+            <div data-reveal-item className="col-span-2 sm:col-span-4 lg:col-span-3 lg:col-start-5">
               <dt className="label-mono text-muted">Team</dt>
               <dd className="mt-2 text-sm text-fg">{item.team}</dd>
             </div>
 
-            <div className="col-span-2 sm:col-span-4 lg:col-span-3 lg:col-start-8">
+            <div data-reveal-item className="col-span-2 sm:col-span-4 lg:col-span-3 lg:col-start-8">
               <dt className="label-mono text-muted">Stack</dt>
               <dd className="mt-2 label-mono text-fg">{item.stack.join(" · ")}</dd>
             </div>
 
-            <div className="col-span-full flex flex-wrap items-start gap-x-5 gap-y-2 lg:col-span-2 lg:col-start-11 lg:justify-end">
+            <div
+              data-reveal-item
+              className="col-span-full flex flex-wrap items-start gap-x-5 gap-y-2 lg:col-span-2 lg:col-start-11 lg:justify-end"
+            >
               <dt className="sr-only">Links</dt>
               {item.live && (
                 <dd>
@@ -154,7 +176,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                     className="group inline-flex items-center gap-1.5 label-mono text-fg"
                   >
                     <span className="link-wipe">Live</span>
-                    <ArrowUpRight className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-3.5 text-accent-ink transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
                   </a>
                 </dd>
               )}
@@ -164,10 +186,10 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                     href={item.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors hover:text-fg"
+                    className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
                   >
                     <span className="link-wipe">GitHub</span>
-                    <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-3.5 transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
                   </a>
                 </dd>
               )}
@@ -182,7 +204,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         <CaseGallery media={gallery} projectTitle={item.title} />
 
         {/* Next Project */}
-        <NextProject item={next} />
+        <NextProject item={next} currentSlug={item.slug} />
       </RevealScope>
     </article>
   );

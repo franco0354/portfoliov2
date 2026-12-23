@@ -17,20 +17,37 @@ export function CaseSection({
 }) {
   return (
     <section className="container-x pt-16 sm:pt-20 lg:pt-24">
-      <div className="grid-layout gap-y-8 border-t border-line pt-8 sm:pt-10">
-        <div className="col-span-full lg:col-span-4">
-          <p className="label-mono text-accent-ink">({index})</p>
-          <h2 className="mt-3 font-display text-h3 font-medium text-fg">{title}</h2>
-        </div>
+      <div data-section-header className="relative pt-8 sm:pt-10">
+        <div
+          aria-hidden
+          data-header-line
+          className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-line"
+        />
+        <div className="grid-layout gap-y-8">
+          <div className="col-span-full lg:col-span-4">
+            <p data-header-meta className="label-mono text-accent-ink">
+              ({index})
+            </p>
+            <h2 data-split className="mt-3 font-display text-h3 font-medium text-fg">
+              {title}
+            </h2>
+          </div>
 
-        <div className="col-span-full space-y-6 lg:col-span-7 lg:col-start-6">{children}</div>
+          <div data-reveal className="col-span-full space-y-6 lg:col-span-7 lg:col-start-6">
+            {children}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
 export function DecisionList({ children }: { children: React.ReactNode }) {
-  return <div className="divide-y divide-line border-y border-line">{children}</div>;
+  return (
+    <div data-reveal-group className="divide-y divide-line border-y border-line">
+      {children}
+    </div>
+  );
 }
 
 export function Decision({
@@ -43,7 +60,7 @@ export function Decision({
   children: React.ReactNode;
 }) {
   return (
-    <div className="py-6 first:pt-5 last:pb-5">
+    <div data-reveal-item className="py-6 first:pt-5 last:pb-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="font-display text-lead font-medium text-fg">{title}</h3>
         <span className="label-mono text-muted">{tradeoff}</span>
@@ -55,10 +72,11 @@ export function Decision({
 
 export function OutcomeList({ items }: { items: { label: string; detail: string }[] }) {
   return (
-    <ol className="divide-y divide-line border-y border-line">
+    <ol data-reveal-group className="divide-y divide-line border-y border-line">
       {items.map((item, i) => (
         <li
           key={item.label}
+          data-reveal-item
           className="grid grid-cols-1 gap-x-6 gap-y-2 py-5 sm:grid-cols-12 sm:items-baseline"
         >
           <span className="label-mono text-accent-ink sm:col-span-1">

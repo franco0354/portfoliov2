@@ -40,6 +40,8 @@ export type WorkItem = {
   timeline: string;
   summary: string;
   stack: string[];
+  /** Extra search terms for the command palette beyond `stack`. */
+  keywords?: string[];
   cover: WorkCover;
   coverAlt: string;
   live?: string;
@@ -67,6 +69,7 @@ export const workItems: WorkItem[] = [
       "Zustand",
       "Resend",
     ],
+    keywords: ["enrollment", "analytics", "edtech"],
     // TODO(franco): add screenshot — swap `analyticsCover` for an anonymized campaign pacing & spend dashboard (and keep this login screen last in work-gallery.ts)
     cover: analyticsCover,
     coverAlt: "Enrolla Analytics passwordless sign-in screen for college marketing teams",

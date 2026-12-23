@@ -63,11 +63,15 @@ export function MobileMenu() {
 
           <nav aria-label="Mobile" className="mt-10 border-t border-line">
             <ul>
-              {nav.map((item) => {
+              {nav.map((item, idx) => {
                 const id = item.href.split("#")[1] ?? "";
                 const isActive = activeSection === id;
                 return (
-                  <li key={item.href} className="border-b border-line">
+                  <li
+                    key={item.href}
+                    style={{ "--i": idx } as React.CSSProperties}
+                    className="menu-link-item border-b border-line"
+                  >
                     <NavLink
                       href={item.href}
                       onNavigate={close}

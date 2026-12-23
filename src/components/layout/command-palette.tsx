@@ -13,6 +13,7 @@ import { profile } from "@/content/profile";
 import { workItems } from "@/content/work";
 import { copyText } from "@/lib/clipboard";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
+import { markRouteTransition } from "@/lib/view-transition";
 
 type Props = { open: boolean; onOpenChange: (open: boolean) => void };
 
@@ -78,11 +79,11 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
       items: workItems.map((item) => ({
         label: item.title,
         hint: item.year,
-        keywords:
-          item.slug === "enrolla-analytics"
-            ? [...item.stack, "enrollment", "analytics", "edtech"]
-            : item.stack,
-        action: () => router.push(`/work/${item.slug}`),
+        keywords: item.keywords ? [...item.stack, ...item.keywords] : item.stack,
+        action: () => {
+          markRouteTransition();
+          router.push(`/work/${item.slug}`);
+        },
       })),
     },
     {

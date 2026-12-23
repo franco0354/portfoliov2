@@ -120,17 +120,30 @@ export function CaseGallery({ media, projectTitle }: Props) {
 
   return (
     <section aria-labelledby="gallery-title" className="container-x pt-16 sm:pt-20 lg:pt-24">
-      <div className="grid-layout border-t border-line pt-8 sm:pt-10">
-        <div className="col-span-full flex items-baseline justify-between lg:col-span-12">
-          <div>
-            <p className="label-mono text-accent-ink">(Gallery)</p>
-            <h2 id="gallery-title" className="mt-2 font-display text-h3 font-medium text-fg">
-              Screens &amp; details
-            </h2>
+      <div data-section-header className="relative pt-8 sm:pt-10">
+        <div
+          aria-hidden
+          data-header-line
+          className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-line"
+        />
+        <div className="grid-layout">
+          <div className="col-span-full flex items-baseline justify-between lg:col-span-12">
+            <div>
+              <p data-header-meta className="label-mono text-accent-ink">
+                (Gallery)
+              </p>
+              <h2
+                id="gallery-title"
+                data-split
+                className="mt-2 font-display text-h3 font-medium text-fg"
+              >
+                Screens &amp; details
+              </h2>
+            </div>
+            <p data-header-meta className="label-mono text-muted">
+              {pad(media.length)} {media.length === 1 ? "Frame" : "Frames"}
+            </p>
           </div>
-          <p className="label-mono text-muted">
-            {pad(media.length)} {media.length === 1 ? "Frame" : "Frames"}
-          </p>
         </div>
       </div>
 
@@ -139,6 +152,7 @@ export function CaseGallery({ media, projectTitle }: Props) {
         aria-roledescription="carousel"
         aria-label={`${projectTitle} image gallery`}
         onKeyDown={handleKeyDown}
+        data-reveal
         className="mt-8 sm:mt-10"
       >
         <div className="sr-only" aria-live="polite" aria-atomic="true">
@@ -174,9 +188,10 @@ export function CaseGallery({ media, projectTitle }: Props) {
                       src={slide.src}
                       alt={slide.alt}
                       fill
+                      quality={95}
                       placeholder="blur"
                       sizes="(max-width: 1024px) 100vw, 90vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+                      className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.015] motion-safe:fine:group-hover:scale-[1.015]"
                     />
                   )}
                 </button>
@@ -305,6 +320,7 @@ export function CaseGallery({ media, projectTitle }: Props) {
                   src={current.src}
                   alt={current.alt}
                   fill
+                  quality={95}
                   sizes="100vw"
                   className="object-contain"
                 />
