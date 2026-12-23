@@ -397,25 +397,25 @@ html.lenis body {
   letter-spacing: -0.035em;
 }
 
-/* ── Footer wordmark: sized to fill the container width ────────────── */
+/* ── Footer wordmark: full height across container width ──────────── */
 
 .wordmark-wrap {
   container-type: inline-size;
 }
 
 .wordmark {
-  font-size: 14.05cqi;
-  line-height: 0.82;
-  letter-spacing: -0.055em;
-  margin-left: -0.05em;
-  padding-bottom: 0.26em;
+  font-size: 13.6cqi;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  margin-left: -0.03em;
+  padding-top: 0.06em;
+  padding-bottom: 0.16em;
 }
 
-/* Clip only the bottom edge so letters can rise from below without the
-   negative tracking cropping their side bearings. */
+/* Clip only the bottom edge cleanly while keeping ascenders & descenders full height. */
 .wordmark-mask {
   display: inline-block;
-  clip-path: inset(-50% -50% -0.3em -50%);
+  clip-path: inset(-15% -20% -0.22em -20%);
 }
 
 /* ── Case study fullscreen lightbox (<dialog>) ────────────────────── */

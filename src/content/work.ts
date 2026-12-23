@@ -5,6 +5,7 @@ import pinoyCodeXCover from "@/assets/img/work/pinoy-code-x-cover.webp";
 import reboluzyonCover from "@/assets/img/work/reboluzyon-cover.webp";
 import todoListCover from "@/assets/img/work/todo-list-cover.webp";
 import weatherCover from "@/assets/img/work/weather-cover.webp";
+import { githubRepo } from "@/content/links";
 
 export type WorkItem = {
   slug: string;
@@ -46,6 +47,8 @@ export const workItems: WorkItem[] = [
     cover: analyticsCover,
     coverAlt: "Enrolla Analytics passwordless sign-in screen for college marketing teams",
     live: "https://analytics.enrolla.com/",
+    // TODO(franco): confirm handle — uses akatsuki0354 instead of canonical franco0354
+    // TODO(franco): confirm it is OK to publish a public link to the Enrolla Analytics employer repository (or remove `github`)
     github: "https://github.com/akatsuki0354/analytics-dashboard",
   },
   {
@@ -93,7 +96,7 @@ export const workItems: WorkItem[] = [
     coverAlt:
       "Messenger App dark two-pane workspace showing conversation list, media and PDF attachments, reactions and voice note player",
     live: "https://messenger-app-i.vercel.app/",
-    github: "https://github.com/franco0354/messanger-app",
+    github: githubRepo("messanger-app"),
   },
   {
     slug: "weather-dashboard",
@@ -110,7 +113,7 @@ export const workItems: WorkItem[] = [
     coverAlt:
       "Atmos Weather Dashboard dark mode showing current station telemetry, saved cities and 24-hour SVG temperature curve",
     live: "https://atweather.vercel.app/",
-    github: "https://github.com/franco0354/weather",
+    github: githubRepo("weather"),
   },
   {
     slug: "todo-list",
@@ -127,7 +130,7 @@ export const workItems: WorkItem[] = [
     coverAlt:
       "Folio Todo List dark paper-and-ink workspace with Today view, custom lists sidebar and an inline expanded task card with subtasks",
     live: "https://folio-todo-app.vercel.app/",
-    github: "https://github.com/franco0354/Folio",
+    github: githubRepo("Folio"),
   },
 ];
 

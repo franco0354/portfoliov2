@@ -35,11 +35,11 @@ export function ThemeToggle({ className }: { className?: string }) {
       data-requires-js
       data-cursor-magnetic
       className={cn(
-        "group inline-flex size-9 items-center justify-center rounded-sm text-muted transition-colors duration-200 hover:text-fg",
+        "group inline-flex size-10 min-h-10 min-w-10 items-center justify-center rounded-sm text-muted transition-colors duration-200 hover:text-fg",
         className,
       )}
     >
-      <Contrast className="transition-transform duration-500 ease-out light:-scale-x-100" />
+      <Contrast className="size-4 transition-transform duration-500 ease-out light:-scale-x-100" />
     </button>
   );
 }

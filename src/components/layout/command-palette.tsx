@@ -78,7 +78,10 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
       items: workItems.map((item) => ({
         label: item.title,
         hint: item.year,
-        keywords: item.stack,
+        keywords:
+          item.slug === "enrolla-analytics"
+            ? [...item.stack, "enrollment", "analytics", "edtech"]
+            : item.stack,
         action: () => router.push(`/work/${item.slug}`),
       })),
     },

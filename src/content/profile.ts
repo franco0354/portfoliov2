@@ -1,3 +1,5 @@
+import { GITHUB_HANDLE, GITHUB_URL } from "@/content/links";
+
 /**
  * Identity and contact details. This is the single source of truth: the header,
  * hero, contact section, JSON-LD, OG images and command palette all read from here.
@@ -34,7 +36,7 @@ export const profile = {
   url: "https://francogregorio.com",
   resume: "/FrancoGregorioResume.pdf",
   socials: [
-    { label: "GitHub", handle: "franco0354", href: "https://github.com/franco0354" },
+    { label: "GitHub", handle: GITHUB_HANDLE, href: GITHUB_URL },
     {
       label: "LinkedIn",
       handle: "franco-gregorio-dev",
@@ -44,10 +46,11 @@ export const profile = {
   currentCompany: { name: "Enrolla", url: "https://enrolla.com" },
 } as const;
 
-export type NavItem = { index: string; label: string; href: string };
+export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
-  { index: "02", label: "Work", href: "/#work" },
-  { index: "03", label: "About", href: "/#about" },
-  { index: "07", label: "Contact", href: "/#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ];

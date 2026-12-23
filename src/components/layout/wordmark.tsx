@@ -3,11 +3,12 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { loadGsap, waitForScrollIntent } from "@/lib/gsap";
+import { gsapEase } from "@/lib/motion";
 
 /**
- * Giant footer wordmark. Letters rise out of individual masks, scrubbed to the
- * last stretch of scroll. Without JS or with reduced motion it's simply there.
- * Decorative (aria-hidden): the name already appears in the header and footer.
+ * Giant footer wordmark. Shown at full height once scrolled into view via a
+ * one-shot reveal (never left partially cropped at page bottom). Without JS or
+ * with reduced motion it renders settled immediately. Decorative (aria-hidden).
  */
 export function Wordmark({ text }: { text: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -27,16 +28,17 @@ export function Wordmark({ text }: { text: string }) {
         const ctx = gsap.context(() => {
           gsap.fromTo(
             "[data-letter]",
-            { yPercent: 150 },
+            { yPercent: 32, opacity: 0 },
             {
               yPercent: 0,
-              ease: "none",
-              stagger: 0.035,
+              opacity: 1,
+              duration: 0.65,
+              ease: gsapEase.out,
+              stagger: 0.02,
               scrollTrigger: {
                 trigger: root,
-                start: "top bottom",
-                end: "bottom bottom",
-                scrub: 0.8,
+                start: "top 98%",
+                once: true,
               },
             },
           );

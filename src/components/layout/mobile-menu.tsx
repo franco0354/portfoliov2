@@ -6,16 +6,9 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { NavLink } from "@/components/ui/nav-link";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { useLenis } from "@/hooks/use-lenis";
-import { profile } from "@/content/profile";
+import { nav, profile } from "@/content/profile";
 
 const MENU_ID = "site-menu";
-
-const links = [
-  { index: "02", label: "Work", href: "/#work" },
-  { index: "03", label: "About", href: "/#about" },
-  { index: "04", label: "Experience", href: "/#experience" },
-  { index: "07", label: "Contact", href: "/#contact" },
-];
 
 /**
  * Full-screen mobile menu built on the Popover API. It opens and closes
@@ -65,7 +58,7 @@ export function MobileMenu() {
 
           <nav aria-label="Mobile" className="mt-10 border-t border-line">
             <ul>
-              {links.map((item) => (
+              {nav.map((item) => (
                 <li key={item.href} className="border-b border-line">
                   <NavLink
                     href={item.href}
@@ -75,7 +68,6 @@ export function MobileMenu() {
                     <span className="font-display text-[2.75rem] leading-none font-medium tracking-[-0.035em]">
                       {item.label}
                     </span>
-                    <span className="label-mono text-muted">{item.index}</span>
                   </NavLink>
                 </li>
               ))}
