@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { profile } from "@/content/profile";
 
 /**
- * 08 Contact. Confident editorial CTA, oversized clickable copy-to-clipboard
+ * 07 Contact. Confident editorial CTA, oversized clickable copy-to-clipboard
  * email, social links and direct résumé download. No generic form wall.
  */
 export function Contact() {
@@ -15,7 +15,7 @@ export function Contact() {
       <RevealScope>
         <SectionHeader
           id="contact"
-          index="08"
+          index="07"
           label="Contact"
           aside="Direct"
           title="Let’s talk about what you’re building."

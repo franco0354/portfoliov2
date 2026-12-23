@@ -15,7 +15,7 @@ const links = [
   { index: "02", label: "Work", href: "/#work" },
   { index: "03", label: "About", href: "/#about" },
   { index: "04", label: "Experience", href: "/#experience" },
-  { index: "08", label: "Contact", href: "/#contact" },
+  { index: "07", label: "Contact", href: "/#contact" },
 ];
 
 /**

@@ -7,6 +7,8 @@ const mdxLoaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   reboluzyon: () => import("@/content/work/reboluzyon.mdx"),
   "pinoy-code-x": () => import("@/content/work/pinoy-code-x.mdx"),
   "messenger-app": () => import("@/content/work/messenger-app.mdx"),
+  "weather-dashboard": () => import("@/content/work/weather-dashboard.mdx"),
+  "todo-list": () => import("@/content/work/todo-list.mdx"),
 };
 
 export type CaseStudy = {

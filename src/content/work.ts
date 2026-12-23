@@ -1,8 +1,10 @@
 import type { StaticImageData } from "next/image";
 import analyticsCover from "@/assets/img/analytics.png";
-import messengerCover from "@/assets/img/messenger.png";
+import messengerCover from "@/assets/img/work/messenger-cover.webp";
 import pinoyCodeXCover from "@/assets/img/work/pinoy-code-x-cover.webp";
 import reboluzyonCover from "@/assets/img/work/reboluzyon-cover.webp";
+import todoListCover from "@/assets/img/work/todo-list-cover.webp";
+import weatherCover from "@/assets/img/work/weather-cover.webp";
 
 export type WorkItem = {
   slug: string;
@@ -80,16 +82,52 @@ export const workItems: WorkItem[] = [
     slug: "messenger-app",
     index: "04",
     title: "Messenger App",
-    year: "2024",
+    year: "2026",
     role: "Solo · Full-Stack",
     team: "Solo",
-    timeline: "2024",
+    timeline: "2026",
     summary:
-      "Real-time chat application with Email, Google and Facebook sign-in, live Firestore synchronization and a responsive split-panel layout.",
-    stack: ["Next.js", "Firebase", "Firestore", "Tailwind CSS"],
+      "Real-time messaging web app with direct and group conversations, Supabase Broadcast typing indicators, presence, voice notes, reactions and signed file attachments.",
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Radix UI", "Zod"],
     cover: messengerCover,
-    coverAlt: "Messenger App split-screen authentication interface",
-    github: "https://github.com/akatsuki0354/practice_app_messenger",
+    coverAlt:
+      "Messenger App dark two-pane workspace showing conversation list, media and PDF attachments, reactions and voice note player",
+    live: "https://messenger-app-i.vercel.app/",
+    github: "https://github.com/franco0354/messanger-app",
+  },
+  {
+    slug: "weather-dashboard",
+    index: "05",
+    title: "Weather Dashboard",
+    year: "2026",
+    role: "Solo · Frontend",
+    team: "Solo",
+    timeline: "2026",
+    summary:
+      "Swiss-editorial weather instrument (Atmos) delivering 48-hour SVG temperature curves, 10-day forecasts, an 8-cell atmospheric telemetry grid, lifestyle guidance and live RainViewer radar maps.",
+    stack: ["React", "Tailwind CSS", "Leaflet", "Open-Meteo", "RainViewer"],
+    cover: weatherCover,
+    coverAlt:
+      "Atmos Weather Dashboard dark mode showing current station telemetry, saved cities and 24-hour SVG temperature curve",
+    live: "https://atweather.vercel.app/",
+    github: "https://github.com/franco0354/weather",
+  },
+  {
+    slug: "todo-list",
+    index: "06",
+    title: "Todo List",
+    year: "2026",
+    role: "Solo · Frontend",
+    team: "Solo",
+    timeline: "2026",
+    summary:
+      "Local-first, keyboard-driven daily task manager (Folio) with natural-language date parsing, inline #list tagging, subtasks, 50-step undo/redo history and JSON backup.",
+    stack: ["React", "TypeScript", "Vite", "Vitest"],
+    cover: todoListCover,
+    coverAlt:
+      "Folio Todo List dark paper-and-ink workspace with Today view, custom lists sidebar and an inline expanded task card with subtasks",
+    live: "https://folio-todo-app.vercel.app/",
+    github: "https://github.com/franco0354/Folio",
   },
 ];
 

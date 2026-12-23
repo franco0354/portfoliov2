@@ -29,8 +29,7 @@ const sections = [
   { label: "Experience", id: "experience", index: "04" },
   { label: "Capabilities", id: "capabilities", index: "05" },
   { label: "Principles", id: "principles", index: "06" },
-  { label: "Lab", id: "lab", index: "07" },
-  { label: "Contact", id: "contact", index: "08" },
+  { label: "Contact", id: "contact", index: "07" },
 ];
 
 /** ⌘K palette. Loaded on first open, so it costs nothing until it's used. */

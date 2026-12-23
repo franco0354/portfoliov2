@@ -52,7 +52,7 @@ export function SelectedWork() {
               data-split
               className="col-span-full text-h2 lg:col-span-7 lg:col-start-3"
             >
-              Four builds, shipped end to end.
+              Six builds, shipped end to end.
             </h2>
 
             <div className="col-span-full lg:col-span-3 lg:col-start-10 lg:justify-self-end">

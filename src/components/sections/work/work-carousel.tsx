@@ -241,6 +241,18 @@ export function WorkCarousel({ items }: Props) {
                             <ArrowUpRight className="size-3 transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </a>
                         )}
+
+                        {item.github && (
+                          <a
+                            href={item.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors duration-200 hover:text-fg"
+                          >
+                            <span className="link-wipe">Code</span>
+                            <ArrowUpRight className="size-3 transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
