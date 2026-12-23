@@ -4,7 +4,9 @@ import { ArrowRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 
-export function NextProject({ item }: { item: WorkItem }) {
+export function NextProject({ item, currentSlug }: { item: WorkItem; currentSlug?: string }) {
+  const enableVt = item.slug !== currentSlug;
+
   return (
     <section aria-label="Next project" className="container-x pt-20 sm:pt-28 lg:pt-32">
       <div data-section-header className="relative pt-10 sm:pt-14">
@@ -36,8 +38,12 @@ export function NextProject({ item }: { item: WorkItem }) {
 
           <div className="col-span-full overflow-hidden rounded-md border border-line bg-surface lg:col-span-4 lg:col-start-9">
             <div
-              style={{ viewTransitionName: `work-${item.slug}` }}
-              className="vt-work-cover relative aspect-[16/10] w-full overflow-hidden"
+              style={enableVt ? { viewTransitionName: `work-${item.slug}` } : undefined}
+              className={
+                enableVt
+                  ? "vt-work-cover relative aspect-[16/10] w-full overflow-hidden"
+                  : "relative aspect-[16/10] w-full overflow-hidden"
+              }
             >
               {isPlaceholderMedia(item.cover) ? (
                 <MediaPlaceholder

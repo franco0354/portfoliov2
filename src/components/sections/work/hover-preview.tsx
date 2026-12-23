@@ -90,7 +90,9 @@ export function HoverPreview({ items, activeSlug }: Props) {
         fill: "forwards",
       });
       outAnim.onfinish = () => {
+        prevEl.style.opacity = "0";
         prevEl.style.willChange = "";
+        outAnim.cancel();
       };
     }
 
@@ -107,6 +109,7 @@ export function HoverPreview({ items, activeSlug }: Props) {
     inAnim.onfinish = () => {
       nextEl.style.clipPath = "inset(0% 0% 0% 0%)";
       nextEl.style.willChange = "";
+      inAnim.cancel();
     };
 
     prevIdxRef.current = resolvedNext;

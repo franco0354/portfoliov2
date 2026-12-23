@@ -204,7 +204,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         <CaseGallery media={gallery} projectTitle={item.title} />
 
         {/* Next Project */}
-        <NextProject item={next} />
+        <NextProject item={next} currentSlug={item.slug} />
       </RevealScope>
     </article>
   );

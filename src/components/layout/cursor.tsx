@@ -107,7 +107,7 @@ export function Cursor() {
       incoming.style.opacity = "1";
       incoming.style.transform = "translate3d(0, 0, 0)";
 
-      outgoing.animate(
+      const outAnim = outgoing.animate(
         [
           { opacity: 1, transform: "translate3d(0, 0, 0)" },
           { opacity: 0, transform: "translate3d(0, -6px, 0)" },
@@ -118,8 +118,14 @@ export function Cursor() {
           fill: "forwards",
         },
       );
+      outAnim.onfinish = () => {
+        outgoing.style.opacity = "0";
+        outgoing.style.transform = "";
+        outgoing.textContent = "";
+        outAnim.cancel();
+      };
 
-      incoming.animate(
+      const inAnim = incoming.animate(
         [
           { opacity: 0, transform: "translate3d(0, 6px, 0)" },
           { opacity: 1, transform: "translate3d(0, 0, 0)" },
@@ -130,6 +136,11 @@ export function Cursor() {
           fill: "forwards",
         },
       );
+      inAnim.onfinish = () => {
+        incoming.style.opacity = "1";
+        incoming.style.transform = "translate3d(0, 0, 0)";
+        inAnim.cancel();
+      };
 
       syncState();
     };
