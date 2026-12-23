@@ -1,6 +1,12 @@
 import type { ComponentType } from "react";
 import { workGalleries, type WorkMedia } from "@/content/work-gallery";
-import { getNextWork, getWorkBySlug, workItems, type WorkItem } from "@/content/work";
+import {
+  getNextWork,
+  getWorkBySlug,
+  isPlaceholderMedia,
+  workItems,
+  type WorkItem,
+} from "@/content/work";
 
 const mdxLoaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "enrolla-analytics": () => import("@/content/work/enrolla-analytics.mdx"),
@@ -28,11 +34,13 @@ export async function loadCaseStudy(slug: string): Promise<CaseStudy | null> {
   if (!item || !loader) return null;
 
   const mod = await loader();
+  const fallback: WorkMedia = isPlaceholderMedia(item.cover)
+    ? item.cover
+    : { src: item.cover, alt: item.coverAlt, caption: item.summary };
+
   return {
     item,
-    gallery: workGalleries[slug] ?? [
-      { src: item.cover, alt: item.coverAlt, caption: item.summary },
-    ],
+    gallery: workGalleries[slug] ?? [fallback],
     next: getNextWork(slug),
     Content: mod.default,
   };

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import type { WorkItem } from "@/content/work";
+import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
+import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 import { useLerpFollow } from "@/hooks/use-lerp-follow";
 import { cn } from "@/lib/utils";
 
@@ -51,14 +52,23 @@ export function HoverPreview({ items, activeSlug }: Props) {
               isCurrent ? "scale-100 opacity-100" : "scale-105 opacity-0",
             )}
           >
-            <Image
-              src={item.cover}
-              alt=""
-              fill
-              sizes="352px"
-              placeholder="blur"
-              className="object-cover object-top"
-            />
+            {isPlaceholderMedia(item.cover) ? (
+              <MediaPlaceholder
+                label={item.cover.label}
+                title={item.cover.title}
+                todo={item.cover.todo}
+                compact
+              />
+            ) : (
+              <Image
+                src={item.cover}
+                alt=""
+                fill
+                sizes="352px"
+                placeholder="blur"
+                className="object-cover object-top"
+              />
+            )}
           </div>
         );
       })}

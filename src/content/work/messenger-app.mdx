@@ -17,13 +17,24 @@ Messenger App was rebuilt from the ground up to pair a calm two-pane web messagi
 
 <CaseSection index="03" title="Key Decisions & Trade-offs">
 
+{/* TODO(franco): verify helper names (`requireAuth` / `requireParticipant`), group/attachment limits (50 members, 5 files / 25 MB, 1-hour signed URLs), and `/preview` claims match github.com/franco0354/messanger-app */}
+
 <DecisionList>
   <Decision title="Defense-in-depth route checks alongside RLS" tradeoff="Extra server logic vs. IDOR safety">
     Row Level Security protects tables in Postgres, while explicit server-side `requireAuth()` and `requireParticipant()` guards on every Route Handler reject unauthorized conversation reads, edits or signed-URL requests before touching storage or RPCs.
   </Decision>
 
-  <Decision title="Zero-auth interactive /preview route" tradeoff="Mock-data upkeep vs. immediate review">
-    Gating the entire app behind OAuth hides the core two-pane thread UI from portfolio visitors. Maintaining a standalone `/preview` shell with simulated threads, photo and PDF cards, reactions and voice notes lets anyone evaluate the interface immediately.
+<Decision
+  title="Zero-auth interactive /preview route"
+  tradeoff="Mock-data upkeep vs. immediate review"
+>
+  Gating the entire app behind OAuth hides the core two-pane thread UI from portfolio visitors.
+  Maintaining a standalone `/preview` shell with simulated threads, photo and PDF cards, reactions
+  and voice notes lets anyone evaluate the interface immediately.
+</Decision>
+
+  <Decision title="Magic-byte inspection before issuing short-lived signed URLs" tradeoff="Upload validation work vs. storage safety">
+    Checking file extensions or client MIME headers alone lets disguised payloads slip into shared storage. Validating uploads against both MIME allowlists and magic-byte signatures before serving 1-hour private signed URLs adds upload handler logic, but keeps attachment access scoped to conversation participants.
   </Decision>
 </DecisionList>
 

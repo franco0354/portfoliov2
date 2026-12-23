@@ -1,11 +1,32 @@
 import type { StaticImageData } from "next/image";
-import analyticsCover from "@/assets/img/analytics.png";
 import messengerCover from "@/assets/img/work/messenger-cover.webp";
-import pinoyCodeXCover from "@/assets/img/work/pinoy-code-x-cover.webp";
 import reboluzyonCover from "@/assets/img/work/reboluzyon-cover.webp";
 import todoListCover from "@/assets/img/work/todo-list-cover.webp";
 import weatherCover from "@/assets/img/work/weather-cover.webp";
 import { githubRepo } from "@/content/links";
+
+export type WorkPlaceholderMedia = {
+  kind: "placeholder";
+  label: string;
+  title: string;
+  alt: string;
+  caption: string;
+  todo: string;
+};
+
+export type WorkImageMedia = {
+  kind?: "image";
+  src: StaticImageData;
+  alt: string;
+  caption: string;
+};
+
+export type WorkMedia = WorkImageMedia | WorkPlaceholderMedia;
+export type WorkCover = StaticImageData | WorkPlaceholderMedia;
+
+export function isPlaceholderMedia(media: WorkCover | WorkMedia): media is WorkPlaceholderMedia {
+  return "kind" in media && media.kind === "placeholder";
+}
 
 export type WorkItem = {
   slug: string;
@@ -17,10 +38,32 @@ export type WorkItem = {
   timeline: string;
   summary: string;
   stack: string[];
-  cover: StaticImageData;
+  cover: WorkCover;
   coverAlt: string;
   live?: string;
   github?: string;
+};
+
+// TODO(franco): add screenshot — replace Enrolla cover placeholder with anonymized campaign pacing & spend dashboard (redact client names/figures)
+export const enrollaDashboardSlot: WorkPlaceholderMedia = {
+  kind: "placeholder",
+  label: "Enrolla · Dashboard",
+  title: "Campaign pacing & cross-channel spend dashboard (anonymized)",
+  alt: "Placeholder slot for anonymized Enrolla Analytics campaign pacing and Google/Meta spend dashboard",
+  caption:
+    "Anonymized campaign pacing and Google/Meta ad spend view backed by pre-aggregated BigQuery dbt marts.",
+  todo: "TODO(franco): add screenshot — anonymized Enrolla campaign pacing dashboard",
+};
+
+// TODO(franco): add screenshot — replace Pinoy Code X cover placeholder with populated directory showing non-zero category counts (old login screenshot with '0' counts was intentionally removed)
+export const pinoyCodeXDirectorySlot: WorkPlaceholderMedia = {
+  kind: "placeholder",
+  label: "Pinoy Code X · Directory",
+  title: "Populated developer resource directory with non-zero category counts",
+  alt: "Placeholder slot for populated Pinoy Code X developer resource directory with non-zero category counts",
+  caption:
+    "Populated resource directory across Design, Code, Icons, AI Tools, Database, Hosting and Generators with non-zero counts.",
+  todo: "TODO(franco): add screenshot — populated Pinoy Code X directory (non-zero counts)",
 };
 
 export const workItems: WorkItem[] = [
@@ -44,8 +87,8 @@ export const workItems: WorkItem[] = [
       "Zustand",
       "Resend",
     ],
-    cover: analyticsCover,
-    coverAlt: "Enrolla Analytics passwordless sign-in screen for college marketing teams",
+    cover: enrollaDashboardSlot,
+    coverAlt: enrollaDashboardSlot.alt,
     live: "https://analytics.enrolla.com/",
     // TODO(franco): confirm handle — uses akatsuki0354 instead of canonical franco0354
     // TODO(franco): confirm it is OK to publish a public link to the Enrolla Analytics employer repository (or remove `github`)
@@ -77,8 +120,8 @@ export const workItems: WorkItem[] = [
     summary:
       "Curated developer resource directory organizing UI libraries, code snippets, roadmaps, icon packs, databases and hosting tools behind Supabase OAuth.",
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    cover: pinoyCodeXCover,
-    coverAlt: "Pinoy Code X login and categorized developer resource overview",
+    cover: pinoyCodeXDirectorySlot,
+    coverAlt: pinoyCodeXDirectorySlot.alt,
     live: "https://pinoycodex.vercel.app/",
   },
   {

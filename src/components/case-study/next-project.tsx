@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { ArrowRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
-import type { WorkItem } from "@/content/work";
+import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 
 export function NextProject({ item }: { item: WorkItem }) {
   return (
@@ -29,14 +30,23 @@ export function NextProject({ item }: { item: WorkItem }) {
 
           <div className="col-span-full overflow-hidden rounded-md border border-line bg-surface lg:col-span-4 lg:col-start-9">
             <div className="relative aspect-[16/10] w-full overflow-hidden">
-              <Image
-                src={item.cover}
-                alt={item.coverAlt}
-                fill
-                placeholder="blur"
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
+              {isPlaceholderMedia(item.cover) ? (
+                <MediaPlaceholder
+                  label={item.cover.label}
+                  title={item.cover.title}
+                  todo={item.cover.todo}
+                  compact
+                />
+              ) : (
+                <Image
+                  src={item.cover}
+                  alt={item.coverAlt}
+                  fill
+                  placeholder="blur"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+              )}
             </div>
           </div>
         </NavLink>

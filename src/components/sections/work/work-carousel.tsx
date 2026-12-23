@@ -4,12 +4,13 @@ import useEmblaCarousel from "embla-carousel-react";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { CarouselControls } from "@/components/ui/carousel/carousel-controls";
 import { useCarouselTween } from "@/components/ui/carousel/use-carousel-tween";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { ParallaxFrame } from "@/components/ui/parallax-frame";
-import type { WorkItem } from "@/content/work";
+import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 import { clamp, cn } from "@/lib/utils";
 
 type Props = { items: WorkItem[] };
@@ -164,16 +165,24 @@ export function WorkCarousel({ items }: Props) {
                       className="aspect-[16/10] w-full lg:aspect-[16/9]"
                     >
                       <div data-slide-parallax className="relative size-full will-change-transform">
-                        <Image
-                          src={item.cover}
-                          alt={item.coverAlt}
-                          fill
-                          draggable={false}
-                          placeholder="blur"
-                          priority={index === 0}
-                          sizes="(max-width: 640px) 88vw, (max-width: 1024px) 80vw, 66vw"
-                          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                        />
+                        {isPlaceholderMedia(item.cover) ? (
+                          <MediaPlaceholder
+                            label={item.cover.label}
+                            title={item.cover.title}
+                            todo={item.cover.todo}
+                          />
+                        ) : (
+                          <Image
+                            src={item.cover}
+                            alt={item.coverAlt}
+                            fill
+                            draggable={false}
+                            placeholder="blur"
+                            priority={index === 0}
+                            sizes="(max-width: 640px) 88vw, (max-width: 1024px) 80vw, 66vw"
+                            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                          />
+                        )}
                       </div>
                     </ParallaxFrame>
                   </NavLink>

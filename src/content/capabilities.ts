@@ -4,6 +4,8 @@ export type CapabilityGroup = {
   items: string[];
 };
 
+export const strongestTools = ["TypeScript", "Next.js", "Supabase", "BigQuery & dbt"] as const;
+
 export const capabilityGroups: CapabilityGroup[] = [
   {
     index: "01",

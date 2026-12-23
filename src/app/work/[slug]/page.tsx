@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CaseGallery } from "@/components/case-study/gallery";
+import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { NextProject } from "@/components/case-study/next-project";
 import { ArrowLeft, ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { profile } from "@/content/profile";
-import { getWorkBySlug } from "@/content/work";
+import { getWorkBySlug, isPlaceholderMedia } from "@/content/work";
 import { jsonLdScript } from "@/lib/seo";
 import { getAllWorkSlugs, loadCaseStudy } from "@/lib/work";
 
@@ -98,16 +99,24 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             style={{ viewTransitionName: `work-${item.slug}` }}
             className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface lg:aspect-[16/9]"
           >
-            <Image
-              src={item.cover}
-              alt={item.coverAlt}
-              fill
-              priority
-              fetchPriority="high"
-              placeholder="blur"
-              sizes="(max-width: 1024px) 100vw, 92vw"
-              className="object-cover object-top"
-            />
+            {isPlaceholderMedia(item.cover) ? (
+              <MediaPlaceholder
+                label={item.cover.label}
+                title={item.cover.title}
+                todo={item.cover.todo}
+              />
+            ) : (
+              <Image
+                src={item.cover}
+                alt={item.coverAlt}
+                fill
+                priority
+                fetchPriority="high"
+                placeholder="blur"
+                sizes="(max-width: 1024px) 100vw, 92vw"
+                className="object-cover object-top"
+              />
+            )}
           </div>
         </div>
 
