@@ -1,23 +1,27 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LocalTime } from "@/components/layout/local-time";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useUi } from "@/components/providers/ui-provider";
 import { NavLink } from "@/components/ui/nav-link";
+import { useActiveSection } from "@/hooks/use-active-section";
 import { useScrollDirection } from "@/hooks/use-scroll-direction";
 import { nav, profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
 /**
  * Sticky Swiss-grid header: wordmark at cols 1–3, local time on xl, plain nav
- * links across the middle, command palette and theme toggle on the right.
- * Stays visible on scroll with a crisp hairline + subtle translucent backdrop
- * once scrolled so it never collides with section headers.
+ * links across the middle with scroll-spy / route active state, command palette
+ * and theme toggle on the right. Stays visible on scroll with a crisp hairline
+ * + subtle translucent backdrop once scrolled so it never collides with headers.
  */
 export function Header() {
+  const pathname = usePathname();
   const { atTop } = useScrollDirection();
+  const activeSection = useActiveSection();
   const { setPaletteOpen } = useUi();
   const [isMac, setIsMac] = useState(true);
 
@@ -52,13 +56,32 @@ export function Header() {
           className="hidden sm:col-span-4 sm:col-start-3 sm:flex sm:justify-center lg:col-span-5 lg:col-start-5 xl:col-span-4 xl:col-start-7"
         >
           <ul className="flex items-center gap-5 md:gap-6 lg:gap-7">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <NavLink href={item.href} className="group relative inline-flex text-sm text-fg">
-                  <span className="link-wipe">{item.label}</span>
-                </NavLink>
-              </li>
-            ))}
+            {nav.map((item) => {
+              const id = item.href.split("#")[1] ?? "";
+              const isActive = activeSection === id;
+              return (
+                <li key={item.href}>
+                  <NavLink
+                    href={item.href}
+                    aria-current={isActive ? (pathname === "/" ? "location" : "page") : undefined}
+                    className={cn(
+                      "group relative inline-flex text-sm transition-colors duration-200",
+                      isActive
+                        ? "text-accent-ink"
+                        : activeSection
+                          ? "text-muted hover:text-fg"
+                          : "text-fg",
+                    )}
+                  >
+                    <span
+                      className={cn("link-wipe", isActive && "after:origin-left after:scale-x-100")}
+                    >
+                      {item.label}
+                    </span>
+                  </NavLink>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

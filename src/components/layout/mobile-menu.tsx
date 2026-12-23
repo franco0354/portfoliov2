@@ -1,12 +1,15 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { LocalTime } from "@/components/layout/local-time";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { NavLink } from "@/components/ui/nav-link";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { useActiveSection } from "@/hooks/use-active-section";
 import { useLenis } from "@/hooks/use-lenis";
 import { nav, profile } from "@/content/profile";
+import { cn } from "@/lib/utils";
 
 const MENU_ID = "site-menu";
 
@@ -15,6 +18,8 @@ const MENU_ID = "site-menu";
  * without JS, and JS adds closing on navigation plus pausing Lenis.
  */
 export function MobileMenu() {
+  const pathname = usePathname();
+  const activeSection = useActiveSection();
   const ref = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
 
@@ -58,19 +63,29 @@ export function MobileMenu() {
 
           <nav aria-label="Mobile" className="mt-10 border-t border-line">
             <ul>
-              {nav.map((item) => (
-                <li key={item.href} className="border-b border-line">
-                  <NavLink
-                    href={item.href}
-                    onNavigate={close}
-                    className="flex items-baseline justify-between py-5"
-                  >
-                    <span className="font-display text-[2.75rem] leading-none font-medium tracking-[-0.035em]">
-                      {item.label}
-                    </span>
-                  </NavLink>
-                </li>
-              ))}
+              {nav.map((item) => {
+                const id = item.href.split("#")[1] ?? "";
+                const isActive = activeSection === id;
+                return (
+                  <li key={item.href} className="border-b border-line">
+                    <NavLink
+                      href={item.href}
+                      onNavigate={close}
+                      aria-current={isActive ? (pathname === "/" ? "location" : "page") : undefined}
+                      className="flex items-baseline justify-between py-5"
+                    >
+                      <span
+                        className={cn(
+                          "font-display text-[2.75rem] leading-none font-medium tracking-[-0.035em]",
+                          isActive && "text-accent-ink",
+                        )}
+                      >
+                        {item.label}
+                      </span>
+                    </NavLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
