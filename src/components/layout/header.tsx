@@ -64,7 +64,10 @@ export function Header() {
                   <NavLink
                     href={item.href}
                     aria-current={isActive ? (pathname === "/" ? "location" : "page") : undefined}
-                    className="group relative inline-flex text-sm text-fg"
+                    className={cn(
+                      "group relative inline-flex text-sm transition-colors duration-200",
+                      isActive || !activeSection ? "text-fg" : "text-muted hover:text-fg",
+                    )}
                   >
                     <span
                       className={cn("link-wipe", isActive && "after:origin-left after:scale-x-100")}
