@@ -76,8 +76,8 @@ export function MobileMenu() {
                     >
                       <span
                         className={cn(
-                          "font-display text-[2.75rem] leading-none font-medium tracking-[-0.035em]",
-                          isActive && "text-accent-ink",
+                          "link-wipe font-display text-[2.75rem] leading-none font-medium tracking-[-0.035em]",
+                          isActive && "after:origin-left after:scale-x-100",
                         )}
                       >
                         {item.label}
