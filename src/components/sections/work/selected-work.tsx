@@ -9,7 +9,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { workItems } from "@/content/work";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { onGsapReady } from "@/lib/gsap";
-import { dur } from "@/lib/motion";
+import { cssEase, durMs } from "@/lib/motion";
 
 const loadWorkIndex = () =>
   import("@/components/sections/work/work-index").then((mod) => mod.WorkIndex);
@@ -81,8 +81,8 @@ export function SelectedWork() {
               { opacity: 1, transform: "translate3d(0, 0, 0)" },
             ],
             {
-              duration: Math.round(dur.micro * 1000),
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              duration: durMs.micro,
+              easing: cssEase.out,
               fill: "none",
             },
           );
@@ -110,7 +110,7 @@ export function SelectedWork() {
         return;
       }
 
-      const exitMs = Math.round((reduced ? dur.reduced * 0.7 : dur.micro * 0.9) * 1000);
+      const exitMs = Math.round(reduced ? durMs.reduced * 0.7 : durMs.micro * 0.9);
       content.style.willChange = reduced ? "opacity" : "transform, opacity";
 
       const anim = content.animate(
@@ -122,7 +122,7 @@ export function SelectedWork() {
             ],
         {
           duration: exitMs,
-          easing: reduced ? "ease-out" : "cubic-bezier(0.65, 0, 0.35, 1)",
+          easing: reduced ? "ease-out" : cssEase.inOut,
           fill: "forwards",
         },
       );

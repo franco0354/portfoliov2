@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 import { useLerpFollow } from "@/hooks/use-lerp-follow";
-import { dur } from "@/lib/motion";
+import { cssEase, durMs } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -46,8 +46,8 @@ export function HoverPreview({ items, activeSlug }: Props) {
       return;
     }
 
-    const durationMs = Math.round(dur.row * 1000);
-    const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const durationMs = durMs.row;
+    const easing = cssEase.out;
 
     layerRefs.current.forEach((el, idx) => {
       if (!el) return;
@@ -163,7 +163,6 @@ export function HoverPreview({ items, activeSlug }: Props) {
                 src={item.cover}
                 alt=""
                 fill
-                quality={95}
                 sizes="352px"
                 placeholder="blur"
                 className="object-cover object-top"

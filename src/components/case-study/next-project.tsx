@@ -51,7 +51,6 @@ export function NextProject({ item }: { item: WorkItem }) {
                   src={item.cover}
                   alt={item.coverAlt}
                   fill
-                  quality={95}
                   placeholder="blur"
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.03] motion-safe:fine:group-hover:scale-[1.03]"

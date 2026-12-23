@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useUi } from "@/components/providers/ui-provider";
 import { FINE_POINTER, useMediaQuery } from "@/hooks/use-media-query";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { dur } from "@/lib/motion";
+import { cssEase, durMs } from "@/lib/motion";
 import { damp } from "@/lib/utils";
 
 const INTERACTIVE_SELECTOR =
@@ -113,8 +113,8 @@ export function Cursor() {
           { opacity: 0, transform: "translate3d(0, -6px, 0)" },
         ],
         {
-          duration: Math.round(dur.micro * 1000),
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          duration: durMs.micro,
+          easing: cssEase.out,
           fill: "forwards",
         },
       );
@@ -125,8 +125,8 @@ export function Cursor() {
           { opacity: 1, transform: "translate3d(0, 0, 0)" },
         ],
         {
-          duration: Math.round(dur.mark * 1000),
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          duration: durMs.mark,
+          easing: cssEase.out,
           fill: "forwards",
         },
       );

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { loadGsap, waitForScrollIntent } from "@/lib/gsap";
-import { dur, gsapEase, stagger } from "@/lib/motion";
+import { dur, durMs, gsapEase, stagger } from "@/lib/motion";
 import { msSinceRouteTransition } from "@/lib/view-transition";
 
 type RevealOptions = {
@@ -61,7 +61,7 @@ export function useReveal<T extends HTMLElement>({
           if (entranceNodes.length > 0) {
             const hasVt = "startViewTransition" in document && !reduced;
             const landingDelaySec = hasVt
-              ? Math.max(0, (dur.vt * 1000 * 0.62 - msSinceRouteTransition()) / 1000)
+              ? Math.max(0, (durMs.vt * 0.62 - msSinceRouteTransition()) / 1000)
               : 0;
 
             entranceNodes.forEach((el, idx) => {
