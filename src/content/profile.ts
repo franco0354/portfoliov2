@@ -37,8 +37,8 @@ export const profile = {
     { label: "GitHub", handle: "franco0354", href: "https://github.com/franco0354" },
     {
       label: "LinkedIn",
-      handle: "franco-gregorio",
-      href: "https://www.linkedin.com/in/franco-gregorio-1ba17a277",
+      handle: "franco-gregorio-dev",
+      href: "https://www.linkedin.com/in/franco-gregorio-dev",
     },
   ] satisfies Social[],
   currentCompany: { name: "Enrolla", url: "https://enrolla.com" },
