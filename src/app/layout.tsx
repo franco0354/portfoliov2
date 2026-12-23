@@ -47,7 +47,7 @@ const serif = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const title = `${profile.name}, ${profile.role}`;
+const title = `${profile.name} — ${profile.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
     url: profile.url,
     siteName: profile.name,
     title,
-    description: profile.positioning,
+    description: profile.description,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: profile.positioning,
+    description: profile.description,
   },
   robots: { index: true, follow: true },
 };

@@ -17,7 +17,7 @@ export const profile = {
   role: "Full-Stack Engineer",
   positioning: "I build data-heavy web products, from the warehouse to the pixel.",
   description:
-    "Franco Gregorio is a full-stack engineer in Bulacan, Philippines, building multi-tenant Next.js platforms, real-time React Native apps and BigQuery/dbt analytics pipelines.",
+    "Full-Stack Engineer in Bulacan, PH building data-heavy web products — multi-tenant Next.js platforms, BigQuery/dbt pipelines, and real-time React Native apps.",
   location: {
     city: "Bulacan",
     region: "Bulacan",

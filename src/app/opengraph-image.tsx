@@ -104,7 +104,7 @@ export default async function OpenGraphImage() {
         }}
       >
         <span style={{ color: "#EDEDEC" }}>{profile.role}</span>
-        <span>Next.js · TypeScript · React Native · BigQuery · dbt</span>
+        <span>Next.js · TypeScript · Supabase · BigQuery · dbt</span>
         <span>francogregorio.com</span>
       </div>
     </div>,
