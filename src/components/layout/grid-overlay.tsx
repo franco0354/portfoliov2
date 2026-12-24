@@ -7,7 +7,7 @@ export function GridOverlay() {
   const { gridVisible } = useUi();
   if (!gridVisible) return null;
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[85]">
+    <div aria-hidden data-print-hidden className="pointer-events-none fixed inset-0 z-[85]">
       <div className="container-x grid-layout h-full">
         {Array.from({ length: 12 }, (_, i) => (
           <div

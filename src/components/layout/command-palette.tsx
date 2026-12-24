@@ -75,6 +75,15 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
           hint: s.index,
           action: () => goToSection(s.id),
         })),
+        {
+          label: "Résumé (web)",
+          hint: "/resume",
+          keywords: ["resume", "cv", "web", "print"],
+          action: () => {
+            markRouteTransition();
+            router.push("/resume");
+          },
+        },
       ],
     },
     {

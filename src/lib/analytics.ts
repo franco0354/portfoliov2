@@ -7,7 +7,7 @@ export const ANALYTICS_EVENTS = {
   outboundClick: "outbound_click",
 } as const;
 
-export type ResumeLocation = "hero" | "contact" | "palette" | "footer";
+export type ResumeLocation = "hero" | "contact" | "palette" | "footer" | "resume_page";
 export type BookingLocation = "contact" | "palette";
 export type OutboundKind = "live" | "github";
 
