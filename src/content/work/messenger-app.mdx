@@ -8,6 +8,8 @@ Messenger App was rebuilt from the ground up to pair a calm two-pane web messagi
 
 <CaseSection index="02" title="Approach">
 
+<MessengerRealtimeDiagram />
+
 - **Real-time messaging & presence:** Built on **Next.js 15**, **React 19**, **TypeScript** and **Supabase** (`@supabase/ssr`, `@supabase/supabase-js`) using Postgres Changes for messages, reactions and read receipts, **Supabase Broadcast** for live typing indicators, and **Supabase Presence** for online status with automatic reconnect resync.
 - **Direct & group conversations:** Supports 1-on-1 threads and group chats (up to 50 members) with searchable user discovery, pinning, muting, archiving, unread counters, cursor-based pagination, threaded replies, inline editing, soft deletion, emoji reactions and voice note playback.
 - **Hardened API & attachments:** Every `/api/*` route validates payloads with **Zod v4**, enforces per-user sliding-window rate limits, verifies conversation membership before reading or writing, and checks attachment uploads (up to 5 files, 25 MB each) against both MIME allowlists and magic-byte signatures before serving 1-hour private signed URLs.
