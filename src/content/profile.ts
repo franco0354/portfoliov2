@@ -15,6 +15,7 @@ export type Social = {
 export const profile = {
   name: "Franco Gregorio",
   firstName: "Franco",
+  lastName: "Gregorio",
   role: "Full-Stack Engineer",
   positioning: "I build data-heavy web products, from the warehouse to the pixel.",
   description:
@@ -40,6 +41,8 @@ export const profile = {
   replyTime: undefined as string | undefined,
   url: "https://francogregorio.com",
   resume: "/FrancoGregorioResume.pdf",
+  /** Last profile / résumé content update (ISO YYYY-MM-DD) for sitemap lastModified. */
+  updated: "2026-12-25",
   socials: [
     { label: "GitHub", handle: GITHUB_HANDLE, href: GITHUB_URL },
     {

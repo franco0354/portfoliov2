@@ -12,7 +12,7 @@ import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { profile } from "@/content/profile";
 import { getWorkBySlug, isPlaceholderMedia } from "@/content/work";
 import { getReadingTimeMinutes } from "@/lib/reading-time";
-import { jsonLdScript } from "@/lib/seo";
+import { caseStudyJsonLd, jsonLdScript } from "@/lib/seo";
 import { getAllWorkSlugs, loadCaseStudy } from "@/lib/work";
 
 type Params = Promise<{ slug: string }>;
@@ -26,20 +26,28 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const item = getWorkBySlug(slug);
   if (!item) return {};
 
+  const description = item.seoDescription ?? item.summary;
+
   return {
     title: item.title,
-    description: item.summary,
+    description,
+    keywords: item.stack,
     alternates: { canonical: `/work/${item.slug}` },
     openGraph: {
       type: "article",
       url: `${profile.url}/work/${item.slug}`,
+      siteName: profile.name,
+      locale: "en_US",
       title: `${item.title} · ${profile.name}`,
-      description: item.summary,
+      description,
+      publishedTime: item.year,
+      modifiedTime: item.updated,
+      authors: [profile.url],
     },
     twitter: {
       card: "summary_large_image",
       title: `${item.title} · ${profile.name}`,
-      description: item.summary,
+      description,
     },
   };
 }
@@ -51,17 +59,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
   const { item, gallery, next, Content } = study;
   const readingMinutes = await getReadingTimeMinutes("work", slug);
-
-  const workJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: item.title,
-    description: item.summary,
-    datePublished: item.year,
-    author: { "@type": "Person", name: profile.name, url: profile.url },
-    url: `${profile.url}/work/${item.slug}`,
-    keywords: item.stack.join(", "),
-  };
+  const workJsonLd = caseStudyJsonLd(item);
 
   return (
     <article className="pt-[calc(var(--header-h)+3rem)] sm:pt-[calc(var(--header-h)+4.5rem)]">

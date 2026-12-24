@@ -11,7 +11,7 @@ import { Header } from "@/components/layout/header";
 import { SkipLink } from "@/components/layout/skip-link";
 import { Providers } from "@/components/providers/providers";
 import { profile } from "@/content/profile";
-import { jsonLdScript, personJsonLd } from "@/lib/seo";
+import { jsonLdScript, siteJsonLd } from "@/lib/seo";
 import "@/styles/globals.css";
 
 const display = localFont({
@@ -102,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <script dangerouslySetInnerHTML={{ __html: bootScript }} />
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }}
+            dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd()) }}
           />
         </head>
         <body id="top">

@@ -50,10 +50,14 @@ export type WorkItem = {
   index: string;
   title: string;
   year: string;
+  /** ISO calendar date (YYYY-MM-DD) of the last update to this case study. */
+  updated: string;
   role: string;
   team: string;
   timeline: string;
   summary: string;
+  /** Optional <= 160-char meta description when visible `summary` is longer. */
+  seoDescription?: string;
   /** Drafted concise scannable proof summary for `/work/[slug]` header. */
   glance?: WorkGlance;
   stack: string[];
@@ -71,6 +75,7 @@ export const workItems: WorkItem[] = [
     index: "01",
     title: "Enrolla Analytics",
     year: "2026",
+    updated: "2026-12-23",
     role: "Web Developer",
     team: "Enrolla Engineering (AU · Remote)",
     timeline: "April 2026 — Present",
@@ -105,11 +110,14 @@ export const workItems: WorkItem[] = [
     index: "02",
     title: "ReboluZyon",
     year: "2026",
+    updated: "2026-12-25",
     role: "Solo · Game & Web",
     team: "Solo",
     timeline: "2026",
     summary:
       "Third-person zombie survival game built in Unity 6 with Wave Survival and Battle Royale modes, paired with a bilingual (FIL/EN) Next.js web dossier and download portal.",
+    seoDescription:
+      "Third-person zombie survival game in Unity 6 with Wave Survival and Battle Royale modes, paired with a bilingual (FIL/EN) Next.js dossier and download portal.",
     // Drafted from existing work.ts + reboluzyon.mdx — owner to review
     glance: {
       problem:
@@ -128,6 +136,7 @@ export const workItems: WorkItem[] = [
     index: "03",
     title: "Pinoy Code X",
     year: "2024",
+    updated: "2026-12-23",
     role: "Solo · Full-Stack",
     team: "Solo",
     timeline: "2024",
@@ -152,11 +161,14 @@ export const workItems: WorkItem[] = [
     index: "04",
     title: "Messenger App",
     year: "2026",
+    updated: "2026-12-25",
     role: "Solo · Full-Stack",
     team: "Solo",
     timeline: "2026",
     summary:
       "Real-time messaging web app with direct and group conversations, Supabase Broadcast typing indicators, presence, voice notes, reactions and signed file attachments.",
+    seoDescription:
+      "Real-time messaging web app with direct and group chat, Supabase Broadcast typing indicators, presence, voice notes, reactions and signed file attachments.",
     // Drafted from existing work.ts + messenger-app.mdx — owner to review
     glance: {
       problem:
@@ -177,11 +189,14 @@ export const workItems: WorkItem[] = [
     index: "05",
     title: "Atmos",
     year: "2026",
+    updated: "2026-12-25",
     role: "Solo · Frontend",
     team: "Solo",
     timeline: "2026",
     summary:
       "Swiss-editorial weather instrument delivering 48-hour SVG temperature curves, 10-day forecasts, an 8-cell atmospheric telemetry grid, lifestyle guidance and live RainViewer radar maps.",
+    seoDescription:
+      "Swiss-editorial weather app with 48-hour SVG temperature curves, 10-day forecasts, 8-cell atmospheric telemetry, lifestyle insights and live RainViewer radar.",
     // Drafted from existing work.ts + weather-dashboard.mdx — owner to review
     glance: {
       problem:
@@ -203,6 +218,7 @@ export const workItems: WorkItem[] = [
     index: "06",
     title: "Folio",
     year: "2026",
+    updated: "2026-12-25",
     role: "Solo · Frontend",
     team: "Solo",
     timeline: "2026",

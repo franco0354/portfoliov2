@@ -28,7 +28,7 @@ function Line({ index, offset, children }: LineProps) {
  * The reveal is CSS keyframes (< 600ms, skippable, non-blocking).
  */
 export function Hero() {
-  const { role, location, since, resume } = profile;
+  const { name, role, location, since, resume } = profile;
 
   return (
     <section
@@ -39,6 +39,9 @@ export function Hero() {
 
       <div className="relative container-x grid-layout flex-1 content-end pt-12 pb-8 lg:pb-12">
         <h1 id="hero-title" className="col-span-full text-display">
+          <span className="sr-only">
+            {name}, {role} —{" "}
+          </span>
           <Line index={0}>I build data-heavy</Line>
           <Line index={1} offset="sm:[--o:1] lg:[--o:2]">
             web products,
