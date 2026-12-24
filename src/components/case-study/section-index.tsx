@@ -53,7 +53,7 @@ export function SectionIndex() {
         return;
       }
 
-      const threshold = Math.min(window.innerHeight * 0.38, 320);
+      const threshold = Math.min(window.innerHeight * 0.22, 180);
       let current = entries[0].id;
       for (const node of nodes) {
         if (node.getBoundingClientRect().top <= threshold) {

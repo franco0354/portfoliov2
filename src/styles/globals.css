@@ -1005,6 +1005,8 @@ html[data-vt="theme-circle"]::view-transition-new(root) {
     font-family: var(--font-mono);
     font-size: 0.78em;
     font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
     color: #3f3f46;
     word-break: break-all;
   }
