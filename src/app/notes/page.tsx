@@ -95,7 +95,7 @@ export default function NotesIndexPage() {
                       )}
                     </div>
                     <div className="col-span-full flex items-center lg:col-span-2 lg:col-start-11 lg:justify-end">
-                      <ArrowRight className="size-4 text-muted transition-[transform,color] duration-[var(--dur-row)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-1 motion-safe:fine:group-hover:translate-x-1 fine:group-hover:text-accent-ink" />
+                      <ArrowRight className="size-4 text-muted transition-[transform,color] duration-[var(--dur-row)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-1 fine:group-hover:text-accent-ink motion-safe:fine:group-hover:translate-x-1" />
                     </div>
                   </NavLink>
                 </li>

@@ -4,7 +4,12 @@ import { ArrowLeft } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { profile } from "@/content/profile";
-import { formatNoteDate, getAllPublishedNoteSlugs, getPublishedNoteBySlug, loadNote } from "@/lib/notes";
+import {
+  formatNoteDate,
+  getAllPublishedNoteSlugs,
+  getPublishedNoteBySlug,
+  loadNote,
+} from "@/lib/notes";
 import { getReadingTimeMinutes } from "@/lib/reading-time";
 import { jsonLdScript } from "@/lib/seo";
 
@@ -80,8 +85,8 @@ export default async function NoteDetailPage({ params }: { params: Params }) {
                 </NavLink>
               </div>
               <p className="col-span-2 text-right label-mono text-muted sm:col-span-6 lg:col-span-3 lg:col-start-10">
-                <time dateTime={item.date}>{formatNoteDate(item.date)}</time> · {readingMinutes}{" "}
-                min read
+                <time dateTime={item.date}>{formatNoteDate(item.date)}</time> · {readingMinutes} min
+                read
               </p>
             </div>
             <div

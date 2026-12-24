@@ -168,11 +168,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
         {/* Overview meta grid */}
         <div className="container-x mt-10 sm:mt-12">
-          <dl
-            data-reveal-group
-            data-stagger-in
-            className="space-y-6 border-y border-line py-7"
-          >
+          <dl data-reveal-group data-stagger-in className="space-y-6 border-y border-line py-7">
             <div data-reveal-item className="grid-layout gap-y-6">
               <div className="col-span-2 sm:col-span-4 lg:col-span-3">
                 <dt className="label-mono text-muted">Role</dt>
@@ -195,7 +191,10 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               </div>
             </div>
 
-            <div data-reveal-item className="grid-layout items-baseline gap-y-5 border-t border-line pt-5">
+            <div
+              data-reveal-item
+              className="grid-layout items-baseline gap-y-5 border-t border-line pt-5"
+            >
               <div className="col-span-full lg:col-span-9">
                 <dt className="label-mono text-muted">Stack</dt>
                 <dd className="mt-2 label-mono text-fg">{item.stack.join(" · ")}</dd>
@@ -237,7 +236,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         </div>
 
         {/* MDX Narrative + Sticky Desktop Section Index */}
-        <div className="container-x case-study-grid">
+        <div className="case-study-grid container-x">
           <SectionIndex />
           <div className="min-w-0">
             <Content />

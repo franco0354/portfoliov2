@@ -50,7 +50,9 @@ export function GET() {
     `    <description>${escapeXml(`Engineering notes and write-ups from ${profile.name}.`)}</description>`,
     "    <language>en</language>",
     `    <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />`,
-    latestDate ? `    <lastBuildDate>${new Date(`${latestDate}T00:00:00Z`).toUTCString()}</lastBuildDate>` : "",
+    latestDate
+      ? `    <lastBuildDate>${new Date(`${latestDate}T00:00:00Z`).toUTCString()}</lastBuildDate>`
+      : "",
     itemsXml,
     "  </channel>",
     "</rss>",

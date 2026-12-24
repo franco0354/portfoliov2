@@ -202,11 +202,7 @@ export function CaseGallery({ media, projectTitle }: Props) {
                     className="group relative block aspect-[16/10] w-full overflow-hidden bg-surface"
                   >
                     {isPlaceholderMedia(slide) ? (
-                      <MediaPlaceholder
-                        label={slide.label}
-                        title={slide.title}
-                        todo={slide.todo}
-                      />
+                      <MediaPlaceholder label={slide.label} title={slide.title} todo={slide.todo} />
                     ) : (
                       <Image
                         src={slide.src}
