@@ -110,10 +110,10 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
           action: toggleGrid,
         },
         {
-          label: "Download résumé",
+          label: "Open résumé",
           hint: "PDF",
-          keywords: ["resume", "cv"],
-          action: () => window.open(profile.resume, "_blank", "noopener"),
+          keywords: ["resume", "cv", "pdf", "download"],
+          action: () => window.open(profile.resume, "_blank", "noopener,noreferrer"),
         },
       ],
     },

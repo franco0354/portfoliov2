@@ -58,7 +58,12 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <a href={profile.resume} className="group inline-flex items-center gap-1.5 text-fg">
+                <a
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1.5 text-fg"
+                >
                   <span className="link-wipe">Résumé</span>
                   <span className="label-mono text-[0.625rem] text-muted">PDF</span>
                 </a>

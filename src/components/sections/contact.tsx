@@ -53,7 +53,8 @@ export function Contact() {
 
               <a
                 href={profile.resume}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-sm border border-line-strong px-3.5 py-2.5 label-mono text-fg transition-colors duration-200 hover:border-fg"
               >
                 <Download className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:translate-y-0.5" />
