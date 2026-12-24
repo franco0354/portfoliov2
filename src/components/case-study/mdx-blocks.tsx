@@ -16,15 +16,21 @@ export function CaseSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="container-x pt-16 sm:pt-20 lg:pt-24">
+    <section
+      id={`section-${index}`}
+      data-case-section=""
+      data-case-index={index}
+      data-case-title={title}
+      className="pt-16 sm:pt-20 lg:pt-24"
+    >
       <div data-section-header className="relative pt-8 sm:pt-10">
         <div
           aria-hidden
           data-header-line
           className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-line"
         />
-        <div className="grid-layout gap-y-8">
-          <div className="col-span-full lg:col-span-4">
+        <div className="grid grid-cols-1 gap-x-gutter gap-y-8 xl:grid-cols-12">
+          <div className="xl:col-span-3">
             <p data-header-meta className="label-mono text-accent-ink">
               ({index})
             </p>
@@ -33,7 +39,7 @@ export function CaseSection({
             </h2>
           </div>
 
-          <div data-reveal className="col-span-full space-y-6 lg:col-span-7 lg:col-start-6">
+          <div data-reveal className="min-w-0 space-y-6 xl:col-span-9 xl:col-start-4">
             {children}
           </div>
         </div>

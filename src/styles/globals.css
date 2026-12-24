@@ -925,6 +925,26 @@ html[data-vt="theme-circle"]::view-transition-new(root) {
   }
 }
 
+/* ── Case study sticky section index layout ──────────────────────── */
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gutter);
+}
+
+@media (min-width: 64rem) {
+  html.js .case-study-grid {
+    grid-template-columns: 168px minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 80rem) {
+  html.js .case-study-grid {
+    grid-template-columns: 196px minmax(0, 1fr);
+  }
+}
+
 /* ── Reduced motion: opacity only, no movement ────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {

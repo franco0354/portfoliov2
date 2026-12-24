@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CaseGallery } from "@/components/case-study/gallery";
 import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { NextProject } from "@/components/case-study/next-project";
+import { SectionIndex } from "@/components/case-study/section-index";
 import { ArrowLeft, ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { RevealScope } from "@/components/ui/reveal-scope";
@@ -235,8 +236,13 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </dl>
         </div>
 
-        {/* MDX Narrative */}
-        <Content />
+        {/* MDX Narrative + Sticky Desktop Section Index */}
+        <div className="container-x case-study-grid">
+          <SectionIndex />
+          <div className="min-w-0">
+            <Content />
+          </div>
+        </div>
 
         {/* Gallery Carousel (5B) + Fullscreen Lightbox */}
         <CaseGallery media={gallery} projectTitle={item.title} />
