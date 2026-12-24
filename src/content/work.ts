@@ -74,9 +74,6 @@ export const workItems: WorkItem[] = [
     cover: analyticsCover,
     coverAlt: "Enrolla Analytics passwordless sign-in screen for college marketing teams",
     live: "https://analytics.enrolla.com/",
-    // TODO(franco): confirm handle — uses akatsuki0354 instead of canonical franco0354
-    // TODO(franco): confirm it is OK to publish a public link to the Enrolla Analytics employer repository (or remove `github`)
-    github: "https://github.com/akatsuki0354/analytics-dashboard",
   },
   {
     slug: "reboluzyon",
