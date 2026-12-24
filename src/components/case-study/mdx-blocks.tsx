@@ -255,7 +255,7 @@ export function MessengerRealtimeDiagram({ className }: { className?: string }) 
             {idx < tiers.length - 1 && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute top-1/2 -right-3 z-10 hidden -translate-y-1/2 bg-surface px-0.5 label-mono text-muted md:block"
+                className="pointer-events-none absolute top-1/2 -right-3.5 z-10 hidden w-3 -translate-y-1/2 bg-surface text-center label-mono text-muted md:block"
               >
                 ↔
               </span>
@@ -334,7 +334,7 @@ export function ReboluzyonSystemsDiagram({ className }: { className?: string }) 
       <div className="space-y-5">
         <div>
           <p className="mb-3 label-mono text-accent-ink">Lane A · Unity 6 &amp; C# Runtime</p>
-          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             {unityManagers.map((manager) => (
               <li
                 key={manager.index}

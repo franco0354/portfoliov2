@@ -53,19 +53,17 @@ export function SectionIndex() {
         return;
       }
 
-      const firstVisible = entries.find((entry) => visibleIds.has(entry.id));
-      if (firstVisible) {
-        setActiveId(firstVisible.id);
-        return;
-      }
-
-      // Fallback when scrolling between tall sections: pick last section above threshold.
-      const threshold = Math.min(window.innerHeight * 0.35, 280);
+      const threshold = Math.min(window.innerHeight * 0.38, 320);
       let current = entries[0].id;
       for (const node of nodes) {
         if (node.getBoundingClientRect().top <= threshold) {
           current = node.id;
         }
+      }
+
+      if (current === entries[0].id && visibleIds.size > 0) {
+        const lastVisible = [...entries].reverse().find((entry) => visibleIds.has(entry.id));
+        if (lastVisible) current = lastVisible.id;
       }
       setActiveId(current);
     };
