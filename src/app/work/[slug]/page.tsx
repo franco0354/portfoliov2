@@ -106,6 +106,33 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               {item.summary}
             </p>
           </div>
+
+          {item.glance && (
+            <dl
+              data-reveal-group
+              data-stagger-in
+              className="mt-10 divide-y divide-line border-y border-line sm:mt-12"
+            >
+              {(
+                [
+                  ["Problem", item.glance.problem],
+                  ["Role", item.glance.role],
+                  ["Outcome", item.glance.outcome],
+                ] as const
+              ).map(([term, detail]) => (
+                <div
+                  key={term}
+                  data-reveal-item
+                  className="grid-layout gap-y-1.5 py-4 sm:items-baseline"
+                >
+                  <dt className="col-span-full label-mono text-muted lg:col-span-2">{term}</dt>
+                  <dd className="col-span-full max-w-[68ch] text-sm text-fg sm:text-base lg:col-span-8 lg:col-start-3">
+                    {detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </header>
 
         {/* Hero image with shared-element viewTransitionName matching Selected Work */}

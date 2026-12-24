@@ -30,6 +30,12 @@ export function isPlaceholderMedia(media: WorkCover | WorkMedia): media is WorkP
   return "kind" in media && media.kind === "placeholder";
 }
 
+export type WorkGlance = {
+  problem: string;
+  role: string;
+  outcome: string;
+};
+
 export type WorkItem = {
   slug: string;
   index: string;
@@ -39,6 +45,8 @@ export type WorkItem = {
   team: string;
   timeline: string;
   summary: string;
+  /** Drafted concise scannable proof summary for `/work/[slug]` header. */
+  glance?: WorkGlance;
   stack: string[];
   /** Extra search terms for the command palette beyond `stack`. */
   keywords?: string[];
@@ -59,6 +67,14 @@ export const workItems: WorkItem[] = [
     timeline: "April 2026 — Present",
     summary:
       "Multi-tenant enrollment marketing analytics platform tracking Google and Meta ad spend, leads and campaign pacing on a Fivetran, BigQuery and dbt pipeline.",
+    // Drafted from existing work.ts + enrolla-analytics.mdx — owner to review
+    glance: {
+      problem:
+        "Colleges reconciled Google and Meta ad spend, leads and pacing across separate managers and spreadsheets while needing strict tenant data isolation.",
+      role: "Built the Fivetran-BigQuery-dbt pipeline, passwordless Supabase + Resend email-code auth, server-enforced tenant scoping and Next.js/Zustand views.",
+      outcome:
+        "Shipped unified cross-channel reporting with production multi-tenant isolation and modular dbt marts replacing raw-table lookups. Client metrics remain confidential.",
+    },
     stack: [
       "Next.js",
       "TypeScript",
@@ -85,6 +101,14 @@ export const workItems: WorkItem[] = [
     timeline: "2026",
     summary:
       "Third-person zombie survival game built in Unity 6 with Wave Survival and Battle Royale modes, paired with a bilingual (FIL/EN) Next.js web dossier and download portal.",
+    // Drafted from existing work.ts + reboluzyon.mdx — owner to review
+    glance: {
+      problem:
+        "Players needed to understand a solo Unity 6 survival game's world and modes and download the Windows build without cluttered storefront pages.",
+      role: "Solo developer for both Unity 6 C# gameplay managers and the bilingual (FIL/EN) Next.js web dossier and download portal.",
+      outcome:
+        "Shipped Wave Survival and Battle Royale modes with object-pooled spawning, plus a direct one-click Windows/itch.io download site.",
+    },
     stack: ["Unity 6", "C#", "Next.js", "TypeScript", "Tailwind CSS"],
     cover: reboluzyonCover,
     coverAlt: "ReboluZyon web showcase landing screen in English",
@@ -100,6 +124,14 @@ export const workItems: WorkItem[] = [
     timeline: "2024",
     summary:
       "Curated developer resource directory organizing UI libraries, code snippets, roadmaps, icon packs, databases and hosting tools behind Supabase OAuth.",
+    // Drafted from existing work.ts + pinoy-code-x.mdx — owner to review
+    glance: {
+      problem:
+        "Junior developers and students kept scattered bookmarks for UI libraries, snippets, roadmaps, icon packs, databases and hosting tools.",
+      role: "Solo full-stack build covering taxonomy design, Supabase Email/Google/Facebook OAuth, structured resource storage and responsive Next.js UI.",
+      outcome:
+        "Launched a searchable seven-category developer resource catalog with multi-provider Supabase authentication, deployed live on Vercel.",
+    },
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     // TODO(franco): add screenshot — replace `pinoyCodeXCover` (currently shows '0' category counts) with a populated directory screenshot showing non-zero counts
     cover: pinoyCodeXCover,
@@ -116,6 +148,14 @@ export const workItems: WorkItem[] = [
     timeline: "2026",
     summary:
       "Real-time messaging web app with direct and group conversations, Supabase Broadcast typing indicators, presence, voice notes, reactions and signed file attachments.",
+    // Drafted from existing work.ts + messenger-app.mdx — owner to review
+    glance: {
+      problem:
+        "Demo chat apps skip membership checks, upload validation, presence and an unauthenticated way for reviewers to inspect the full UI.",
+      role: "Solo Next.js 15 and Supabase build covering Realtime messaging, hardened API routes, magic-byte upload checks and standalone /preview mode.",
+      outcome:
+        "Shipped direct/group chat, Broadcast typing, Presence, signed 1-hour attachments, rate limits and open-source Next.js 15 + Supabase code on Vercel.",
+    },
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Radix UI", "Zod"],
     cover: messengerCover,
     coverAlt:
@@ -133,6 +173,14 @@ export const workItems: WorkItem[] = [
     timeline: "2026",
     summary:
       "Swiss-editorial weather instrument delivering 48-hour SVG temperature curves, 10-day forecasts, an 8-cell atmospheric telemetry grid, lifestyle guidance and live RainViewer radar maps.",
+    // Drafted from existing work.ts + weather-dashboard.mdx — owner to review
+    glance: {
+      problem:
+        "Consumer weather apps crowd forecasts behind gradients, ads and repeated API requests whenever users switch units or revisit saved cities.",
+      role: "Solo React 19 and Tailwind build covering SVG temperature curves, 8-cell telemetry, Leaflet/RainViewer radar, provider abstraction and Jest tests.",
+      outcome:
+        "Deployed keyless live telemetry at atweather.vercel.app with zero-refetch unit switching, 10-minute TTL offline caching and tested conversion math.",
+    },
     stack: ["React", "Tailwind CSS", "Leaflet", "Open-Meteo", "RainViewer"],
     keywords: ["weather"],
     cover: weatherCover,
@@ -151,6 +199,14 @@ export const workItems: WorkItem[] = [
     timeline: "2026",
     summary:
       "Local-first, keyboard-driven daily task manager with natural-language date parsing, inline #list tagging, subtasks, 50-step undo/redo history and JSON backup.",
+    // Drafted from existing work.ts + todo-list.mdx — owner to review
+    glance: {
+      problem:
+        "Task apps lock basic capture behind account walls, slow cloud sync round-trips and multi-click date pickers.",
+      role: "Solo React 19, TypeScript and Vite 6 build covering pure reducer state, custom date/#list parsing, keyboard shortcuts and Vitest tests.",
+      outcome:
+        "Shipped a local-first daily workspace with 50-step undo/redo, JSON backup, warm paper-and-ink themes and Vitest/Testing Library coverage on Vercel.",
+    },
     stack: ["React", "TypeScript", "Vite", "Vitest"],
     keywords: ["todo", "tasks"],
     cover: todoListCover,
