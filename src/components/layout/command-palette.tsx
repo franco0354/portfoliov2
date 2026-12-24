@@ -11,7 +11,7 @@ import { useLenis } from "@/hooks/use-lenis";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { profile } from "@/content/profile";
 import { workItems } from "@/content/work";
-import { trackEmailCopy, trackResumeOpen } from "@/lib/analytics";
+import { trackBookingOpen, trackEmailCopy, trackResumeOpen } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
 import { markRouteTransition } from "@/lib/view-transition";
@@ -58,6 +58,8 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
     if (pathname === "/") scrollToId(id, lenis, reduced);
     else router.push(`/#${id}`);
   };
+
+  const bookingUrl = profile.booking?.trim();
 
   const groups: { heading: string; items: Item[] }[] = [
     {
@@ -111,6 +113,19 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
           keywords: ["columns", "debug", "design"],
           action: toggleGrid,
         },
+        ...(bookingUrl
+          ? [
+              {
+                label: "Book a call",
+                hint: "20 min",
+                keywords: ["booking", "calendar", "schedule", "meet"],
+                action: () => {
+                  trackBookingOpen("palette");
+                  window.open(bookingUrl, "_blank", "noopener,noreferrer");
+                },
+              },
+            ]
+          : []),
         {
           label: "Open résumé",
           hint: "PDF",

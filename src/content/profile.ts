@@ -33,6 +33,10 @@ export const profile = {
     detail: "Remote",
   },
   email: "francogregorio2004@gmail.com",
+  /** Optional scheduling link (E1). Leave undefined to hide booking CTAs. */
+  booking: undefined as string | undefined,
+  /** Optional typical response time shown in Contact (E2). */
+  replyTime: undefined as string | undefined,
   url: "https://francogregorio.com",
   resume: "/FrancoGregorioResume.pdf",
   socials: [

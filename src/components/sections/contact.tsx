@@ -10,6 +10,9 @@ import { profile } from "@/content/profile";
  * email, social links and direct résumé download. No generic form wall.
  */
 export function Contact() {
+  const bookingUrl = profile.booking?.trim();
+  const replyTime = profile.replyTime?.trim();
+
   return (
     <section id="contact" aria-labelledby="contact-title" className="pt-section">
       <RevealScope>
@@ -36,6 +39,7 @@ export function Contact() {
                 {profile.location.utcLabel}
               </p>
               <p className="text-sm text-muted">Remote-friendly across APAC, AU and US overlap.</p>
+              {replyTime && <p className="text-sm text-muted">{replyTime}</p>}
             </div>
 
             <div className="flex flex-wrap items-start gap-x-8 gap-y-4 sm:col-span-7 sm:justify-end">
@@ -51,6 +55,19 @@ export function Contact() {
                   <ArrowUpRight className="size-3.5 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               ))}
+
+              {bookingUrl && (
+                <TrackedAnchor
+                  event={{ name: "booking_open", location: "contact" }}
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-sm border border-line-strong px-3.5 py-2.5 label-mono text-fg transition-colors duration-200 hover:border-fg"
+                >
+                  <span>Book a 20-min call</span>
+                  <ArrowUpRight className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </TrackedAnchor>
+              )}
 
               <TrackedAnchor
                 event={{ name: "resume_open", location: "contact" }}
