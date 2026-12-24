@@ -7,6 +7,7 @@ import { NextProject } from "@/components/case-study/next-project";
 import { ArrowLeft, ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { RevealScope } from "@/components/ui/reveal-scope";
+import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { profile } from "@/content/profile";
 import { getWorkBySlug, isPlaceholderMedia } from "@/content/work";
 import { jsonLdScript } from "@/lib/seo";
@@ -169,7 +170,8 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               <dt className="sr-only">Links</dt>
               {item.live && (
                 <dd>
-                  <a
+                  <TrackedAnchor
+                    event={{ name: "outbound_click", project: item.slug, kind: "live" }}
                     href={item.live}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -177,12 +179,13 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                   >
                     <span className="link-wipe">Live</span>
                     <ArrowUpRight className="size-3.5 text-accent-ink transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
-                  </a>
+                  </TrackedAnchor>
                 </dd>
               )}
               {item.github && (
                 <dd>
-                  <a
+                  <TrackedAnchor
+                    event={{ name: "outbound_click", project: item.slug, kind: "github" }}
                     href={item.github}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -190,7 +193,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                   >
                     <span className="link-wipe">GitHub</span>
                     <ArrowUpRight className="size-3.5 transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
-                  </a>
+                  </TrackedAnchor>
                 </dd>
               )}
             </div>

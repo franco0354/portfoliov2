@@ -11,6 +11,7 @@ import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { trackOutboundClick } from "@/lib/analytics";
 import { loadGsap } from "@/lib/gsap";
 import { dur, gsapEase, stagger } from "@/lib/motion";
 import { clamp, cn } from "@/lib/utils";
@@ -359,6 +360,7 @@ export function WorkCarousel({
                             href={item.live}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() => trackOutboundClick(item.slug, "live")}
                             className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
                           >
                             <span className="link-wipe">Live</span>
@@ -371,6 +373,7 @@ export function WorkCarousel({
                             href={item.github}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() => trackOutboundClick(item.slug, "github")}
                             className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
                           >
                             <span className="link-wipe">Code</span>

@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ViewTransitions } from "next-view-transitions";
@@ -110,6 +112,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <GridOverlay />
             <CommandPaletteHost />
           </Providers>
+          <Analytics />
+          <SpeedInsights />
         </body>
       </html>
     </ViewTransitions>

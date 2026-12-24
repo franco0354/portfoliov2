@@ -2,6 +2,7 @@ import { BackToTop } from "@/components/layout/back-to-top";
 import { Wordmark } from "@/components/layout/wordmark";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
+import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { nav, profile } from "@/content/profile";
 
 // Rendered at build time, so this is the deploy date.
@@ -58,7 +59,8 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <a
+                <TrackedAnchor
+                  event={{ name: "resume_open", location: "footer" }}
                   href={profile.resume}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -66,7 +68,7 @@ export function Footer() {
                 >
                   <span className="link-wipe">Résumé</span>
                   <span className="label-mono text-[0.625rem] text-muted">PDF</span>
-                </a>
+                </TrackedAnchor>
               </li>
               <li>
                 <a href={`mailto:${profile.email}`} className="group inline-flex text-fg">

@@ -2,6 +2,7 @@ import { CopyEmail } from "@/components/sections/copy-email";
 import { ArrowUpRight, Download } from "@/components/ui/icons";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { SectionHeader } from "@/components/ui/section-header";
+import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { profile } from "@/content/profile";
 
 /**
@@ -51,7 +52,8 @@ export function Contact() {
                 </a>
               ))}
 
-              <a
+              <TrackedAnchor
+                event={{ name: "resume_open", location: "contact" }}
                 href={profile.resume}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -59,7 +61,7 @@ export function Contact() {
               >
                 <Download className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:translate-y-0.5" />
                 <span>Résumé PDF</span>
-              </a>
+              </TrackedAnchor>
             </div>
           </div>
         </div>

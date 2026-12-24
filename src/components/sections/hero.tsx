@@ -2,6 +2,7 @@ import { Availability } from "@/components/layout/availability";
 import { HeroField } from "@/components/sections/hero-field";
 import { ArrowRight, Download } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
+import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -61,7 +62,8 @@ export function Hero() {
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </NavLink>
 
-          <a
+          <TrackedAnchor
+            event={{ name: "resume_open", location: "hero" }}
             href={resume}
             target="_blank"
             rel="noopener noreferrer"
@@ -69,7 +71,7 @@ export function Hero() {
           >
             <Download className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:translate-y-0.5" />
             <span>Résumé PDF</span>
-          </a>
+          </TrackedAnchor>
         </div>
 
         <div
