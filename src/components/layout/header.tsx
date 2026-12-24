@@ -100,7 +100,9 @@ export function Header() {
           >
             <span aria-hidden className="nav-active-indicator" />
             {nav.map((item) => {
-              const id = item.href.split("#")[1] ?? "";
+              const id = item.href.includes("#")
+                ? (item.href.split("#")[1] ?? "")
+                : (item.href.replace(/^\//, "").split("/")[0] ?? "");
               const isActive = activeSection === id;
               return (
                 <li

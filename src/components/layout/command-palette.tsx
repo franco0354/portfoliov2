@@ -9,6 +9,7 @@ import { useToast } from "@/components/providers/toast-provider";
 import { useUi } from "@/components/providers/ui-provider";
 import { useLenis } from "@/hooks/use-lenis";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { hasPublishedNotes } from "@/content/notes";
 import { profile } from "@/content/profile";
 import { workItems } from "@/content/work";
 import { trackBookingOpen, trackEmailCopy, trackResumeOpen } from "@/lib/analytics";
@@ -75,6 +76,19 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
           hint: s.index,
           action: () => goToSection(s.id),
         })),
+        ...(hasPublishedNotes
+          ? [
+              {
+                label: "Notes",
+                hint: "/notes",
+                keywords: ["writing", "articles", "blog", "rss"],
+                action: () => {
+                  markRouteTransition();
+                  router.push("/notes");
+                },
+              },
+            ]
+          : []),
         {
           label: "Résumé (web)",
           hint: "/resume",

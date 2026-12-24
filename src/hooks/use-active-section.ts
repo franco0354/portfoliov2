@@ -21,6 +21,10 @@ export function useActiveSection(): string | null {
       setActive("work");
       return;
     }
+    if (pathname.startsWith("/notes")) {
+      setActive("notes");
+      return;
+    }
     if (pathname !== "/") {
       setActive(null);
       return;

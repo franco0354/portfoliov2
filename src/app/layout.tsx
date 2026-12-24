@@ -58,7 +58,12 @@ export const metadata: Metadata = {
   applicationName: profile.name,
   authors: [{ name: profile.name, url: profile.url }],
   creator: profile.name,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: "/notes/rss.xml", title: `${profile.name} — Notes` }],
+    },
+  },
   openGraph: {
     type: "website",
     url: profile.url,

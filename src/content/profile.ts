@@ -1,4 +1,5 @@
 import { GITHUB_HANDLE, GITHUB_URL } from "@/content/links";
+import { hasPublishedNotes } from "@/content/notes";
 
 /**
  * Identity and contact details. This is the single source of truth: the header,
@@ -52,9 +53,13 @@ export const profile = {
 
 export type NavItem = { label: string; href: string };
 
+/** Owner decision E8: include Notes in primary nav once ≥ 1 note is published. */
+const SHOW_NOTES_NAV = true;
+
 export const nav: NavItem[] = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
+  ...(SHOW_NOTES_NAV && hasPublishedNotes ? [{ label: "Notes", href: "/notes" }] : []),
   { label: "Contact", href: "/#contact" },
 ];
