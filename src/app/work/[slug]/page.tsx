@@ -10,6 +10,7 @@ import { RevealScope } from "@/components/ui/reveal-scope";
 import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { profile } from "@/content/profile";
 import { getWorkBySlug, isPlaceholderMedia } from "@/content/work";
+import { getReadingTimeMinutes } from "@/lib/reading-time";
 import { jsonLdScript } from "@/lib/seo";
 import { getAllWorkSlugs, loadCaseStudy } from "@/lib/work";
 
@@ -48,6 +49,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
   if (!study) notFound();
 
   const { item, gallery, next, Content } = study;
+  const readingMinutes = await getReadingTimeMinutes("work", slug);
 
   const workJsonLd = {
     "@context": "https://schema.org",
@@ -168,61 +170,67 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           <dl
             data-reveal-group
             data-stagger-in
-            className="grid-layout gap-y-8 border-y border-line py-7"
+            className="space-y-6 border-y border-line py-7"
           >
-            <div data-reveal-item className="col-span-2 sm:col-span-4 lg:col-span-2">
-              <dt className="label-mono text-muted">Role</dt>
-              <dd className="mt-2 text-sm text-fg">{item.role}</dd>
+            <div data-reveal-item className="grid-layout gap-y-6">
+              <div className="col-span-2 sm:col-span-4 lg:col-span-3">
+                <dt className="label-mono text-muted">Role</dt>
+                <dd className="mt-2 text-sm text-fg">{item.role}</dd>
+              </div>
+
+              <div className="col-span-2 sm:col-span-4 lg:col-span-3 lg:col-start-4">
+                <dt className="label-mono text-muted">Timeline</dt>
+                <dd className="mt-2 text-sm text-fg">{item.timeline}</dd>
+              </div>
+
+              <div className="col-span-2 sm:col-span-4 lg:col-span-4 lg:col-start-7">
+                <dt className="label-mono text-muted">Team</dt>
+                <dd className="mt-2 text-sm text-fg">{item.team}</dd>
+              </div>
+
+              <div className="col-span-2 sm:col-span-4 lg:col-span-2 lg:col-start-11 lg:text-right">
+                <dt className="label-mono text-muted">Reading</dt>
+                <dd className="mt-2 label-mono text-fg">{readingMinutes} min read</dd>
+              </div>
             </div>
 
-            <div data-reveal-item className="col-span-2 sm:col-span-4 lg:col-span-2 lg:col-start-3">
-              <dt className="label-mono text-muted">Timeline</dt>
-              <dd className="mt-2 text-sm text-fg">{item.timeline}</dd>
-            </div>
+            <div data-reveal-item className="grid-layout items-baseline gap-y-5 border-t border-line pt-5">
+              <div className="col-span-full lg:col-span-9">
+                <dt className="label-mono text-muted">Stack</dt>
+                <dd className="mt-2 label-mono text-fg">{item.stack.join(" · ")}</dd>
+              </div>
 
-            <div data-reveal-item className="col-span-2 sm:col-span-4 lg:col-span-3 lg:col-start-5">
-              <dt className="label-mono text-muted">Team</dt>
-              <dd className="mt-2 text-sm text-fg">{item.team}</dd>
-            </div>
-
-            <div data-reveal-item className="col-span-2 sm:col-span-4 lg:col-span-3 lg:col-start-8">
-              <dt className="label-mono text-muted">Stack</dt>
-              <dd className="mt-2 label-mono text-fg">{item.stack.join(" · ")}</dd>
-            </div>
-
-            <div
-              data-reveal-item
-              className="col-span-full flex flex-wrap items-start gap-x-5 gap-y-2 lg:col-span-2 lg:col-start-11 lg:justify-end"
-            >
-              <dt className="sr-only">Links</dt>
-              {item.live && (
-                <dd>
-                  <TrackedAnchor
-                    event={{ name: "outbound_click", project: item.slug, kind: "live" }}
-                    href={item.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 label-mono text-fg"
-                  >
-                    <span className="link-wipe">Live</span>
-                    <ArrowUpRight className="size-3.5 text-accent-ink transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
-                  </TrackedAnchor>
-                </dd>
-              )}
-              {item.github && (
-                <dd>
-                  <TrackedAnchor
-                    event={{ name: "outbound_click", project: item.slug, kind: "github" }}
-                    href={item.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
-                  >
-                    <span className="link-wipe">GitHub</span>
-                    <ArrowUpRight className="size-3.5 transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
-                  </TrackedAnchor>
-                </dd>
-              )}
+              <div className="col-span-full flex flex-wrap items-start gap-x-5 gap-y-2 lg:col-span-3 lg:col-start-10 lg:justify-end">
+                <dt className="sr-only">Links</dt>
+                {item.live && (
+                  <dd>
+                    <TrackedAnchor
+                      event={{ name: "outbound_click", project: item.slug, kind: "live" }}
+                      href={item.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 label-mono text-fg"
+                    >
+                      <span className="link-wipe">Live</span>
+                      <ArrowUpRight className="size-3.5 text-accent-ink transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
+                    </TrackedAnchor>
+                  </dd>
+                )}
+                {item.github && (
+                  <dd>
+                    <TrackedAnchor
+                      event={{ name: "outbound_click", project: item.slug, kind: "github" }}
+                      href={item.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
+                    >
+                      <span className="link-wipe">GitHub</span>
+                      <ArrowUpRight className="size-3.5 transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
+                    </TrackedAnchor>
+                  </dd>
+                )}
+              </div>
             </div>
           </dl>
         </div>
