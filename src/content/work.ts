@@ -16,11 +16,20 @@ export type WorkPlaceholderMedia = {
   todo: string;
 };
 
+export type WorkVideoLoop = {
+  /** Public path to WebM loop (e.g. `/work/slug-demo.webm`). */
+  webm: string;
+  /** Public path to MP4 fallback (e.g. `/work/slug-demo.mp4`). */
+  mp4: string;
+};
+
 export type WorkImageMedia = {
   kind?: "image";
   src: StaticImageData;
   alt: string;
   caption: string;
+  /** Optional silent looping preview; `src` acts as the poster and no-JS fallback. */
+  video?: WorkVideoLoop;
 };
 
 export type WorkMedia = WorkImageMedia | WorkPlaceholderMedia;
