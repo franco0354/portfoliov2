@@ -13,7 +13,7 @@ const securityHeaders = [
   {
     key: "Content-Security-Policy-Report-Only",
     value:
-      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://vitals.vercel-insights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
   },
 ];
 
@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
     qualities: [75, 95],
+  },
+  outputFileTracingIncludes: {
+    "/opengraph-image": ["./src/assets/fonts/og/**/*"],
+    "/work/[slug]/opengraph-image": ["./src/assets/fonts/og/**/*"],
+    "/notes/[slug]/opengraph-image": ["./src/assets/fonts/og/**/*"],
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

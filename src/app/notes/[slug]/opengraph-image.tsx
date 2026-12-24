@@ -1,8 +1,7 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 import { formatNoteDate, getAllPublishedNoteSlugs, getPublishedNoteBySlug } from "@/lib/notes";
+import { loadOgFonts } from "@/lib/og-fonts";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -18,11 +17,7 @@ export default async function NoteOpenGraphImage({
 }) {
   const { slug } = await params;
   const note = getPublishedNoteBySlug(slug);
-  const base = path.join(process.cwd(), "src/assets/fonts/og");
-  const [display, mono] = await Promise.all([
-    readFile(path.join(base, "GeneralSans-Medium.ttf")),
-    readFile(path.join(base, "GeistMono-Medium.ttf")),
-  ]);
+  const fonts = await loadOgFonts();
 
   const title = note?.title ?? "Notes";
   const summary = note?.summary ?? profile.description;
@@ -85,12 +80,6 @@ export default async function NoteOpenGraphImage({
         <span>{tags}</span>
       </div>
     </div>,
-    {
-      ...size,
-      fonts: [
-        { name: "General Sans", data: display, weight: 500, style: "normal" },
-        { name: "Geist Mono", data: mono, weight: 500, style: "normal" },
-      ],
-    },
+    { ...size, fonts },
   );
 }
