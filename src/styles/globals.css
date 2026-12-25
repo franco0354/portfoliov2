@@ -42,6 +42,7 @@
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --carousel-slide-w: min(66vw, 960px, max(480px, calc((100svh - 300px) * 1.6)));
 }
 
 @theme inline {

@@ -244,7 +244,7 @@ export function WorkCarousel({
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${items.length}: ${item.title}`}
-                className="w-[88vw] shrink-0 snap-start sm:w-[80vw] lg:w-[min(66vw,960px,max(480px,calc((100svh-300px)*1.6)))]"
+                className="w-[88vw] shrink-0 snap-start sm:w-[80vw] lg:w-[var(--carousel-slide-w)]"
               >
                 <div data-slide-card className="origin-top-left">
                   {/* Image frame: 1:1 crisp rendering at rest + 4 Swiss corner registration marks */}
