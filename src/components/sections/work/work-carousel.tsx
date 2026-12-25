@@ -244,7 +244,7 @@ export function WorkCarousel({
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${items.length}: ${item.title}`}
-                className="w-[88vw] shrink-0 snap-start sm:w-[80vw] lg:w-[min(66vw,960px)]"
+                className="w-[88vw] shrink-0 snap-start sm:w-[80vw] lg:w-[var(--carousel-slide-w)]"
               >
                 <div data-slide-card className="origin-top-left">
                   {/* Image frame: 1:1 crisp rendering at rest + 4 Swiss corner registration marks */}
@@ -285,7 +285,7 @@ export function WorkCarousel({
                               draggable={false}
                               placeholder="blur"
                               priority={index === 0}
-                              sizes="(max-width: 640px) 88vw, (max-width: 1024px) 80vw, 960px"
+                              sizes="(max-width: 640px) 88vw, (max-width: 1024px) 80vw, min(66vw, 960px)"
                               className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.015] motion-safe:fine:group-hover:scale-[1.015]"
                             />
                           )}

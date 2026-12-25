@@ -45,7 +45,7 @@ export default function NotesIndexPage() {
           title="Engineering notes."
         />
 
-        <div className="container-x mt-14 sm:mt-16 lg:mt-20">
+        <div className="container-x mt-10 sm:mt-12 lg:mt-14">
           {published.length === 0 ? (
             <div data-reveal className="grid-layout border-y border-line py-12">
               <p className="col-span-full label-mono text-muted lg:col-span-2">00 Entries</p>

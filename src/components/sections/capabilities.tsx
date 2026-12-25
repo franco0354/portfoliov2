@@ -18,7 +18,7 @@ export function Capabilities() {
           title="Tools I reach for in production."
         />
 
-        <div className="container-x mt-14 sm:mt-16 lg:mt-20">
+        <div className="container-x mt-10 sm:mt-12 lg:mt-14">
           <div
             data-reveal
             className="mb-10 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-y border-line py-4 sm:mb-12"

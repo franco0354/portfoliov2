@@ -47,7 +47,7 @@ export function SectionHeader({ id, index, label, aside, title, action, classNam
         </div>
       </div>
       {title ? (
-        <div className={cn("mt-12 grid-layout sm:mt-16 lg:mt-20", action && "items-end gap-y-6")}>
+        <div className={cn("mt-10 grid-layout sm:mt-12 lg:mt-14", action && "items-end gap-y-6")}>
           <h2
             id={`${id}-title`}
             data-split

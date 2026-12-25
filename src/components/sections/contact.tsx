@@ -24,7 +24,7 @@ export function Contact() {
           title="Let’s talk about what you’re building."
         />
 
-        <div className="container-x mt-14 grid-layout gap-y-12 sm:mt-16 lg:mt-20">
+        <div className="container-x mt-10 grid-layout gap-y-10 sm:mt-12 lg:mt-14">
           <div data-reveal className="col-span-full lg:col-span-10 lg:col-start-3">
             <CopyEmail email={profile.email} />
           </div>
