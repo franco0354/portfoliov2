@@ -101,7 +101,7 @@ export const workGalleries: Record<string, WorkMedia[]> = {
   "weather-dashboard": [
     {
       src: weatherCover,
-      alt: "Atmos Weather Dashboard dark mode hero card and 24-hour SVG temperature curve",
+      alt: "Atmos dark mode hero card and 24-hour SVG temperature curve",
       caption:
         "Asymmetric station header with saved cities bar, monochrome QWeather glyph and a flat 1.5px SVG hourly temperature curve.",
     },
@@ -119,7 +119,7 @@ export const workGalleries: Record<string, WorkMedia[]> = {
     },
     {
       src: weatherLight,
-      alt: "Atmos Weather Dashboard light mode switched to Fahrenheit units",
+      alt: "Atmos light mode switched to Fahrenheit units",
       caption:
         "Swiss hairline light theme switched to °F with zero API refetches via canonical internal metric storage.",
     },
@@ -127,25 +127,25 @@ export const workGalleries: Record<string, WorkMedia[]> = {
   "todo-list": [
     {
       src: todoListCover,
-      alt: "Folio Todo List dark mode Today workspace with expanded task card and subtasks",
+      alt: "Folio dark mode Today workspace with expanded task card and subtasks",
       caption:
         "Warm paper-and-ink dark workspace showing Overdue and Today groups, custom lists sidebar and an inline expanded task with notes and subtasks.",
     },
     {
       src: todoListLight,
-      alt: "Folio Todo List light paper-and-ink Today view",
+      alt: "Folio light paper-and-ink Today view",
       caption:
         "Light mode Today view designed with terracotta active accents, tabular due dates and zero-clutter hairline task rows.",
     },
     {
       src: todoListFilters,
-      alt: "Folio Todo List with active due-date filter pills and search bar",
+      alt: "Folio with active due-date filter pills and search bar",
       caption:
         "Instant search (/) and due-date filter bar spanning All, Overdue, Due today, Scheduled and No date views.",
     },
     {
       src: todoListShortcuts,
-      alt: "Folio Todo List keyboard shortcuts modal overlay",
+      alt: "Folio keyboard shortcuts modal overlay",
       caption:
         "Keyboard-first shortcuts overlay (?) mapping navigation, inline editing, task reordering, view switching and 50-step undo/redo.",
     },

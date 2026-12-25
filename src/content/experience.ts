@@ -4,6 +4,7 @@ export type Role = {
   companyNote?: string;
   url?: string;
   role: string;
+  employment?: "Part-time" | "Contract" | "Concurrent";
   period: string;
   location: string;
   stack: string[];
@@ -18,7 +19,6 @@ export const experience: Role[] = [
     companyNote: "Enrollment analytics · EdTech",
     url: "https://enrolla.com",
     role: "Web Developer",
-    // TODO(franco): confirm overlap with SnapTrail (Apr–Jul 2026) or add a "part-time" / "concurrent" label
     period: "Apr 2026 — Present",
     location: "Australia · Remote",
     stack: ["Next.js", "TypeScript", "Supabase", "BigQuery", "Fivetran", "dbt"],
@@ -35,7 +35,7 @@ export const experience: Role[] = [
     company: "SnapTrail",
     url: "https://snaptrail.app",
     role: "Mobile Developer",
-    // TODO(franco): confirm overlap with Enrolla (Apr–Jul 2026) or add a "part-time" / "concurrent" label
+    employment: "Part-time",
     period: "May 2025 — Jul 2026",
     location: "Philippines · Remote",
     stack: ["React Native", "TypeScript", "Firebase", "Firestore"],

@@ -64,7 +64,9 @@ export function MobileMenu() {
           <nav aria-label="Mobile" className="mt-10 border-t border-line">
             <ul>
               {nav.map((item, idx) => {
-                const id = item.href.split("#")[1] ?? "";
+                const id = item.href.includes("#")
+                  ? (item.href.split("#")[1] ?? "")
+                  : (item.href.replace(/^\//, "").split("/")[0] ?? "");
                 const isActive = activeSection === id;
                 return (
                   <li

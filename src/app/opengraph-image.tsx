@@ -1,23 +1,10 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
+import { loadOgFonts } from "@/lib/og-fonts";
 
 export const alt = `${profile.name} — ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-async function loadOgFonts() {
-  const base = path.join(process.cwd(), "src/assets/fonts/og");
-  const [display, mono] = await Promise.all([
-    readFile(path.join(base, "GeneralSans-Medium.ttf")),
-    readFile(path.join(base, "GeistMono-Medium.ttf")),
-  ]);
-  return [
-    { name: "General Sans", data: display, weight: 500 as const, style: "normal" as const },
-    { name: "Geist Mono", data: mono, weight: 500 as const, style: "normal" as const },
-  ];
-}
 
 export default async function OpenGraphImage() {
   const fonts = await loadOgFonts();

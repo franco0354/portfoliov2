@@ -4,6 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { LoopVideo } from "@/components/case-study/loop-video";
 import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { CarouselControls } from "@/components/ui/carousel/carousel-controls";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
@@ -174,27 +175,47 @@ export function CaseGallery({ media, projectTitle }: Props) {
                 aria-label={`${idx + 1} of ${media.length}: ${slide.alt}`}
                 className="w-full shrink-0"
               >
-                <button
-                  type="button"
-                  onClick={() => openLightbox(idx)}
-                  data-cursor="Zoom"
-                  aria-label={`Open ${slide.alt} fullscreen`}
-                  className="group relative block aspect-[16/10] w-full overflow-hidden bg-surface"
-                >
-                  {isPlaceholderMedia(slide) ? (
-                    <MediaPlaceholder label={slide.label} title={slide.title} todo={slide.todo} />
-                  ) : (
-                    <Image
-                      src={slide.src}
+                {!isPlaceholderMedia(slide) && slide.video ? (
+                  <div className="group relative aspect-[16/10] w-full overflow-hidden bg-surface">
+                    <LoopVideo
+                      poster={slide.src}
                       alt={slide.alt}
-                      fill
-                      quality={95}
-                      placeholder="blur"
+                      video={slide.video}
+                      active={idx === selected && !lightboxOpen}
                       sizes="(max-width: 1024px) 100vw, 90vw"
-                      className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.015] motion-safe:fine:group-hover:scale-[1.015]"
+                      imgClassName="transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-within:scale-[1.015] motion-safe:fine:group-hover:scale-[1.015]"
                     />
-                  )}
-                </button>
+                    <button
+                      type="button"
+                      onClick={() => openLightbox(idx)}
+                      data-cursor="Zoom"
+                      aria-label={`Open ${slide.alt} fullscreen`}
+                      className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ink"
+                    />
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(idx)}
+                    data-cursor="Zoom"
+                    aria-label={`Open ${slide.alt} fullscreen`}
+                    className="group relative block aspect-[16/10] w-full overflow-hidden bg-surface"
+                  >
+                    {isPlaceholderMedia(slide) ? (
+                      <MediaPlaceholder label={slide.label} title={slide.title} todo={slide.todo} />
+                    ) : (
+                      <Image
+                        src={slide.src}
+                        alt={slide.alt}
+                        fill
+                        quality={95}
+                        placeholder="blur"
+                        sizes="(max-width: 1024px) 100vw, 90vw"
+                        className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.015] motion-safe:fine:group-hover:scale-[1.015]"
+                      />
+                    )}
+                  </button>
+                )}
               </figure>
             ))}
           </div>
@@ -315,6 +336,15 @@ export function CaseGallery({ media, projectTitle }: Props) {
                     />
                   </div>
                 </div>
+              ) : current.video ? (
+                <LoopVideo
+                  poster={current.src}
+                  alt={current.alt}
+                  video={current.video}
+                  fit="contain"
+                  active={lightboxOpen}
+                  sizes="100vw"
+                />
               ) : (
                 <Image
                   src={current.src}

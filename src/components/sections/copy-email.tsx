@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "@/components/ui/icons";
 import { useMagnetic } from "@/hooks/use-magnetic";
+import { trackEmailCopy } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +31,7 @@ export function CopyEmail({ email }: Props) {
     if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
 
     const ok = await copyText(email);
+    if (ok) trackEmailCopy();
     setStatus(ok ? "copied" : "failed");
     timerRef.current = window.setTimeout(() => {
       setStatus("idle");

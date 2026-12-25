@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ViewTransitions } from "next-view-transitions";
@@ -9,7 +11,7 @@ import { Header } from "@/components/layout/header";
 import { SkipLink } from "@/components/layout/skip-link";
 import { Providers } from "@/components/providers/providers";
 import { profile } from "@/content/profile";
-import { jsonLdScript, personJsonLd } from "@/lib/seo";
+import { jsonLdScript, siteJsonLd } from "@/lib/seo";
 import "@/styles/globals.css";
 
 const display = localFont({
@@ -56,7 +58,12 @@ export const metadata: Metadata = {
   applicationName: profile.name,
   authors: [{ name: profile.name, url: profile.url }],
   creator: profile.name,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: "/notes/rss.xml", title: `${profile.name} — Notes` }],
+    },
+  },
   openGraph: {
     type: "website",
     url: profile.url,
@@ -95,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <script dangerouslySetInnerHTML={{ __html: bootScript }} />
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }}
+            dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd()) }}
           />
         </head>
         <body id="top">
@@ -110,6 +117,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <GridOverlay />
             <CommandPaletteHost />
           </Providers>
+          <Analytics />
+          <SpeedInsights />
         </body>
       </html>
     </ViewTransitions>

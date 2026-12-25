@@ -37,9 +37,12 @@ export function Experience() {
                 <details open={item.defaultOpen} className="exp-details group">
                   <summary className="cursor-pointer py-6 transition-colors duration-200 hover:bg-surface/40 lg:py-8">
                     <div className="grid-layout items-baseline gap-y-2">
-                      <span className="col-span-3 label-mono text-muted sm:col-span-3 lg:col-span-2">
-                        {item.period}
-                      </span>
+                      <div className="col-span-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:col-span-3 lg:col-span-2">
+                        <span className="label-mono text-muted">{item.period}</span>
+                        {item.employment && (
+                          <span className="label-mono text-muted">· {item.employment}</span>
+                        )}
+                      </div>
 
                       <div className="col-span-1 col-start-4 justify-self-end sm:col-start-8 lg:hidden">
                         <PlusIcon />

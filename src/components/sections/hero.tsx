@@ -2,6 +2,7 @@ import { Availability } from "@/components/layout/availability";
 import { HeroField } from "@/components/sections/hero-field";
 import { ArrowRight, Download } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
+import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +28,7 @@ function Line({ index, offset, children }: LineProps) {
  * The reveal is CSS keyframes (< 600ms, skippable, non-blocking).
  */
 export function Hero() {
-  const { role, location, since, resume } = profile;
+  const { name, role, location, since, resume } = profile;
 
   return (
     <section
@@ -38,6 +39,9 @@ export function Hero() {
 
       <div className="relative container-x grid-layout flex-1 content-end pt-12 pb-8 lg:pb-12">
         <h1 id="hero-title" className="col-span-full text-display">
+          <span className="sr-only">
+            {name}, {role} —{" "}
+          </span>
           <Line index={0}>I build data-heavy</Line>
           <Line index={1} offset="sm:[--o:1] lg:[--o:2]">
             web products,
@@ -61,7 +65,8 @@ export function Hero() {
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </NavLink>
 
-          <a
+          <TrackedAnchor
+            event={{ name: "resume_open", location: "hero" }}
             href={resume}
             target="_blank"
             rel="noopener noreferrer"
@@ -69,7 +74,7 @@ export function Hero() {
           >
             <Download className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:translate-y-0.5" />
             <span>Résumé PDF</span>
-          </a>
+          </TrackedAnchor>
         </div>
 
         <div

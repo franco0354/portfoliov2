@@ -4,7 +4,9 @@ import {
   Decision,
   DecisionList,
   EnrollaPipelineDiagram,
+  MessengerRealtimeDiagram,
   OutcomeList,
+  ReboluzyonSystemsDiagram,
 } from "@/components/case-study/mdx-blocks";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
@@ -14,6 +16,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Decision,
     OutcomeList,
     EnrollaPipelineDiagram,
+    MessengerRealtimeDiagram,
+    ReboluzyonSystemsDiagram,
     p: (props) => <p className="max-w-[65ch] text-base leading-relaxed text-muted" {...props} />,
     strong: (props) => <strong className="font-medium text-fg" {...props} />,
     h3: (props) => <h3 className="pt-2 font-display text-lead font-medium text-fg" {...props} />,

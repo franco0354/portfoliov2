@@ -9,8 +9,10 @@ import { useToast } from "@/components/providers/toast-provider";
 import { useUi } from "@/components/providers/ui-provider";
 import { useLenis } from "@/hooks/use-lenis";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { hasPublishedNotes } from "@/content/notes";
 import { profile } from "@/content/profile";
 import { workItems } from "@/content/work";
+import { trackBookingOpen, trackEmailCopy, trackResumeOpen } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
 import { markRouteTransition } from "@/lib/view-transition";
@@ -58,6 +60,8 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
     else router.push(`/#${id}`);
   };
 
+  const bookingUrl = profile.booking?.trim();
+
   const groups: { heading: string; items: Item[] }[] = [
     {
       heading: "Navigate",
@@ -72,6 +76,28 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
           hint: s.index,
           action: () => goToSection(s.id),
         })),
+        ...(hasPublishedNotes
+          ? [
+              {
+                label: "Notes",
+                hint: "/notes",
+                keywords: ["writing", "articles", "blog", "rss"],
+                action: () => {
+                  markRouteTransition();
+                  router.push("/notes");
+                },
+              },
+            ]
+          : []),
+        {
+          label: "Résumé (web)",
+          hint: "/resume",
+          keywords: ["resume", "cv", "web", "print"],
+          action: () => {
+            markRouteTransition();
+            router.push("/resume");
+          },
+        },
       ],
     },
     {
@@ -95,6 +121,7 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
           keywords: ["mail", "contact"],
           action: async () => {
             const ok = await copyText(profile.email);
+            if (ok) trackEmailCopy();
             toast(ok ? "Email copied to clipboard" : profile.email);
           },
         },
@@ -109,11 +136,27 @@ export default function CommandPalette({ open, onOpenChange }: Props) {
           keywords: ["columns", "debug", "design"],
           action: toggleGrid,
         },
+        ...(bookingUrl
+          ? [
+              {
+                label: "Book a call",
+                hint: "20 min",
+                keywords: ["booking", "calendar", "schedule", "meet"],
+                action: () => {
+                  trackBookingOpen("palette");
+                  window.open(bookingUrl, "_blank", "noopener,noreferrer");
+                },
+              },
+            ]
+          : []),
         {
-          label: "Download résumé",
+          label: "Open résumé",
           hint: "PDF",
-          keywords: ["resume", "cv"],
-          action: () => window.open(profile.resume, "_blank", "noopener"),
+          keywords: ["resume", "cv", "pdf", "download"],
+          action: () => {
+            trackResumeOpen("palette");
+            window.open(profile.resume, "_blank", "noopener,noreferrer");
+          },
         },
       ],
     },

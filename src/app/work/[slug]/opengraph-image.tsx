@@ -1,8 +1,7 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 import { getWorkBySlug, workItems } from "@/content/work";
+import { loadOgFonts } from "@/lib/og-fonts";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -18,11 +17,7 @@ export default async function WorkOpenGraphImage({
 }) {
   const { slug } = await params;
   const item = getWorkBySlug(slug);
-  const base = path.join(process.cwd(), "src/assets/fonts/og");
-  const [display, mono] = await Promise.all([
-    readFile(path.join(base, "GeneralSans-Medium.ttf")),
-    readFile(path.join(base, "GeistMono-Medium.ttf")),
-  ]);
+  const fonts = await loadOgFonts();
 
   const title = item?.title ?? "Case Study";
   const summary = item?.summary ?? profile.positioning;
@@ -86,12 +81,6 @@ export default async function WorkOpenGraphImage({
         <span>{stack}</span>
       </div>
     </div>,
-    {
-      ...size,
-      fonts: [
-        { name: "General Sans", data: display, weight: 500, style: "normal" },
-        { name: "Geist Mono", data: mono, weight: 500, style: "normal" },
-      ],
-    },
+    { ...size, fonts },
   );
 }

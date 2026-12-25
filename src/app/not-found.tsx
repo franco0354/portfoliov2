@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { ArrowRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { workItems } from "@/content/work";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 const routes = [
   { index: "01", label: "Home", href: "/", note: "Overview" },
