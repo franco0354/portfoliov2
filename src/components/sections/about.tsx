@@ -20,12 +20,12 @@ export function About() {
           title={about.heading}
         />
 
-        <div className="container-x mt-14 grid-layout gap-y-12 sm:mt-16 lg:mt-20">
+        <div className="container-x mt-10 grid-layout gap-y-10 sm:mt-12 lg:mt-14">
           {/* Portrait column */}
-          <figure className="col-span-full sm:col-span-5 lg:col-span-4 lg:col-start-1">
+          <figure className="col-span-full self-start sm:col-span-5 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-4 lg:col-start-1">
             <div
               data-clip-reveal
-              className="group portrait-backdrop relative aspect-[4/5] w-full overflow-hidden rounded-md border border-line bg-surface"
+              className="group portrait-backdrop relative aspect-square w-full overflow-hidden rounded-md border border-line bg-surface"
             >
               <Image
                 src={aboutPortrait}
@@ -33,7 +33,7 @@ export function About() {
                 fill
                 placeholder="blur"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 33vw"
-                className="object-contain object-bottom px-3 pt-6 contrast-[1.06] grayscale transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.02] group-hover:contrast-100 group-hover:grayscale-0"
+                className="origin-bottom object-cover object-[50%_15%] contrast-[1.06] grayscale transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.02] group-hover:contrast-100 group-hover:grayscale-0"
               />
             </div>
             <figcaption className="mt-3 flex items-center justify-between gap-4 label-mono text-muted">

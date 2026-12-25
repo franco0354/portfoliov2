@@ -19,7 +19,7 @@ export function Experience() {
           title="Where I’ve shipped production software."
         />
 
-        <div className="container-x mt-14 sm:mt-16 lg:mt-20">
+        <div className="container-x mt-10 sm:mt-12 lg:mt-14">
           {/* Desktop table column labels */}
           <div
             aria-hidden

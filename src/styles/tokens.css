@@ -46,7 +46,7 @@
   --header-h: 64px;
 
   /* Rhythm */
-  --section-y: clamp(96px, 12vw, 208px);
+  --section-y: clamp(80px, 9vw, 160px);
 
   /* Motion (mirrors src/lib/motion.ts) */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);

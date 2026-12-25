@@ -33,11 +33,11 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="hero relative flex min-h-[100svh] flex-col overflow-hidden pt-header sm:min-h-[min(100svh,46rem)] lg:min-h-[100svh]"
+      className="hero relative flex min-h-[min(100svh,48.5rem)] flex-col overflow-hidden pt-header sm:min-h-[min(100svh,46rem)] lg:min-h-[100svh]"
     >
       <HeroField />
 
-      <div className="relative container-x grid-layout flex-1 content-end pt-12 pb-8 lg:pb-12">
+      <div className="relative container-x grid-layout flex-1 content-end pt-8 pb-8 lg:pt-10 lg:pb-10">
         <h1 id="hero-title" className="col-span-full text-display">
           <span className="sr-only">
             {name}, {role} —{" "}
@@ -49,7 +49,7 @@ export function Hero() {
           <Line index={2} offset="lg:[--o:1]">
             from the warehouse
           </Line>
-          <Line index={3} offset="sm:[--o:3] lg:[--o:6]">
+          <Line index={3} offset="sm:[--o:3] lg:[--o:5]">
             to the <em className="font-serif font-normal tracking-[-0.01em]">pixel</em>
             <span aria-hidden className="pixel-dot" />
             <span className="sr-only">.</span>
@@ -79,7 +79,7 @@ export function Hero() {
 
         <div
           aria-hidden
-          className="hero-meta absolute top-1/2 right-margin hidden -translate-y-1/2 flex-col items-center gap-4 lg:flex"
+          className="hero-meta absolute top-1/2 right-margin hidden -translate-y-1/2 flex-col items-center gap-4 xl:flex"
         >
           <span className="label-mono text-muted [writing-mode:vertical-rl]">Scroll</span>
           <span className="scroll-cue" />
