@@ -1,8 +1,34 @@
 import Image from "next/image";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { SectionHeader } from "@/components/ui/section-header";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { about, aboutPortrait } from "@/content/about";
-import { profile } from "@/content/profile";
+
+function renderFactMeta(meta: string) {
+  const gwaToken = "1.50 / 1.00";
+  if (!meta.includes(gwaToken)) return meta;
+
+  const [before, after] = meta.split(gwaToken);
+  return (
+    <>
+      {before}
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            type="button"
+            className="-my-3 inline-flex min-h-11 items-center border-b border-dotted border-line-strong text-fg transition-colors duration-[var(--dur-micro)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink focus-visible:outline-solid fine:hover:text-accent-ink"
+          >
+            {gwaToken}
+          </button>
+        </TooltipTrigger>
+        <TooltipContent>
+          Philippine inverted grading scale: 1.00 = highest (Dean&apos;s List equivalent)
+        </TooltipContent>
+      </Tooltip>
+      {after}
+    </>
+  );
+}
 
 /**
  * 03 About. Asymmetric two-column Swiss layout: monochrome-to-color portrait
@@ -12,13 +38,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="pt-section">
       <RevealScope>
-        <SectionHeader
-          id="about"
-          index="03"
-          label="About"
-          aside={`${profile.location.city}, ${profile.location.countryCode}`}
-          title={about.heading}
-        />
+        <SectionHeader id="about" index="03" label="About" aside="Profile" title={about.heading} />
 
         <div className="container-x mt-10 grid-layout gap-y-10 sm:mt-12 lg:mt-14">
           {/* Portrait column */}
@@ -37,10 +57,18 @@ export function About() {
               />
             </div>
             <figcaption className="mt-3 flex items-center justify-between gap-4 label-mono text-muted">
-              <span>
-                Fig. 01 — {profile.location.city}, {profile.location.countryCode}
-              </span>
-              <span className="shrink-0 whitespace-nowrap">14.8° N · 120.9° E</span>
+              <span>Fig. 01 · Portrait</span>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    className="-my-3 inline-flex min-h-11 shrink-0 items-center border-b border-dotted border-line-strong whitespace-nowrap text-muted transition-colors duration-[var(--dur-micro)] outline-none focus-visible:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink focus-visible:outline-solid fine:hover:text-fg"
+                  >
+                    14.8° N · 120.9° E
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>Central Luzon, Philippines</TooltipContent>
+              </Tooltip>
             </figcaption>
           </figure>
 
@@ -69,7 +97,7 @@ export function About() {
                     <span className="font-medium">{fact.value}</span>
                     {fact.meta && (
                       <span className="mt-0.5 block label-mono text-muted sm:mt-0 sm:ml-3 sm:inline">
-                        {fact.meta}
+                        {renderFactMeta(fact.meta)}
                       </span>
                     )}
                   </dd>

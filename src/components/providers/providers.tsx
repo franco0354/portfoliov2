@@ -1,6 +1,7 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { LenisProvider } from "./lenis-provider";
 import { MotionProvider } from "./motion-provider";
 import { ToastProvider } from "./toast-provider";
@@ -11,17 +12,19 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <ThemeProvider
       attribute="data-theme"
       defaultTheme="dark"
-      enableSystem={false}
+      enableSystem
       themes={["dark", "light"]}
       disableTransitionOnChange
     >
-      <MotionProvider>
-        <LenisProvider>
-          <UiProvider>
-            <ToastProvider>{children}</ToastProvider>
-          </UiProvider>
-        </LenisProvider>
-      </MotionProvider>
+      <UiProvider>
+        <MotionProvider>
+          <LenisProvider>
+            <TooltipProvider delayDuration={250}>
+              <ToastProvider>{children}</ToastProvider>
+            </TooltipProvider>
+          </LenisProvider>
+        </MotionProvider>
+      </UiProvider>
     </ThemeProvider>
   );
 }

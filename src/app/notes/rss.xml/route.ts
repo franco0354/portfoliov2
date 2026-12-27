@@ -45,9 +45,9 @@ export function GET() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     "  <channel>",
-    `    <title>${escapeXml(`${profile.name} — Notes`)}</title>`,
+    `    <title>${escapeXml(`${profile.name} · Notes`)}</title>`,
     `    <link>${escapeXml(siteUrl)}</link>`,
-    `    <description>${escapeXml(`Engineering notes and write-ups from ${profile.name}.`)}</description>`,
+    `    <description>${escapeXml(`Engineering notes and architecture write-ups by ${profile.name}.`)}</description>`,
     "    <language>en</language>",
     `    <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />`,
     latestDate

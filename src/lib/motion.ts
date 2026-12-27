@@ -31,6 +31,7 @@ export const dur = {
   row: 0.4,
   toggle: 0.44,
   vtTheme: 0.45,
+  ripple: 0.5,
   rowReveal: 0.6,
   vt: 0.65,
   hairline: 0.75,
@@ -43,11 +44,13 @@ export const dur = {
 export const durMs = {
   micro: Math.round(dur.micro * 1000),
   reduced: Math.round(dur.reduced * 1000),
+  highlightExit: 150,
   mark: Math.round(dur.mark * 1000),
   counter: Math.round(dur.counter * 1000),
   row: Math.round(dur.row * 1000),
   toggle: Math.round(dur.toggle * 1000),
   vtTheme: Math.round(dur.vtTheme * 1000),
+  ripple: Math.round(dur.ripple * 1000),
   rowReveal: Math.round(dur.rowReveal * 1000),
   vt: Math.round(dur.vt * 1000),
   hairline: Math.round(dur.hairline * 1000),
@@ -58,6 +61,22 @@ export const durMs = {
 
 export const stagger = 0.06;
 export const staggerRow = 0.048;
+export const staggerText = 0.04;
+export const staggerCascade = 0.02;
+
+/** Critically damped Motion springs (bounce: 0) centralized for UI controls & surfaces. */
+export const spring = {
+  /** Tactile micro-controls, tabs indicator, switches, filter chips (zero overshoot) */
+  snappy: { type: "spring", bounce: 0, duration: 0.4 } as const,
+  /** Accordions, drawers, dialogs, popovers, modal surfaces (zero overshoot) */
+  soft: { type: "spring", bounce: 0, duration: 0.55 } as const,
+} as const;
+
+/** Opacity-only reduced-motion settle (<= 240ms). */
+export const reducedTransition = {
+  duration: 0.2,
+  ease: [0.22, 1, 0.36, 1],
+} as const;
 
 export const lenisOptions = {
   lerp: 0.1,

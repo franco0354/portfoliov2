@@ -184,12 +184,99 @@
     max-width: 100%;
     height: auto;
   }
+
+  [data-signal-scroll] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  [data-signal-scroll]::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  [data-signal-scroll]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  [data-signal-scroll]::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 3px;
+  }
+
+  [data-signal-scroll]::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
 }
 
 /* ── Progressive enhancement: controls that need JS stay hidden without it ── */
 
-html:not(.js) [data-requires-js] {
-  display: none !important;
+@layer base {
+  html:not(.js) [data-requires-js] {
+    display: none !important;
+  }
+
+  /* Keep Accordion, Tabs, and Files tree content visible and readable when JS is disabled.
+     Wrapped in @layer base so it overrides Tailwind v4's `@layer base { [hidden] { display: none !important; } }`. */
+  html:not(.js) [data-slot="accordion-content"],
+  html:not(.js) [data-slot="accordion-content"][hidden],
+  html:not(.js) [data-slot="accordion-content"][data-state="closed"],
+  html:not(.js) [data-slot="folder-content"],
+  html:not(.js) [data-slot="folder-content"][hidden],
+  html:not(.js) [data-slot="folder-content"][data-state="closed"],
+  html:not(.js) [data-slot="tabs-content"],
+  html:not(.js) [data-slot="tabs-content"][hidden],
+  html:not(.js) [data-slot="tabs-content"][data-state="inactive"],
+  html:not(.js) .signal-accordion-grid,
+  html:not(.js) .signal-accordion-grid[data-state="closed"],
+  html:not(.js) .signal-accordion-inner {
+    display: block !important;
+    grid-template-rows: 1fr !important;
+    height: auto !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  html:not(.js) [data-slot="accordion-content"] > div > div,
+  html:not(.js) [data-slot="folder-content"] > div > div {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  html:not(.js) nav.mobile-nav-fallback {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    border-top: 1px solid var(--line);
+    padding-block: 0.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    html:not(.js) nav.mobile-nav-fallback {
+      display: none !important;
+    }
+  }
+}
+
+/* CSS Grid row reveal for Radix Accordion & Files (zero per-frame height animation). */
+.signal-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-spring-soft) var(--ease-spring-soft);
+}
+
+[data-state="open"] > .signal-accordion-grid,
+.signal-accordion-grid[data-state="open"] {
+  grid-template-rows: 1fr;
+}
+
+.signal-accordion-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Without JS, the carousel degrades to a native horizontal scroll-snap rail
@@ -1048,4 +1135,47 @@ html[data-vt="theme-circle"]::view-transition-new(root) {
   ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
   }
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] ::before,
+html[data-reduce-motion="true"] ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduce-motion="true"] .hero-line > span,
+html[data-reduce-motion="true"] .hero-meta,
+html[data-reduce-motion="true"] .pixel-dot {
+  animation-name: opacity-in !important;
+  animation-duration: 200ms !important;
+  animation-delay: 0ms !important;
+}
+
+html[data-reduce-motion="true"] .scroll-cue::after {
+  animation: none !important;
+  transform: none !important;
+  opacity: 0.4;
+}
+
+html[data-reduce-motion="true"] .menu-sheet {
+  translate: none;
+}
+
+html[data-reduce-motion="true"] .menu-link-item {
+  transform: none !important;
+  transition-delay: 0ms !important;
+}
+
+html[data-reduce-motion="true"] .work-corner,
+html[data-reduce-motion="true"] .slide-pixel {
+  transform: none !important;
+}
+
+html[data-reduce-motion="true"]::view-transition-group(*),
+html[data-reduce-motion="true"]::view-transition-old(*),
+html[data-reduce-motion="true"]::view-transition-new(*) {
+  animation-duration: 0.01ms !important;
 }

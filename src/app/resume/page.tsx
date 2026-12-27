@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ResumeActions } from "@/components/resume/resume-actions";
 import { ArrowLeft, ArrowUpRight, Download } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
 import { RevealScope } from "@/components/ui/reveal-scope";
@@ -9,20 +10,22 @@ import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { workItems } from "@/content/work";
 
+const resumeDescription = `Web résumé for ${profile.name}, ${profile.role}: work history, shipped projects, education, awards and stack.`;
+
 export const metadata: Metadata = {
   title: "Résumé",
-  description: `Web résumé for ${profile.name} — ${profile.role}. Experience, selected projects, education, awards, and technical skills.`,
+  description: resumeDescription,
   alternates: { canonical: "/resume" },
   openGraph: {
     type: "profile",
     url: `${profile.url}/resume`,
     title: `Résumé · ${profile.name}`,
-    description: profile.description,
+    description: resumeDescription,
   },
   twitter: {
     card: "summary_large_image",
     title: `Résumé · ${profile.name}`,
-    description: profile.description,
+    description: resumeDescription,
   },
 };
 
@@ -63,7 +66,7 @@ export default function ResumePage() {
           >
             <NavLink
               href="/"
-              className="group inline-flex items-center gap-2 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
+              className="group inline-flex min-h-11 items-center gap-2 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
             >
               <ArrowLeft className="size-3.5 transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:-translate-x-1 motion-safe:fine:group-hover:-translate-x-1" />
               <span className="link-wipe">Portfolio</span>
@@ -116,13 +119,14 @@ export default function ResumePage() {
               </div>
             </div>
 
-            <div data-print-hidden className="shrink-0">
+            <div data-print-hidden className="shrink-0 print:hidden">
+              <ResumeActions resumeHref={profile.resume} />
               <TrackedAnchor
                 event={{ name: "resume_open", location: "resume_page" }}
                 href={profile.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-10 items-center gap-2 rounded-sm border border-fg bg-fg px-4 py-2.5 label-mono text-bg transition-colors duration-[var(--dur-micro)] hover:border-accent hover:bg-accent hover:text-on-accent"
+                className="group hidden min-h-11 shrink-0 items-center justify-center gap-2 rounded-sm border border-fg bg-fg px-4 py-2.5 font-mono text-mono tracking-[0.08em] uppercase text-bg transition-colors duration-[var(--dur-micro)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink fine:hover:border-accent fine:hover:bg-accent fine:hover:text-on-accent [html:not(.js)_&]:inline-flex"
               >
                 <Download className="size-3.5 transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-hover:translate-y-0.5" />
                 <span>Download PDF</span>

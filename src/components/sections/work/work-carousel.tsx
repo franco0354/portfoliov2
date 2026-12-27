@@ -9,6 +9,7 @@ import { CarouselControls } from "@/components/ui/carousel/carousel-controls";
 import { useCarouselTween } from "@/components/ui/carousel/use-carousel-tween";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { trackOutboundClick } from "@/lib/analytics";
@@ -33,8 +34,8 @@ function gridAlign(viewSize: number) {
  * 5A Selected Work carousel.
  * Large 70vw (88vw mobile) cards with drag, momentum, snap, wheel/trackpad
  * support, inactive slide scale/opacity, 1:1 crisp media rendering (parallax: 0),
- * corner registration marks, active pixel indicator, odometer counter, lerped
- * progress hairline, and full keyboard accessibility.
+ * corner registration marks, active pixel indicator, NumberTicker odometer counter,
+ * Progress hairline, and full keyboard accessibility.
  */
 export function WorkCarousel({
   items,
@@ -61,12 +62,28 @@ export function WorkCarousel({
   const dragStart = useRef<{ x: number; y: number } | null>(null);
   const moved = useRef(false);
 
+  const itemsKey = items.map((item) => item.slug).join("|");
+  const prevItemsKeyRef = useRef(itemsKey);
+
   // Keep parallax: 0 to preserve 1:1 pixel-crisp UI screenshot rendering at rest.
   const { progressRef } = useCarouselTween(emblaApi, items.length, { parallax: 0 });
 
   useLayoutEffect(() => {
     onMounted?.();
   }, [onMounted]);
+
+  useEffect(() => {
+    if (prevItemsKeyRef.current === itemsKey) return;
+    prevItemsKeyRef.current = itemsKey;
+    setSelected(0);
+    setAnnouncement("");
+    if (emblaApi) {
+      emblaApi.reInit();
+      emblaApi.scrollTo(0, true);
+      setCanPrev(emblaApi.canScrollPrev());
+      setCanNext(emblaApi.canScrollNext());
+    }
+  }, [emblaApi, itemsKey]);
 
   useEffect(() => {
     if (!animateEntrance) return;
@@ -232,7 +249,7 @@ export function WorkCarousel({
         onPointerUp={() => {
           dragStart.current = null;
         }}
-        className="work-track -my-2 overflow-hidden py-2 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink"
+        className="work-track -my-2 overflow-hidden py-2 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink focus-visible:outline-solid"
       >
         <div className="work-track-inner flex gap-5 sm:gap-7 lg:gap-10">
           {items.map((item, index) => {
@@ -342,43 +359,53 @@ export function WorkCarousel({
                         </p>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-5">
+                      <div className="flex shrink-0 items-center gap-4">
                         <NavLink
                           href={`/work/${item.slug}`}
                           data-cursor="View →"
                           onClick={(e) => {
                             if (moved.current) e.preventDefault();
                           }}
-                          className="group inline-flex items-center gap-2 label-mono text-fg"
+                          className="group inline-flex min-h-11 items-center gap-2 px-1 label-mono text-fg"
                         >
                           <span className="link-wipe">Case study</span>
                           <ArrowRight className="size-3.5 transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-1 motion-safe:fine:group-hover:translate-x-1" />
                         </NavLink>
 
                         {item.live && (
-                          <a
-                            href={item.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackOutboundClick(item.slug, "live")}
-                            className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
-                          >
-                            <span className="link-wipe">Live</span>
-                            <ArrowUpRight className="size-3 transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
-                          </a>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <a
+                                href={item.live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackOutboundClick(item.slug, "live")}
+                                className="group inline-flex min-h-11 items-center gap-1.5 px-1 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
+                              >
+                                <span className="link-wipe">Live</span>
+                                <ArrowUpRight className="size-3 transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
+                              </a>
+                            </TooltipTrigger>
+                            <TooltipContent>Open live deployment</TooltipContent>
+                          </Tooltip>
                         )}
 
                         {item.github && (
-                          <a
-                            href={item.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackOutboundClick(item.slug, "github")}
-                            className="group inline-flex items-center gap-1.5 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
-                          >
-                            <span className="link-wipe">Code</span>
-                            <ArrowUpRight className="size-3 transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
-                          </a>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <a
+                                href={item.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackOutboundClick(item.slug, "github")}
+                                className="group inline-flex min-h-11 items-center gap-1.5 px-1 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
+                              >
+                                <span className="link-wipe">Code</span>
+                                <ArrowUpRight className="size-3 transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:fine:group-hover:translate-x-0.5 motion-safe:fine:group-hover:-translate-y-0.5" />
+                              </a>
+                            </TooltipTrigger>
+                            <TooltipContent>View GitHub repository</TooltipContent>
+                          </Tooltip>
                         )}
                       </div>
                     </div>

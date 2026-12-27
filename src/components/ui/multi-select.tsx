@@ -1,0 +1,27 @@
+"use client";
+
+export {
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectEmpty,
+  MultiSelectGroup,
+  MultiSelectInput,
+  MultiSelectItem,
+  MultiSelectLabel,
+  MultiSelectList,
+  MultiSelectSeparator,
+  MultiSelectTrigger,
+  MultiSelectValue,
+  type MultiSelectContentProps,
+  type MultiSelectEmptyProps,
+  type MultiSelectFilter,
+  type MultiSelectGroupProps,
+  type MultiSelectInputProps,
+  type MultiSelectItemProps,
+  type MultiSelectLabelProps,
+  type MultiSelectListProps,
+  type MultiSelectProps,
+  type MultiSelectSeparatorProps,
+  type MultiSelectTriggerProps,
+  type MultiSelectValueProps,
+} from "@/components/ui/motion/multi-select";

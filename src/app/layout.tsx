@@ -49,7 +49,7 @@ const serif = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const title = `${profile.name} — ${profile.role}`;
+const title = `${profile.name} · ${profile.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     types: {
-      "application/rss+xml": [{ url: "/notes/rss.xml", title: `${profile.name} — Notes` }],
+      "application/rss+xml": [{ url: "/notes/rss.xml", title: `${profile.name} · Notes` }],
     },
   },
   openGraph: {
@@ -85,9 +85,10 @@ export const viewport: Viewport = {
   colorScheme: "dark light",
 };
 
-/** Runs before first paint. Flags JS (for progressive-enhancement styles) and
- *  lets any immediate key/pointer input skip the sub-600ms hero settle. */
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');var skip=function(){d.setAttribute('data-skip-intro','');};addEventListener('pointerdown',skip,{once:true,passive:true});addEventListener('keydown',skip,{once:true,passive:true});setTimeout(function(){removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);},650);})();`;
+/** Runs before first paint. Flags JS (for progressive-enhancement styles),
+ *  restores reduced-motion preference before hydration, and lets any immediate
+ *  key/pointer input skip the sub-600ms hero settle. */
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var rm=localStorage.getItem('fg:reduce-motion');if(rm==='true'||rm==='on'){d.setAttribute('data-reduce-motion','true');}}catch(e){}var skip=function(){d.setAttribute('data-skip-intro','');};addEventListener('pointerdown',skip,{once:true,passive:true});addEventListener('keydown',skip,{once:true,passive:true});setTimeout(function(){removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);},650);})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

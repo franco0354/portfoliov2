@@ -32,6 +32,18 @@ export function HoverPreview({ items, activeSlug }: Props) {
 
   const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const prevIdxRef = useRef<number | null>(null);
+  const itemsKey = items.map((item) => item.slug).join("|");
+
+  useLayoutEffect(() => {
+    prevIdxRef.current = null;
+    layerRefs.current.forEach((el) => {
+      if (!el) return;
+      el.getAnimations().forEach((a) => a.cancel());
+      el.style.willChange = "";
+      el.style.opacity = "0";
+      el.style.clipPath = "";
+    });
+  }, [itemsKey]);
 
   useLayoutEffect(() => {
     if (!enabled) return;

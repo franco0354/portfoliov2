@@ -58,14 +58,22 @@
   --dur-row: 400ms;
   --dur-toggle: 440ms;
   --dur-vt-theme: 450ms;
+  --dur-ripple: 500ms;
+  --dur-highlight-exit: 150ms;
   --dur-row-reveal: 600ms;
   --dur-vt: 650ms;
   --dur-hairline: 750ms;
   --dur-reveal: 800ms;
   --dur-clip: 850ms;
   --dur-hero: 1200ms;
+  --dur-spring-snappy: 400ms;
+  --dur-spring-soft: 550ms;
+  --ease-spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --stagger-base: 60ms;
   --stagger-row: 48ms;
+  --stagger-text: 40ms;
+  --stagger-cascade: 20ms;
 }
 
 @media (min-width: 40rem) {

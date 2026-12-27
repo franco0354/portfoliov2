@@ -16,10 +16,10 @@ export const profile = {
   name: "Franco Gregorio",
   firstName: "Franco",
   lastName: "Gregorio",
-  role: "Full-Stack Engineer",
+  role: "Software Engineer",
   positioning: "I build data-heavy web products, from the warehouse to the pixel.",
   description:
-    "Full-Stack Engineer in Bulacan, PH building data-heavy web products — multi-tenant Next.js platforms, BigQuery/dbt pipelines, and real-time React Native apps.",
+    "Software Engineer shipping multi-tenant Next.js and Supabase web apps, Fivetran, BigQuery and dbt pipelines, and React Native mobile apps.",
   location: {
     city: "Bulacan",
     region: "Bulacan",
@@ -31,8 +31,8 @@ export const profile = {
   since: 2021,
   availability: {
     open: true,
-    label: "Open to full-stack roles",
-    detail: "Remote",
+    label: "Open to remote SWE roles",
+    detail: "US · AU · NZ",
   },
   email: "francogregorio2004@gmail.com",
   /** Optional scheduling link (E1). Leave undefined to hide booking CTAs. */
@@ -42,7 +42,7 @@ export const profile = {
   url: "https://francogregorio.com",
   resume: "/FrancoGregorioResume.pdf",
   /** Last profile / résumé content update (ISO YYYY-MM-DD) for sitemap lastModified. */
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   socials: [
     { label: "GitHub", handle: GITHUB_HANDLE, href: GITHUB_URL },
     {

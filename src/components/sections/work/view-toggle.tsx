@@ -1,6 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import * as m from "motion/react-m";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { reducedTransition, spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export type WorkView = "carousel" | "index";
@@ -18,95 +21,51 @@ const options: { value: WorkView; label: string }[] = [
 ];
 
 /**
- * Segmented view switch for Selected Work. Uses a single sliding active
- * indicator (clip-path) and following accent dot (transform) with zero layout
- * animations. Hidden without JS so no-JS visitors see the scroll-snap rail cleanly.
+ * Segmented view switch for Selected Work built on Signal Radix ToggleGroup
+ * (`domAnimation`-only GPU transform highlight + active accent indicator).
+ * Hidden without JS so no-JS visitors see the scroll-snap rail cleanly.
  */
 export function ViewToggle({ view, onChange, onIntent, className }: Props) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const dotSlotRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const [ready, setReady] = useState(false);
-
-  const measure = useCallback(() => {
-    const track = trackRef.current;
-    const activeIdx = view === "carousel" ? 0 : 1;
-    const btn = btnRefs.current[activeIdx];
-    const slot = dotSlotRefs.current[activeIdx];
-    if (!track || !btn || !slot) return;
-
-    const left = btn.offsetLeft;
-    const right = Math.max(0, track.clientWidth - (btn.offsetLeft + btn.offsetWidth));
-    const dotX = btn.offsetLeft + slot.offsetLeft;
-
-    track.style.setProperty("--ind-l", `${left}px`);
-    track.style.setProperty("--ind-r", `${right}px`);
-    track.style.setProperty("--dot-x", `${dotX}px`);
-  }, [view]);
-
-  useLayoutEffect(() => {
-    measure();
-    if (!ready) {
-      const frame = requestAnimationFrame(() => setReady(true));
-      return () => cancelAnimationFrame(frame);
-    }
-  }, [measure, ready]);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(track);
-    void document.fonts?.ready.then(measure);
-
-    return () => observer.disconnect();
-  }, [measure]);
+  const reduced = useReducedMotion();
 
   return (
-    <div
-      ref={trackRef}
+    <ToggleGroup
       data-requires-js
-      data-ready={ready || undefined}
-      role="group"
+      type="single"
+      value={view}
+      onValueChange={(next) => {
+        if (next === "carousel" || next === "index") {
+          onChange(next);
+        }
+      }}
       aria-label="Project layout"
-      className={cn(
-        "view-toggle relative inline-flex items-center rounded-sm border border-line-strong bg-surface p-1",
-        className,
-      )}
+      className={cn("border-line-strong", className)}
     >
-      <span aria-hidden className="view-toggle-indicator" />
-      <span aria-hidden className="view-toggle-dot" />
-
-      {options.map((opt, idx) => {
+      {options.map((opt) => {
         const active = view === opt.value;
         return (
-          <button
+          <ToggleGroupItem
             key={opt.value}
-            ref={(el) => {
-              btnRefs.current[idx] = el;
-            }}
-            type="button"
-            aria-pressed={active}
+            value={opt.value}
             onPointerEnter={() => onIntent?.(opt.value)}
             onFocus={() => onIntent?.(opt.value)}
-            onClick={() => onChange(opt.value)}
-            className={cn(
-              "relative z-10 inline-flex h-8 items-center gap-2 rounded-[3px] px-3 label-mono transition-colors duration-[var(--dur-micro)]",
-              active ? "text-fg" : "text-muted hover:text-fg",
-            )}
+            className="min-h-11 px-3.5"
           >
-            <span
-              ref={(el) => {
-                dotSlotRefs.current[idx] = el;
-              }}
+            <m.span
               aria-hidden
-              className="size-1.5 shrink-0"
+              initial={false}
+              animate={
+                reduced
+                  ? { opacity: active ? 1 : 0.25 }
+                  : { scale: active ? 1 : 0.5, opacity: active ? 1 : 0 }
+              }
+              transition={reduced ? reducedTransition : spring.snappy}
+              className="size-1.5 shrink-0 rounded-full bg-accent will-change-transform"
             />
-            {opt.label}
-          </button>
+            <span>{opt.label}</span>
+          </ToggleGroupItem>
         );
       })}
-    </div>
+    </ToggleGroup>
   );
 }

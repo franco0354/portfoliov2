@@ -1,6 +1,14 @@
 import { Availability } from "@/components/layout/availability";
 import { HeroField } from "@/components/sections/hero-field";
-import { ArrowRight, Download } from "@/components/ui/icons";
+import { AnimatedArrowIcon, AnimatedDownloadIcon } from "@/components/ui/motion/animate-icon";
+import {
+  FlipButton as FlipButtonPrimitive,
+  FlipButtonBack,
+  FlipButtonFront,
+  RippleButton as RippleButtonPrimitive,
+  RippleButtonRipples,
+} from "@/components/ui/motion/button";
+import { RotatingWord } from "@/components/ui/motion/text-animation";
 import { NavLink } from "@/components/ui/nav-link";
 import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { profile } from "@/content/profile";
@@ -28,7 +36,7 @@ function Line({ index, offset, children }: LineProps) {
  * The reveal is CSS keyframes (< 600ms, skippable, non-blocking).
  */
 export function Hero() {
-  const { name, role, location, since, resume } = profile;
+  const { name, role, since, resume } = profile;
 
   return (
     <section
@@ -40,7 +48,7 @@ export function Hero() {
       <div className="relative container-x grid-layout flex-1 content-end pt-8 pb-8 lg:pt-10 lg:pb-10">
         <h1 id="hero-title" className="col-span-full text-display">
           <span className="sr-only">
-            {name}, {role} —{" "}
+            {name}, {role}:{" "}
           </span>
           <Line index={0}>I build data-heavy</Line>
           <Line index={1} offset="sm:[--o:1] lg:[--o:2]">
@@ -59,10 +67,23 @@ export function Hero() {
         <div className="hero-meta col-span-full mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
           <NavLink
             href="/#work"
-            className="group inline-flex min-h-10 items-center gap-2.5 rounded-sm border border-fg bg-fg px-4 py-2.5 label-mono text-bg transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-on-accent"
+            className="group inline-flex rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink focus-visible:outline-solid"
           >
-            <span>View selected work</span>
-            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            <FlipButtonPrimitive
+              asChild
+              className="inline-grid min-h-11 shrink-0 place-items-center rounded-sm border border-fg bg-fg px-4 py-2.5 label-mono text-bg transition-colors duration-[var(--dur-micro)] group-focus-visible:border-accent group-focus-visible:bg-accent group-focus-visible:text-on-accent fine:group-hover:border-accent fine:group-hover:bg-accent fine:group-hover:text-on-accent"
+            >
+              <span>
+                <FlipButtonFront className="gap-2.5">
+                  <span>View selected work</span>
+                  <AnimatedArrowIcon direction="right" className="size-3.5 [&_svg]:size-3.5" />
+                </FlipButtonFront>
+                <FlipButtonBack aria-hidden className="gap-2.5">
+                  <span>View selected work</span>
+                  <AnimatedArrowIcon direction="right" className="size-3.5 [&_svg]:size-3.5" />
+                </FlipButtonBack>
+              </span>
+            </FlipButtonPrimitive>
           </NavLink>
 
           <TrackedAnchor
@@ -70,10 +91,18 @@ export function Hero() {
             href={resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-10 items-center gap-2 rounded-sm border border-line-strong px-4 py-2.5 label-mono text-fg transition-colors duration-200 hover:border-fg"
+            className="group inline-flex rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink focus-visible:outline-solid"
           >
-            <Download className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:translate-y-0.5" />
-            <span>Résumé PDF</span>
+            <RippleButtonPrimitive
+              asChild
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-sm border border-line-strong bg-transparent px-4 py-2.5 label-mono text-fg transition-colors duration-[var(--dur-micro)] group-focus-visible:border-fg group-focus-visible:bg-surface fine:group-hover:border-fg fine:group-hover:bg-surface"
+            >
+              <span>
+                <AnimatedDownloadIcon className="size-3.5 text-accent-ink [&_svg]:size-3.5" />
+                <span>Résumé PDF</span>
+                <RippleButtonRipples />
+              </span>
+            </RippleButtonPrimitive>
           </TrackedAnchor>
         </div>
 
@@ -88,21 +117,20 @@ export function Hero() {
 
       <div className="relative container-x">
         <dl className="hero-meta grid-layout gap-y-3 border-t border-line py-5 label-mono text-muted">
-          <div className="col-span-2 lg:col-span-3">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-4">
             <dt className="sr-only">Role</dt>
-            <dd className="text-fg">{role}</dd>
-          </div>
-          <div className="col-span-2 lg:col-span-3 lg:col-start-4">
-            <dt className="sr-only">Location</dt>
-            <dd>
-              {location.city}, {location.countryCode} · {location.utcLabel}
+            <dd className="text-fg">
+              <RotatingWord
+                words={[role, "Mobile Developer", "Full-Stack Developer"]}
+                className="whitespace-nowrap"
+              />
             </dd>
           </div>
-          <div className="col-span-2 lg:col-span-3 lg:col-start-7">
+          <div className="col-span-2 sm:col-span-2 sm:col-start-4 lg:col-span-4 lg:col-start-5">
             <dt className="sr-only">Experience</dt>
             <dd>Building since {since}</dd>
           </div>
-          <div className="col-span-full sm:col-span-4 sm:col-start-5 sm:justify-self-end lg:col-span-3 lg:col-start-10">
+          <div className="col-span-full sm:col-span-3 sm:col-start-6 sm:justify-self-end lg:col-span-4 lg:col-start-9 lg:justify-self-end">
             <dt className="sr-only">Status</dt>
             <dd>
               <Availability />

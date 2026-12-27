@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { HoverPreview } from "@/components/sections/work/hover-preview";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { ArrowRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
-import type { WorkItem } from "@/content/work";
+import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { loadGsap } from "@/lib/gsap";
 import { dur, gsapEase, staggerRow } from "@/lib/motion";
@@ -17,18 +20,27 @@ type Props = {
 
 /**
  * Editorial table view of Selected Work. Aligned to the 12-column grid on
- * desktop with staggered hairline + row entrances (< 900ms total for 6 rows),
- * left-to-right surface fill wipe & 1px accent edge bar mirrored on focus,
- * and a directional cursor-following image preview.
+ * desktop with staggered hairline + row entrances, left-to-right surface fill
+ * wipe & 1px accent edge bar, cursor-following `HoverPreview` on fine pointers,
+ * and a mutually exclusive Radix `HoverCard` driven strictly by `:focus-visible`.
  */
 export function WorkIndex({ items, onMounted, onEnterComplete }: Props) {
   const [hovered, setHovered] = useState<string | null>(null);
+  const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const pointerDownRef = useRef(false);
   const reduced = useReducedMotion();
+
+  const itemsKey = items.map((item) => item.slug).join("|");
 
   useLayoutEffect(() => {
     onMounted?.();
   }, [onMounted]);
+
+  useEffect(() => {
+    setHovered(null);
+    setFocusedSlug(null);
+  }, [itemsKey]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -92,8 +104,6 @@ export function WorkIndex({ items, onMounted, onEnterComplete }: Props) {
           );
         }
 
-        // Each row's bottom hairline draws in (scaleX), then its content fades up.
-        // 6 rows * 48ms = 240ms offset + 40ms content lead + 600ms reveal = 880ms (< 900ms).
         rows.forEach((row, idx) => {
           const line = row.querySelector<HTMLElement>("[data-index-line]");
           const content = row.querySelector<HTMLElement>("[data-index-content]");
@@ -169,61 +179,134 @@ export function WorkIndex({ items, onMounted, onEnterComplete }: Props) {
       <ul className="work-index-list border-t border-line lg:border-t-0">
         {items.map((item) => (
           <li key={item.slug} data-index-row className="relative">
-            <NavLink
-              href={`/work/${item.slug}`}
-              data-cursor="View →"
-              onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") setHovered(item.slug);
+            <HoverCard
+              open={focusedSlug === item.slug}
+              onOpenChange={(nextOpen) => {
+                if (!nextOpen) {
+                  setFocusedSlug((prev) => (prev === item.slug ? null : prev));
+                }
               }}
-              className="work-index-row group relative -mx-3 block px-3 py-6 lg:py-7"
             >
-              <div data-index-content className="relative z-10">
-                {/* Desktop 12-col row */}
-                <div className="grid-layout hidden items-baseline lg:grid">
-                  <span className="col-span-1 label-mono text-muted transition-colors duration-[var(--dur-micro)] group-focus-visible:text-accent-ink fine:group-hover:text-accent-ink">
-                    {item.index}
-                  </span>
+              <HoverCardTrigger asChild>
+                <NavLink
+                  href={`/work/${item.slug}`}
+                  data-cursor="View →"
+                  onPointerDown={() => {
+                    pointerDownRef.current = true;
+                  }}
+                  onPointerUp={() => {
+                    pointerDownRef.current = false;
+                  }}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") {
+                      setFocusedSlug(null);
+                      setHovered(item.slug);
+                    }
+                  }}
+                  onFocus={(e) => {
+                    let isFocusVisible = !pointerDownRef.current;
+                    try {
+                      isFocusVisible = e.currentTarget.matches(":focus-visible");
+                    } catch {
+                      // fallback to pointerDownRef check
+                    }
+                    pointerDownRef.current = false;
+                    if (isFocusVisible) {
+                      setHovered(null);
+                      setFocusedSlug(item.slug);
+                    }
+                  }}
+                  onBlur={() => {
+                    setFocusedSlug((prev) => (prev === item.slug ? null : prev));
+                  }}
+                  className="work-index-row group relative -mx-3 block min-h-11 px-3 py-6 lg:py-7"
+                >
+                  <div data-index-content className="relative z-10">
+                    {/* Desktop 12-col row */}
+                    <div className="grid-layout hidden items-baseline lg:grid">
+                      <span className="col-span-1 label-mono text-muted transition-colors duration-[var(--dur-micro)] group-focus-visible:text-accent-ink fine:group-hover:text-accent-ink">
+                        {item.index}
+                      </span>
 
-                  <span className="col-span-4 font-display text-lead font-medium text-fg transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-2 motion-safe:fine:group-hover:translate-x-2">
-                    {item.title}
-                  </span>
-
-                  <span className="col-span-2 text-sm text-muted">{item.role}</span>
-
-                  <span className="col-span-3 label-mono text-muted">
-                    {item.stack.slice(0, 3).join(" · ")}
-                  </span>
-
-                  <span className="col-span-2 flex items-center justify-end gap-4">
-                    <span className="work-index-year label-mono text-fg transition-colors duration-[var(--dur-micro)]">
-                      {item.year}
-                    </span>
-                    <ArrowRight className="size-4 text-muted transition-[transform,color] duration-[var(--dur-row)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-1 fine:group-hover:text-accent-ink motion-safe:fine:group-hover:translate-x-1" />
-                  </span>
-                </div>
-
-                {/* Mobile / tablet composition */}
-                <div className="space-y-2 lg:hidden">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <div className="flex items-baseline gap-3">
-                      <span className="label-mono text-accent-ink">{item.index}</span>
-                      <span className="font-display text-lead font-medium text-fg transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-2">
+                      <span className="col-span-4 font-display text-lead font-medium text-fg transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-2 motion-safe:fine:group-hover:translate-x-2">
                         {item.title}
                       </span>
+
+                      <span className="col-span-2 text-sm text-muted">{item.role}</span>
+
+                      <span className="col-span-3 label-mono text-muted">
+                        {item.stack.slice(0, 3).join(" · ")}
+                      </span>
+
+                      <span className="col-span-2 flex items-center justify-end gap-4">
+                        <span className="work-index-year label-mono text-fg transition-colors duration-[var(--dur-micro)]">
+                          {item.year}
+                        </span>
+                        <ArrowRight className="size-4 text-muted transition-[transform,color] duration-[var(--dur-row)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-1 fine:group-hover:text-accent-ink motion-safe:fine:group-hover:translate-x-1" />
+                      </span>
                     </div>
-                    <span className="work-index-year shrink-0 label-mono text-muted">
-                      {item.year}
-                    </span>
+
+                    {/* Mobile / tablet composition */}
+                    <div className="space-y-2 lg:hidden">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <div className="flex items-baseline gap-3">
+                          <span className="label-mono text-accent-ink">{item.index}</span>
+                          <span className="font-display text-lead font-medium text-fg transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-2">
+                            {item.title}
+                          </span>
+                        </div>
+                        <span className="work-index-year shrink-0 label-mono text-muted">
+                          {item.year}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-4 pl-7">
+                        <p className="label-mono text-muted">
+                          {item.role} · {item.stack.slice(0, 2).join(" · ")}
+                        </p>
+                        <ArrowRight className="size-3.5 shrink-0 text-muted transition-[transform,color] duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-1" />
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between gap-4 pl-7">
-                    <p className="label-mono text-muted">
-                      {item.role} · {item.stack.slice(0, 2).join(" · ")}
-                    </p>
-                    <ArrowRight className="size-3.5 shrink-0 text-muted transition-[transform,color] duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-1" />
-                  </div>
+                </NavLink>
+              </HoverCardTrigger>
+
+              <HoverCardContent
+                side="top"
+                align="end"
+                sideOffset={12}
+                className="pointer-events-none hidden w-80 space-y-3 p-3 sm:block"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-line bg-bg">
+                  {isPlaceholderMedia(item.cover) ? (
+                    <MediaPlaceholder
+                      label={item.cover.label}
+                      title={item.cover.title}
+                      todo={item.cover.todo}
+                      compact
+                    />
+                  ) : (
+                    <Image
+                      src={item.cover}
+                      alt={item.coverAlt}
+                      fill
+                      sizes="320px"
+                      placeholder="blur"
+                      className="object-cover object-top"
+                    />
+                  )}
                 </div>
-              </div>
-            </NavLink>
+
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="label-mono text-accent-ink">{item.index}</span>
+                    <span className="label-mono text-muted">{item.year}</span>
+                  </div>
+                  <p className="font-display text-base font-medium text-fg">{item.title}</p>
+                  <p className="line-clamp-2 text-sm text-muted">{item.summary}</p>
+                  <p className="pt-1 label-mono text-muted">{item.stack.slice(0, 4).join(" · ")}</p>
+                </div>
+              </HoverCardContent>
+            </HoverCard>
 
             <span
               aria-hidden

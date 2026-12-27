@@ -1,50 +1,60 @@
 "use client";
 
-import { AnimatePresence } from "motion/react";
-import * as m from "motion/react-m";
-import { createContext, useCallback, useContext, useRef, useState } from "react";
-import { ease } from "@/lib/motion";
+import dynamic from "next/dynamic";
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import type { AnimatedToast, ToastStatus } from "@/components/ui/motion/toast-stack";
 
-type Toast = { id: number; message: string };
-type ToastApi = { toast: (message: string) => void };
+export type ToastOptions = {
+  description?: string;
+  status?: ToastStatus;
+  duration?: number;
+};
+
+type ToastApi = {
+  toast: (message: string, options?: ToastOptions) => void;
+  dismiss: (id: string) => void;
+  toasts: AnimatedToast[];
+};
+
+const LazyAnimatedToastStack = dynamic(
+  () => import("@/components/ui/motion/toast-stack").then((mod) => mod.AnimatedToastStack),
+  { ssr: false },
+);
 
 const ToastContext = createContext<ToastApi | null>(null);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
-  const [current, setCurrent] = useState<Toast | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [toasts, setToasts] = useState<AnimatedToast[]>([]);
+  const [hasOpened, setHasOpened] = useState(false);
+  const seqRef = useRef(0);
 
-  const toast = useCallback((message: string) => {
-    clearTimeout(timer.current);
-    setCurrent({ id: Date.now(), message });
-    timer.current = setTimeout(() => setCurrent(null), 2400);
+  const dismiss = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
+  const toast = useCallback((message: string, options?: ToastOptions) => {
+    setHasOpened(true);
+    seqRef.current += 1;
+    const id = `toast-${Date.now()}-${seqRef.current}`;
+    setToasts((prev) => [
+      ...prev.slice(-4),
+      {
+        id,
+        message,
+        description: options?.description,
+        status: options?.status ?? "neutral",
+        duration: options?.duration,
+      },
+    ]);
+  }, []);
+
+  const value = useMemo(() => ({ toast, dismiss, toasts }), [toast, dismiss, toasts]);
+
   return (
-    <ToastContext.Provider value={{ toast }}>
+    <ToastContext.Provider value={value}>
       {children}
-      {/* Live region stays mounted so screen readers announce every toast. */}
-      <div
-        role="status"
-        aria-live="polite"
-        className="pointer-events-none fixed bottom-6 left-1/2 z-[80] -translate-x-1/2"
-      >
-        <AnimatePresence mode="wait">
-          {current && (
-            <m.div
-              key={current.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              transition={{ duration: 0.5, ease: ease.out }}
-              className="flex items-center gap-2.5 rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 label-mono text-fg"
-            >
-              <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-              {current.message}
-            </m.div>
-          )}
-        </AnimatePresence>
-      </div>
+      {!hasOpened && <div role="status" aria-live="polite" className="sr-only" />}
+      {hasOpened && <LazyAnimatedToastStack toasts={toasts} onDismiss={dismiss} />}
     </ToastContext.Provider>
   );
 }
