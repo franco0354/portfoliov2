@@ -4,14 +4,26 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LocalTime } from "@/components/layout/local-time";
 import { MobileMenu } from "@/components/layout/mobile-menu";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { MoreMenu } from "@/components/layout/more-menu";
+import { ThemeMenu } from "@/components/layout/theme-toggle";
 import { useUi } from "@/components/providers/ui-provider";
+import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/nav-link";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { nav, profile } from "@/content/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useScrollDirection } from "@/hooks/use-scroll-direction";
-import { nav, profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
+
+const NO_JS_MOBILE_LINKS = [
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Notes", href: "/notes" },
+  { label: "Résumé", href: "/resume" },
+] as const;
 
 /**
  * Sticky Swiss-grid header: hides smoothly on downward scroll (revealing on
@@ -47,8 +59,12 @@ export function Header() {
   }, [activeSection]);
 
   useLayoutEffect(() => {
+    if (!activeSection) {
+      setNavReady(false);
+      return;
+    }
     measureNavIndicator();
-    if (!navReady && activeSection) {
+    if (!navReady) {
       const frame = requestAnimationFrame(() => setNavReady(true));
       return () => cancelAnimationFrame(frame);
     }
@@ -64,24 +80,36 @@ export function Header() {
   }, [measureNavIndicator]);
 
   const hidden = direction === "down" && !atTop && !paletteOpen && !reduced;
+  const shortcutLabel = isMac ? "⌘K" : "Ctrl K";
 
   return (
     <header
       className={cn(
         "site-header vt-header fixed inset-x-0 top-0 z-50 border-b focus-within:translate-y-0",
-        atTop
-          ? "border-transparent bg-transparent"
-          : "border-line bg-bg/92 backdrop-blur-md supports-[backdrop-filter]:bg-bg/85",
+        atTop ? "border-transparent bg-transparent" : "border-line bg-bg",
         hidden && "-translate-y-full",
       )}
     >
       <div className="container-x grid-layout h-header items-center">
         <NavLink
           href="/"
-          className="col-span-2 justify-self-start font-display text-[0.9375rem] font-medium tracking-[-0.01em] whitespace-nowrap text-fg sm:col-span-2 lg:col-span-3"
+          className="group col-span-2 inline-flex min-h-11 min-w-11 items-center justify-self-start rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink focus-visible:outline-solid sm:col-span-2 lg:col-span-3"
           aria-label={`${profile.name}, home`}
         >
-          {profile.name}
+          <span className="inline-flex size-8 items-center justify-center rounded-sm border border-line-strong bg-surface transition-colors duration-[var(--dur-micro)] group-focus-visible:border-fg fine:group-hover:border-fg">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 32 32"
+              className="size-full"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9 7h12v3.6h-8.2v3.6H19v3.5h-6.2V25H9z"
+                className="fill-fg transition-colors duration-[var(--dur-micro)]"
+              />
+              <circle cx="23" cy="22.5" r="2.5" className="fill-accent" />
+            </svg>
+          </span>
         </NavLink>
 
         <div className="hidden items-center xl:col-span-3 xl:col-start-4 xl:flex">
@@ -119,7 +147,13 @@ export function Header() {
                       isActive || !activeSection ? "text-fg" : "text-muted hover:text-fg",
                     )}
                   >
-                    <span className="link-wipe">{item.label}</span>
+                    <span
+                      className={cn(
+                        !isActive && "link-wipe after:!bottom-[-0.25em] after:!bg-accent",
+                      )}
+                    >
+                      {item.label}
+                    </span>
                   </NavLink>
                 </li>
               );
@@ -127,21 +161,45 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="col-span-2 col-start-3 flex items-center justify-end gap-1 sm:col-span-2 sm:col-start-7 lg:col-span-3 lg:col-start-10 xl:col-span-2 xl:col-start-11">
-          <button
-            type="button"
-            onClick={() => setPaletteOpen(true)}
-            aria-label={isMac ? "⌘K, open command menu" : "Ctrl K, open command menu"}
-            data-requires-js
-            aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
-            className="hidden h-8 items-center rounded-sm border border-line-strong px-2.5 label-mono text-[0.6875rem] whitespace-nowrap text-muted transition-colors duration-[var(--dur-micro)] hover:border-fg hover:text-fg sm:inline-flex"
-          >
-            <kbd className="font-mono">{isMac ? "⌘K" : "Ctrl K"}</kbd>
-          </button>
-          <ThemeToggle />
+        <div className="col-span-2 col-start-3 flex items-center justify-end gap-0.5 sm:col-span-2 sm:col-start-7 sm:gap-1 lg:col-span-3 lg:col-start-10 xl:col-span-2 xl:col-start-11">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setPaletteOpen(true)}
+                aria-label={`${shortcutLabel}, open command menu`}
+                data-requires-js
+                aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
+                className="hidden min-h-11 px-2.5 text-[0.6875rem] whitespace-nowrap text-muted sm:inline-flex fine:hover:text-fg"
+              >
+                <kbd className="font-mono">{shortcutLabel}</kbd>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Command menu · {shortcutLabel}</TooltipContent>
+          </Tooltip>
+
+          <ThemeMenu />
+          <MoreMenu isMac={isMac} />
           <MobileMenu />
         </div>
       </div>
+
+      <nav
+        aria-label="Mobile navigation"
+        className="mobile-nav-fallback container-x hidden sm:!hidden [html:not(.js)_&]:flex"
+      >
+        {NO_JS_MOBILE_LINKS.map((item) => (
+          <NavLink
+            key={item.href}
+            href={item.href}
+            className="inline-flex min-h-11 items-center label-mono text-fg"
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
     </header>
   );
 }

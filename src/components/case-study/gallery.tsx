@@ -2,16 +2,24 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LoopVideo } from "@/components/case-study/loop-video";
 import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
+import { Button } from "@/components/ui/button";
 import { CarouselControls } from "@/components/ui/carousel/carousel-controls";
-import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
-import { isPlaceholderMedia } from "@/content/work";
+import { NumberTicker } from "@/components/ui/motion/number-ticker";
+import { Highlight, HighlightItem } from "@/components/ui/motion/highlight";
+import type { LightboxSlide, OriginRect } from "@/components/ui/morphing-modal";
+import { isPlaceholderMedia, type WorkImageMedia } from "@/content/work";
 import type { WorkMedia } from "@/content/work-gallery";
-import { useLenis } from "@/hooks/use-lenis";
 import { clamp, cn, pad } from "@/lib/utils";
+
+const LazyMorphingLightbox = dynamic(
+  () => import("@/components/ui/morphing-modal").then((mod) => mod.MorphingLightbox),
+  { ssr: false },
+);
 
 type Props = {
   media: WorkMedia[];
@@ -20,8 +28,9 @@ type Props = {
 
 /**
  * 5B Case study gallery.
- * Embla carousel with captions, thumbnail strip, keyboard navigation and a
- * native <dialog> fullscreen lightbox. Degrades cleanly when JS is off.
+ * Calm Embla 1:1 carousel with `Highlight` thumbnail indicator, `CarouselControls`,
+ * and lazy-loaded `MorphingLightbox` (Center Morph + focus trap + Esc).
+ * Static frames remain natively scrollable without JS.
  */
 export function CaseGallery({ media, projectTitle }: Props) {
   const [wheelPlugin] = useState(() => WheelGesturesPlugin());
@@ -31,13 +40,31 @@ export function CaseGallery({ media, projectTitle }: Props) {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(media.length > 1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [hasOpenedLightbox, setHasOpenedLightbox] = useState(false);
+  const [originRect, setOriginRect] = useState<OriginRect | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const progressRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const lenis = useLenis();
 
   const multiple = media.length > 1;
   const current = media[selected] ?? media[0];
+
+  const lightboxSlides = useMemo<LightboxSlide[]>(
+    () =>
+      media
+        .filter((item): item is WorkImageMedia => !isPlaceholderMedia(item))
+        .map((item) => ({
+          src: item.src,
+          alt: item.alt,
+          caption: item.caption,
+        })),
+    [media],
+  );
+
+  const lightboxIndex = useMemo(() => {
+    if (!current || isPlaceholderMedia(current)) return 0;
+    const found = lightboxSlides.findIndex((slide) => slide.src === current.src);
+    return found >= 0 ? found : 0;
+  }, [current, lightboxSlides]);
 
   const sync = useCallback(() => {
     if (!emblaApi) return;
@@ -76,32 +103,41 @@ export function CaseGallery({ media, projectTitle }: Props) {
     [emblaApi, media],
   );
 
-  const openLightbox = (index: number) => {
-    goTo(index);
-    setLightboxOpen(true);
-    lenis?.stop();
-    dialogRef.current?.showModal();
-  };
+  const openLightbox = useCallback(
+    (index: number, triggerEl?: HTMLElement | null) => {
+      if (lightboxSlides.length === 0) return;
+      goTo(index);
+      if (triggerEl) {
+        const rect = triggerEl.getBoundingClientRect();
+        setOriginRect({
+          left: rect.left,
+          top: rect.top,
+          width: rect.width,
+          height: rect.height,
+        });
+      } else {
+        setOriginRect(null);
+      }
+      setHasOpenedLightbox(true);
+      setLightboxOpen(true);
+    },
+    [goTo, lightboxSlides.length],
+  );
 
-  const closeLightbox = useCallback(() => {
-    dialogRef.current?.close();
-    setLightboxOpen(false);
-    lenis?.start();
-  }, [lenis]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const onClose = () => {
-      setLightboxOpen(false);
-      lenis?.start();
-    };
-    dialog.addEventListener("close", onClose);
-    return () => dialog.removeEventListener("close", onClose);
-  }, [lenis]);
+  const handleLightboxIndexChange = useCallback(
+    (nextLightboxIndex: number) => {
+      const targetSlide = lightboxSlides[nextLightboxIndex];
+      if (!targetSlide) return;
+      const mediaIdx = media.findIndex(
+        (item) => !isPlaceholderMedia(item) && item.src === targetSlide.src,
+      );
+      if (mediaIdx >= 0) goTo(mediaIdx);
+    },
+    [goTo, lightboxSlides, media],
+  );
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (!multiple) return;
+    if (!multiple || lightboxOpen) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       goTo(selected - 1);
@@ -142,7 +178,8 @@ export function CaseGallery({ media, projectTitle }: Props) {
               </h2>
             </div>
             <p data-header-meta className="label-mono text-muted">
-              {pad(media.length)} {media.length === 1 ? "Frame" : "Frames"}
+              <NumberTicker value={media.length} pad={2} startOnView />{" "}
+              {media.length === 1 ? "Frame" : "Frames"}
             </p>
           </div>
         </div>
@@ -164,7 +201,7 @@ export function CaseGallery({ media, projectTitle }: Props) {
           ref={emblaRef}
           tabIndex={0}
           aria-label="Gallery slides, use left and right arrow keys"
-          className="overflow-hidden rounded-md border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink"
+          className="overflow-hidden rounded-md border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink focus-visible:outline-solid [html:not(.js)_&]:snap-x [html:not(.js)_&]:snap-mandatory [html:not(.js)_&]:overflow-x-auto"
         >
           <div className="flex">
             {media.map((slide, idx) => (
@@ -173,7 +210,7 @@ export function CaseGallery({ media, projectTitle }: Props) {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${idx + 1} of ${media.length}: ${slide.alt}`}
-                className="w-full shrink-0"
+                className="w-full shrink-0 [html:not(.js)_&]:snap-start"
               >
                 {!isPlaceholderMedia(slide) && slide.video ? (
                   <div className="group relative aspect-[16/10] w-full overflow-hidden bg-surface">
@@ -187,33 +224,34 @@ export function CaseGallery({ media, projectTitle }: Props) {
                     />
                     <button
                       type="button"
-                      onClick={() => openLightbox(idx)}
+                      data-requires-js
+                      onClick={(e) => openLightbox(idx, e.currentTarget)}
                       data-cursor="Zoom"
                       aria-label={`Open ${slide.alt} fullscreen`}
-                      className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ink"
+                      className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ink focus-visible:outline-solid"
                     />
+                  </div>
+                ) : isPlaceholderMedia(slide) ? (
+                  <div className="relative block aspect-[16/10] w-full overflow-hidden bg-surface">
+                    <MediaPlaceholder label={slide.label} title={slide.title} todo={slide.todo} />
                   </div>
                 ) : (
                   <button
                     type="button"
-                    onClick={() => openLightbox(idx)}
+                    onClick={(e) => openLightbox(idx, e.currentTarget)}
                     data-cursor="Zoom"
                     aria-label={`Open ${slide.alt} fullscreen`}
-                    className="group relative block aspect-[16/10] w-full overflow-hidden bg-surface"
+                    className="group relative block aspect-[16/10] w-full overflow-hidden bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ink focus-visible:outline-solid"
                   >
-                    {isPlaceholderMedia(slide) ? (
-                      <MediaPlaceholder label={slide.label} title={slide.title} todo={slide.todo} />
-                    ) : (
-                      <Image
-                        src={slide.src}
-                        alt={slide.alt}
-                        fill
-                        quality={95}
-                        placeholder="blur"
-                        sizes="(max-width: 1024px) 100vw, 90vw"
-                        className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.015] motion-safe:fine:group-hover:scale-[1.015]"
-                      />
-                    )}
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      quality={95}
+                      placeholder="blur"
+                      sizes="(max-width: 1024px) 100vw, 90vw"
+                      className="object-cover object-top transition-transform duration-[var(--dur-hairline)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:scale-[1.015] motion-safe:fine:group-hover:scale-[1.015]"
+                    />
                   </button>
                 )}
               </figure>
@@ -222,66 +260,74 @@ export function CaseGallery({ media, projectTitle }: Props) {
         </div>
 
         {/* Caption & fullscreen trigger */}
-        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
           <p className="max-w-[65ch] text-sm text-muted">
             <span className="mr-3 label-mono text-accent-ink">Fig. {pad(selected + 1)}</span>
             {current.caption}
           </p>
-          <button
-            type="button"
-            data-requires-js
-            onClick={() => openLightbox(selected)}
-            className="group shrink-0 label-mono text-fg"
-          >
-            <span className="link-wipe">Fullscreen</span>
-          </button>
+          {lightboxSlides.length > 0 && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              data-requires-js
+              onClick={(e) => openLightbox(selected, e.currentTarget)}
+            >
+              <span>View fullscreen</span>
+            </Button>
+          )}
         </div>
 
         {/* Thumbnails + controls when multiple slides exist */}
         {multiple && (
           <>
-            <div
-              data-requires-js
-              role="tablist"
-              aria-label="Choose gallery image"
-              className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6"
-            >
-              {media.map((slide, idx) => {
-                const active = idx === selected;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-label={`View image ${idx + 1}: ${slide.alt}`}
-                    onClick={() => goTo(idx)}
-                    className={cn(
-                      "relative aspect-[16/10] overflow-hidden rounded-sm border bg-surface transition-[border-color,opacity] duration-200",
-                      active
-                        ? "border-accent opacity-100"
-                        : "border-line opacity-55 hover:border-line-strong hover:opacity-90",
-                    )}
-                  >
-                    {isPlaceholderMedia(slide) ? (
-                      <MediaPlaceholder
-                        label={slide.label}
-                        title={slide.title}
-                        todo={slide.todo}
-                        compact
-                      />
-                    ) : (
-                      <Image
-                        src={slide.src}
-                        alt=""
-                        fill
-                        sizes="180px"
-                        className="object-cover object-top"
-                      />
-                    )}
-                  </button>
-                );
-              })}
+            <div data-requires-js role="group" aria-label="Choose gallery image" className="mt-5">
+              <Highlight
+                mode="parent"
+                useLayoutId={false}
+                controlledItems
+                value={String(selected)}
+                containerClassName="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6"
+                style={{ zIndex: 10 }}
+                className="pointer-events-none rounded-sm border-2 border-accent bg-transparent"
+              >
+                {media.map((slide, idx) => {
+                  const active = idx === selected;
+                  return (
+                    <HighlightItem key={idx} value={String(idx)} asChild>
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        aria-label={`View image ${idx + 1}: ${slide.alt}`}
+                        onClick={() => goTo(idx)}
+                        className={cn(
+                          "relative aspect-[16/10] min-h-11 overflow-hidden rounded-sm border bg-surface transition-[border-color,opacity] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink focus-visible:outline-solid",
+                          active
+                            ? "border-transparent opacity-100"
+                            : "border-line opacity-65 fine:hover:border-line-strong fine:hover:opacity-95",
+                        )}
+                      >
+                        {isPlaceholderMedia(slide) ? (
+                          <MediaPlaceholder
+                            label={slide.label}
+                            title={slide.title}
+                            todo={slide.todo}
+                            compact
+                          />
+                        ) : (
+                          <Image
+                            src={slide.src}
+                            alt=""
+                            fill
+                            sizes="180px"
+                            className="object-cover object-top"
+                          />
+                        )}
+                      </button>
+                    </HighlightItem>
+                  );
+                })}
+              </Highlight>
             </div>
 
             <CarouselControls
@@ -299,92 +345,16 @@ export function CaseGallery({ media, projectTitle }: Props) {
         )}
       </div>
 
-      {/* Native <dialog> fullscreen lightbox (focus trap + Esc built in) */}
-      <dialog
-        ref={dialogRef}
-        aria-label={`${projectTitle} fullscreen image viewer`}
-        onKeyDown={handleKeyDown}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) closeLightbox();
-        }}
-        className="lightbox-dialog"
-      >
-        {lightboxOpen && (
-          <div className="flex h-dvh w-full flex-col justify-between p-4 sm:p-8">
-            <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
-              <p className="label-mono text-muted">
-                <span className="text-fg">{pad(selected + 1)}</span> / {pad(media.length)}
-                <span className="ml-4 hidden text-muted sm:inline">{projectTitle}</span>
-              </p>
-              <button
-                type="button"
-                onClick={closeLightbox}
-                className="rounded-sm border border-line-strong px-3 py-1.5 label-mono text-fg transition-colors hover:border-fg"
-              >
-                Close · Esc
-              </button>
-            </div>
-
-            <div className="relative my-4 flex-1">
-              {isPlaceholderMedia(current) ? (
-                <div className="mx-auto flex h-full max-w-4xl items-center">
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-md border border-line">
-                    <MediaPlaceholder
-                      label={current.label}
-                      title={current.title}
-                      todo={current.todo}
-                    />
-                  </div>
-                </div>
-              ) : current.video ? (
-                <LoopVideo
-                  poster={current.src}
-                  alt={current.alt}
-                  video={current.video}
-                  fit="contain"
-                  active={lightboxOpen}
-                  sizes="100vw"
-                />
-              ) : (
-                <Image
-                  src={current.src}
-                  alt={current.alt}
-                  fill
-                  quality={95}
-                  sizes="100vw"
-                  className="object-contain"
-                />
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
-              <p className="max-w-[65ch] text-sm text-muted">{current.caption}</p>
-              {multiple && (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => goTo(selected - 1)}
-                    disabled={selected === 0}
-                    aria-label="Previous image"
-                    className="inline-flex size-10 items-center justify-center rounded-sm border border-line-strong text-fg transition-colors hover:border-fg disabled:pointer-events-none disabled:opacity-30"
-                  >
-                    <ArrowLeft className="size-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goTo(selected + 1)}
-                    disabled={selected === media.length - 1}
-                    aria-label="Next image"
-                    className="inline-flex size-10 items-center justify-center rounded-sm border border-line-strong text-fg transition-colors hover:border-fg disabled:pointer-events-none disabled:opacity-30"
-                  >
-                    <ArrowRight className="size-4" />
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-      </dialog>
+      {hasOpenedLightbox && (
+        <LazyMorphingLightbox
+          open={lightboxOpen}
+          onOpenChange={setLightboxOpen}
+          slides={lightboxSlides}
+          index={lightboxIndex}
+          onIndexChange={handleLightboxIndexChange}
+          originRect={originRect}
+        />
+      )}
     </section>
   );
 }

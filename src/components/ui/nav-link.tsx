@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Link } from "next-view-transitions";
 import type { ComponentProps } from "react";
+import { TextCascade } from "@/components/ui/motion/text-animation";
 import { useLenis } from "@/hooks/use-lenis";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { scrollToId } from "@/lib/scroll";
@@ -11,6 +12,8 @@ import { markRouteTransition } from "@/lib/view-transition";
 type Props = ComponentProps<typeof Link> & {
   href: string;
   onNavigate?: () => void;
+  /** Opt-in subtle letter cascade on fine-pointer hover when children is a string. */
+  cascade?: boolean;
 };
 
 /**
@@ -18,10 +21,17 @@ type Props = ComponentProps<typeof Link> & {
  * move focus. Other routes go through View Transitions. It's a plain
  * <a href> underneath, so it still works without JS.
  */
-export function NavLink({ href, onNavigate, onClick, ...props }: Props) {
+export function NavLink({ href, onNavigate, onClick, cascade = false, children, ...props }: Props) {
   const pathname = usePathname();
   const lenis = useLenis();
   const reduced = useReducedMotion();
+
+  const content =
+    cascade && typeof children === "string" ? (
+      <TextCascade text={children} animateOnHover />
+    ) : (
+      children
+    );
 
   return (
     <Link
@@ -39,6 +49,8 @@ export function NavLink({ href, onNavigate, onClick, ...props }: Props) {
         onNavigate?.();
       }}
       {...props}
-    />
+    >
+      {content}
+    </Link>
   );
 }

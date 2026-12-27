@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CopyNoteLinkButton } from "@/components/notes/copy-note-link";
 import { ArrowLeft } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
+import { ReadingProgress } from "@/components/ui/reading-progress";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { profile } from "@/content/profile";
 import {
@@ -52,6 +54,7 @@ export default async function NoteDetailPage({ params }: { params: Params }) {
 
   const { item, Content } = loaded;
   const readingMinutes = await getReadingTimeMinutes("notes", slug);
+  const canonicalUrl = `${profile.url}/notes/${item.slug}`;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -60,12 +63,14 @@ export default async function NoteDetailPage({ params }: { params: Params }) {
     description: item.summary,
     datePublished: item.date,
     author: { "@type": "Person", name: profile.name, url: profile.url },
-    url: `${profile.url}/notes/${item.slug}`,
+    url: canonicalUrl,
     keywords: item.tags.join(", "),
   };
 
   return (
     <article className="pt-[calc(var(--header-h)+3rem)] pb-16 sm:pt-[calc(var(--header-h)+4.5rem)]">
+      <ReadingProgress targetSelector="article" />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(articleJsonLd) }}
@@ -78,7 +83,7 @@ export default async function NoteDetailPage({ params }: { params: Params }) {
               <div className="col-span-2 lg:col-span-3">
                 <NavLink
                   href="/notes"
-                  className="group inline-flex items-center gap-2 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
+                  className="group inline-flex min-h-11 items-center gap-2 label-mono text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg focus-visible:text-fg"
                 >
                   <ArrowLeft className="size-3.5 transition-transform duration-[var(--dur-mark)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:-translate-x-1 motion-safe:fine:group-hover:-translate-x-1" />
                   <span className="link-wipe">All Notes</span>
@@ -108,11 +113,18 @@ export default async function NoteDetailPage({ params }: { params: Params }) {
             >
               {item.summary}
             </p>
-            {item.tags.length > 0 && (
-              <p data-reveal data-stagger-in className="col-span-full label-mono text-muted">
-                {item.tags.join(" · ")}
-              </p>
-            )}
+            <div
+              data-reveal
+              data-stagger-in
+              className="col-span-full flex flex-wrap items-center justify-between gap-4"
+            >
+              {item.tags.length > 0 ? (
+                <p className="label-mono text-muted">{item.tags.join(" · ")}</p>
+              ) : (
+                <span />
+              )}
+              <CopyNoteLinkButton url={canonicalUrl} />
+            </div>
           </div>
         </header>
 

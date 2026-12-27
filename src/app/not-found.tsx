@@ -37,7 +37,7 @@ export default function NotFound() {
             This route isn’t in the index.
           </h1>
           <p className="max-w-[54ch] text-lead text-muted">
-            Here’s what is — or press <span className="font-mono text-fg">⌘K</span> /{" "}
+            Pick a page below, or press <span className="font-mono text-fg">⌘K</span> /{" "}
             <span className="font-mono text-fg">Ctrl K</span> to jump anywhere.
           </p>
 

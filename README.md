@@ -1,6 +1,6 @@
 # Franco Gregorio — Portfolio
 
-Personal developer portfolio for **Franco Gregorio**, Full-Stack Engineer, hosted at [francogregorio.com](https://francogregorio.com).
+Personal developer portfolio for **Franco Gregorio**, Software Engineer, hosted at [francogregorio.com](https://francogregorio.com).
 
 ## Stack
 

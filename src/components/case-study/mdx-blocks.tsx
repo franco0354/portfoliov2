@@ -170,7 +170,7 @@ export function EnrollaPipelineDiagram({ className }: { className?: string }) {
       </ol>
 
       <figcaption className="mt-5 label-mono text-muted">
-        Fig. 01 — End-to-end enrollment reporting flow with tenant isolation enforced before data
+        Fig. 01 · End-to-end enrollment reporting flow with tenant isolation enforced before data
         reaches client state.
       </figcaption>
     </figure>
@@ -265,7 +265,7 @@ export function MessengerRealtimeDiagram({ className }: { className?: string }) 
       </ol>
 
       <figcaption className="mt-5 label-mono text-muted">
-        Fig. 01 — Bidirectional messaging flow pairing authenticated Route Handlers and magic-byte
+        Fig. 01 · Bidirectional messaging flow pairing authenticated Route Handlers and magic-byte
         upload checks with Postgres RLS, Realtime Broadcast, Presence and 1-hour signed Storage
         URLs.
       </figcaption>
@@ -324,11 +324,10 @@ export function ReboluzyonSystemsDiagram({ className }: { className?: string }) 
       <p className="sr-only">
         Two-lane architecture diagram for ReboluZyon. Lane one lists the Unity 6 C# runtime
         managers: PlayerController and ThirdPersonCamera, pooled ZombieSpawner and RoundManager
-        across 20 spawn points, RivalSurvivorSpawner and BattleRoyaleHUD, dynamic house loot
-        spawners with 67 ambush trigger zones, and the overhead MinimapCamera HUD. Lane two lists
-        the bilingual Next.js companion portal at reboluzyon.vercel.app providing FIL and EN
-        switching, the Proyekto Bigas lore dossier, game mode breakdowns, and direct Windows or
-        itch.io downloads.
+        across 20 spawn points, RivalSurvivorSpawner and BattleRoyaleHUD, house loot spawners with
+        67 ambush trigger zones, and the overhead MinimapCamera HUD. Lane two lists the bilingual
+        Next.js companion portal at reboluzyon.vercel.app providing FIL and EN switching, the
+        Proyekto Bigas lore dossier, game mode breakdowns, and direct Windows or itch.io downloads.
       </p>
 
       <div className="space-y-5">
@@ -380,7 +379,7 @@ export function ReboluzyonSystemsDiagram({ className }: { className?: string }) 
       </div>
 
       <figcaption className="mt-5 label-mono text-muted">
-        Fig. 01 — Modular Unity 6 C# gameplay managers paired with the bilingual (FIL/EN) Next.js
+        Fig. 01 · Modular Unity 6 C# gameplay managers paired with the bilingual (FIL/EN) Next.js
         dossier and direct Windows/itch.io download portal.
       </figcaption>
     </figure>

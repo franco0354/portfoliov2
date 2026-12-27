@@ -1,8 +1,8 @@
 import { BackToTop } from "@/components/layout/back-to-top";
+import { PreferencesPopover } from "@/components/layout/preferences-popover";
 import { Wordmark } from "@/components/layout/wordmark";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { NavLink } from "@/components/ui/nav-link";
-import { TrackedAnchor } from "@/components/ui/tracked-anchor";
 import { nav, profile } from "@/content/profile";
 
 // Rendered at build time, so this is the deploy date.
@@ -33,8 +33,12 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <NavLink href={item.href} className="group inline-flex text-fg">
-                    <span className="link-wipe">{item.label}</span>
+                  <NavLink
+                    href={item.href}
+                    cascade
+                    className="group inline-flex min-h-11 items-center text-fg sm:min-h-0"
+                  >
+                    {item.label}
                   </NavLink>
                 </li>
               ))}
@@ -51,30 +55,13 @@ export function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 text-fg"
+                    className="group inline-flex min-h-11 items-center gap-1.5 text-fg sm:min-h-0"
                   >
                     <span className="link-wipe">{s.label}</span>
-                    <ArrowUpRight className="size-3 text-muted transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-3 text-muted transition-transform duration-[var(--dur-spring-soft)] ease-[var(--ease-spring-soft)] group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 fine:group-hover:translate-x-0.5 fine:group-hover:-translate-y-0.5" />
                   </a>
                 </li>
               ))}
-              <li>
-                <TrackedAnchor
-                  event={{ name: "resume_open", location: "footer" }}
-                  href={profile.resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-fg"
-                >
-                  <span className="link-wipe">Résumé</span>
-                  <span className="label-mono text-[0.625rem] text-muted">PDF</span>
-                </TrackedAnchor>
-              </li>
-              <li>
-                <a href={`mailto:${profile.email}`} className="group inline-flex text-fg">
-                  <span className="link-wipe">Email</span>
-                </a>
-              </li>
             </ul>
           </Column>
         </div>
@@ -92,8 +79,9 @@ export function Footer() {
                 {commit && <span> · {commit}</span>}
               </p>
             </div>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <BackToTop />
+              <PreferencesPopover align="end" />
             </div>
           </Column>
         </div>
@@ -106,9 +94,7 @@ export function Footer() {
           <p>
             © {year} {profile.name}
           </p>
-          <p>
-            {profile.location.city}, {profile.location.countryCode} · {profile.location.utcLabel}
-          </p>
+          <p>{profile.url.replace(/^https?:\/\//, "")}</p>
         </div>
       </div>
     </footer>

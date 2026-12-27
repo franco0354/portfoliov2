@@ -1,6 +1,6 @@
 <CaseSection index="01" title="Problem">
 
-ReboluZyon started as a solo third-person zombie survival game set in a collapsed 2036 Philippine city. Shipping the Unity 6 build was only half the problem — players also needed a fast, self-hosted destination to understand the world, compare game modes and download the Windows build directly without jumping through cluttered storefront pages.
+ReboluZyon is a third-person zombie survival game set in a collapsed 2036 Philippine city. Keeping combat frame times steady across escalating enemy waves was only half the work. Players also needed a fast, self-hosted destination to inspect the world, compare modes and grab the Windows build directly.
 
 </CaseSection>
 
@@ -8,8 +8,8 @@ ReboluZyon started as a solo third-person zombie survival game set in a collapse
 
 <ReboluzyonSystemsDiagram />
 
-- **Game architecture (Unity 6 & C#):** Built modular runtime managers for `PlayerController` + `ThirdPersonCamera`, pooled undead waves (`ZombieSpawner` + `RoundManager`), rival AI combatants (`RivalSurvivorSpawner` + `BattleRoyaleHUD`), dynamic house loot spawners, 67 ambush trigger zones and an overhead `MinimapCamera` HUD.
-- **Bilingual web showcase (Next.js & TypeScript):** Built an editorial companion site at `reboluzyon.vercel.app` with instant **Filipino / English (`FIL / EN`)** switching, a classified lore dossier (_Proyekto Bigas_), visual breakdowns of Wave Survival and Battle Royale modes, and a direct Windows/itch.io download flow.
+- **Game architecture (Unity 6 & C#):** Structured modular runtime managers for `PlayerController` and `ThirdPersonCamera`, pooled undead waves (`ZombieSpawner` and `RoundManager`), rival AI combatants (`RivalSurvivorSpawner` and `BattleRoyaleHUD`), house loot spawners, 67 ambush trigger zones and an overhead `MinimapCamera` HUD.
+- **Bilingual web showcase (Next.js & TypeScript):** Created an editorial companion site at `reboluzyon.vercel.app` with instant **Filipino / English (`FIL / EN`)** switching, a classified lore dossier (_Proyekto Bigas_), visual mode breakdowns and direct Windows and itch.io downloads.
 
 </CaseSection>
 
@@ -17,7 +17,7 @@ ReboluZyon started as a solo third-person zombie survival game set in a collapse
 
 <DecisionList>
   <Decision title="Object-pooled enemy spawning" tradeoff="Upfront memory vs. frame stability">
-    Wave Survival spawns escalating clusters of zombies across 20 map spawn points. Pooling enemies instead of calling instantiate/destroy mid-wave eliminated garbage-collection frame spikes during dense combat.
+    Wave Survival spawns escalating clusters of zombies across 20 map spawn points. Pooling enemies instead of calling instantiate and destroy mid-wave eliminated garbage-collection frame spikes during dense combat.
   </Decision>
 
   <Decision title="First-class bilingual copy (FIL / EN)" tradeoff="Authoring effort vs. identity">
@@ -34,7 +34,7 @@ ReboluZyon started as a solo third-person zombie survival game set in a collapse
     {
       label: "Two playable survival modes",
       detail:
-        "Shipped both Wave Survival and Battle Royale modes in Unity 6 with third-person combat, scavenging and a live tactical minimap.",
+        "Completed both Wave Survival and Battle Royale modes in Unity 6 with third-person combat, scavenging and a live tactical minimap.",
     },
     {
       label: "Direct distribution portal",

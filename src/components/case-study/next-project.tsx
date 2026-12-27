@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
+import { FlipButton } from "@/components/ui/button";
 import { ArrowRight } from "@/components/ui/icons";
+import { AnimatedArrowIcon } from "@/components/ui/motion/animate-icon";
+import { TextCascade } from "@/components/ui/motion/text-animation";
 import { NavLink } from "@/components/ui/nav-link";
 import { isPlaceholderMedia, type WorkItem } from "@/content/work";
 
@@ -19,7 +22,7 @@ export function NextProject({ item, currentSlug }: { item: WorkItem; currentSlug
           href={`/work/${item.slug}`}
           data-cursor="View →"
           data-reveal
-          className="group grid-layout items-center gap-y-8"
+          className="group grid-layout items-center gap-y-8 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink"
         >
           <div className="col-span-full space-y-4 lg:col-span-7">
             <p className="label-mono text-muted">
@@ -27,13 +30,35 @@ export function NextProject({ item, currentSlug }: { item: WorkItem; currentSlug
             </p>
             <div className="flex items-baseline gap-5">
               <h2 className="font-display text-h2 font-medium text-fg transition-transform duration-[var(--dur-row)] ease-[var(--ease-out-expo)] motion-safe:group-focus-visible:translate-x-2 motion-safe:fine:group-hover:translate-x-2">
-                {item.title}
+                <TextCascade text={item.title} animateOnHover />
               </h2>
-              <ArrowRight className="size-7 shrink-0 text-muted transition-[transform,color] duration-[var(--dur-row)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-2 sm:size-10 fine:group-hover:text-accent-ink motion-safe:fine:group-hover:translate-x-2" />
+              <AnimatedArrowIcon
+                direction="right"
+                className="shrink-0 text-muted transition-[transform,color] duration-[var(--dur-row)] ease-[var(--ease-out-expo)] group-focus-visible:text-accent-ink motion-safe:group-focus-visible:translate-x-2 fine:group-hover:text-accent-ink motion-safe:fine:group-hover:translate-x-2 [&_svg]:size-7 sm:[&_svg]:size-10"
+              />
             </div>
             <p className="label-mono text-muted">
               {item.role} · {item.year} · {item.stack.slice(0, 3).join(" · ")}
             </p>
+            <div className="pt-1">
+              <FlipButton
+                asChild
+                variant="outline"
+                size="sm"
+                front={
+                  <span className="inline-flex items-center gap-2">
+                    <span>Read case study</span>
+                    <ArrowRight className="size-3.5 text-accent-ink" />
+                  </span>
+                }
+                back={
+                  <span className="inline-flex items-center gap-2 text-fg">
+                    <span>Open case study</span>
+                    <ArrowRight className="size-3.5 text-accent-ink" />
+                  </span>
+                }
+              />
+            </div>
           </div>
 
           <div className="col-span-full overflow-hidden rounded-md border border-line bg-surface lg:col-span-4 lg:col-start-9">

@@ -10,27 +10,27 @@ export type Fact = {
 export const aboutPortrait = portraitImage;
 
 export const about = {
-  heading: "Multi-tenant dashboards, dbt pipelines, and real-time mobile.",
-  lead: "Most of my week goes into keeping multi-tenant analytics fast, isolating client data at the query layer, and shipping interfaces teams open every day.",
+  heading: "Model the data first. Keep the interface calm.",
+  lead: "I work best owning a feature from schema to screen, paying a small modeling cost upfront instead of patching runtime workarounds later.",
   paragraphs: [
-    "Right now I work remotely as a Web Developer at Enrolla (Australia), building multi-tenant enrollment marketing analytics on Next.js, TypeScript, Supabase, Fivetran, BigQuery and dbt. Before Enrolla, I shipped real-time React Native and Firestore features at SnapTrail.",
-    "I studied Computer Science at Immaculate College Institution (Major in Software Engineering, Minor in Data Science, GWA 1.50). I'd rather pay a small modeling cost upfront than debug runtime workarounds later — whether that means pre-aggregating ad data into dbt marts before the UI queries BigQuery, or object-pooling enemy waves in ReboluZyon so dense combat never drops a frame.",
+    "In March 2026 I paused my Computer Science degree to work full-time in remote production engineering. Working across web products, mobile clients and analytics pipelines taught me that most UI bugs start as unclear data boundaries.",
+    "That habit shows up across my work, whether pre-aggregating ad spend into warehouse marts before a dashboard queries it, or object-pooling enemy waves in ReboluZyon so dense combat holds a steady frame rate.",
   ],
   facts: [
     {
       label: "Current",
-      value: "Web Developer at Enrolla",
-      meta: "Australia · Remote",
+      value: "Software Engineer at Enrolla",
+      meta: "Enrollment Analytics (EdTech) · Australia · Remote",
     },
     {
       label: "Education",
-      value: "BS Computer Science",
-      meta: "Immaculate College Institution · GWA 1.50",
+      value: "BS Computer Science Coursework (2nd-Year Standing)",
+      meta: "Immaculate College Institution · Jul 2023 — Mar 2026 · 1.50 / 1.00 GWA (1.00 = highest)",
     },
     {
       label: "Award",
       value: "1st Place, Blitz Programming Competition",
-      meta: "CCSIT IT Summit · Apr 2025",
+      meta: "CCSIT IT Summit · vs. 2nd–4th year CS/IT students · Apr 2025",
     },
     {
       label: "Research",

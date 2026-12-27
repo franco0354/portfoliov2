@@ -33,10 +33,6 @@ export function siteJsonLd(): JsonLd {
           name: profile.currentCompany.name,
           url: profile.currentCompany.url,
         },
-        alumniOf: {
-          "@type": "CollegeOrUniversity",
-          name: "Immaculate College Institution",
-        },
         knowsAbout: [
           "TypeScript",
           "React",
@@ -44,10 +40,12 @@ export function siteJsonLd(): JsonLd {
           "React Native",
           "Node.js",
           "Supabase",
+          "PostgreSQL",
           "Firebase",
           "BigQuery",
           "dbt",
           "Fivetran",
+          "Analytics Engineering",
         ],
         sameAs: profile.socials.map((s) => s.href),
       },

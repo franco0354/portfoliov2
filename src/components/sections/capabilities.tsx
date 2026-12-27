@@ -1,10 +1,16 @@
+import dynamic from "next/dynamic";
 import { RevealScope } from "@/components/ui/reveal-scope";
 import { SectionHeader } from "@/components/ui/section-header";
 import { capabilityGroups, strongestTools } from "@/content/capabilities";
 
+const CapabilitiesFiles = dynamic(
+  () => import("@/components/sections/capabilities-files").then((mod) => mod.CapabilitiesFiles),
+  { ssr: true },
+);
+
 /**
  * 05 Capabilities. Highlights the 4 primary production tools first, followed by
- * grouped typographic text lists (zero logo soup, zero progress bars).
+ * the interactive `CapabilitiesFiles` stack tree (SSR-rendered, lazy `domMax`).
  */
 export function Capabilities() {
   return (
@@ -29,29 +35,7 @@ export function Capabilities() {
             </p>
           </div>
 
-          <div
-            data-reveal-group
-            className="grid grid-cols-1 gap-x-gutter gap-y-12 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {capabilityGroups.map((group) => (
-              <div key={group.title} data-reveal-item className="border-t border-line pt-5">
-                <div className="mb-6 flex items-baseline justify-between">
-                  <h3 className="font-display text-lead font-medium text-fg">{group.title}</h3>
-                  <span className="label-mono text-muted">{group.index}</span>
-                </div>
-                <ul className="space-y-2.5 text-sm text-muted">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="border-b border-line/60 pb-2.5 text-fg/90 last:border-b-0 last:pb-0"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <CapabilitiesFiles groups={capabilityGroups} />
         </div>
       </RevealScope>
     </section>

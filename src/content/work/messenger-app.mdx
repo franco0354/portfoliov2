@@ -1,8 +1,8 @@
 <CaseSection index="01" title="Problem">
 
-Most demo chat apps stop at appending text rows to a single shared table — skipping conversation membership checks, file upload validation, presence, and a way for reviewers to inspect the full messaging interface without creating an account first.
+Appending text rows to one shared table is easy. Real messaging breaks down around authorization boundaries, disguised file uploads, reconnect state drift and OAuth walls that hide the app from reviewers.
 
-Messenger App was rebuilt from the ground up to pair a calm two-pane web messaging interface with production-style authorization, real-time synchronization and a standalone `/preview` workspace.
+Messenger App pairs a calm two-pane workspace with server-side authorization checks, inspected private attachments and a standalone `/preview` route that works without an account.
 
 </CaseSection>
 
@@ -10,10 +10,10 @@ Messenger App was rebuilt from the ground up to pair a calm two-pane web messagi
 
 <MessengerRealtimeDiagram />
 
-- **Real-time messaging & presence:** Built on **Next.js 15**, **React 19**, **TypeScript** and **Supabase** (`@supabase/ssr`, `@supabase/supabase-js`) using Postgres Changes for messages, reactions and read receipts, **Supabase Broadcast** for live typing indicators, and **Supabase Presence** for online status with automatic reconnect resync.
-- **Direct & group conversations:** Supports 1-on-1 threads and group chats (up to 50 members) with searchable user discovery, pinning, muting, archiving, unread counters, cursor-based pagination, threaded replies, inline editing, soft deletion, emoji reactions and voice note playback.
-- **Hardened API & attachments:** Every `/api/*` route validates payloads with **Zod v4**, enforces per-user sliding-window rate limits, verifies conversation membership before reading or writing, and checks attachment uploads (up to 5 files, 25 MB each) against both MIME allowlists and magic-byte signatures before serving 1-hour private signed URLs.
-- **Editorial UI & `/preview` mode:** Styled with **Tailwind CSS v4** and **Radix UI** primitives across System, Light and Dark themes, including an interactive `/preview` route populated with realistic threads so visitors can test the layout without signing in.
+- **Live sync & presence:** Built on **Next.js 15**, **React 19**, **TypeScript** and **Supabase** (`@supabase/ssr`, `@supabase/supabase-js`) with real-time Postgres Changes for messages, reactions and read receipts. **Supabase Broadcast** handles typing indicators, while **Supabase Presence** tracks online status with automatic reconnect resync.
+- **Direct & group conversations:** Supports 1-on-1 threads and group chats up to 50 members. Includes user search, pinning, muting, archiving, unread counters, cursor pagination, threaded replies, inline editing, soft deletion, emoji reactions and voice note playback.
+- **Hardened API & attachments:** Every `/api/*` route validates payloads with **Zod v4**, applies per-user sliding-window rate limits and checks conversation membership before reads or writes. Attachment uploads (up to 5 files, 25 MB each) pass MIME allowlists and magic-byte inspection before receiving 1-hour private signed URLs.
+- **Editorial UI & `/preview` mode:** Styled with **Tailwind CSS v4** and **Radix UI** primitives across System, Light and Dark themes. The `/preview` route runs simulated threads so anyone can test the layout without signing in.
 
 </CaseSection>
 
@@ -36,7 +36,7 @@ Messenger App was rebuilt from the ground up to pair a calm two-pane web messagi
 </Decision>
 
   <Decision title="Magic-byte inspection before issuing short-lived signed URLs" tradeoff="Upload validation work vs. storage safety">
-    Checking file extensions or client MIME headers alone lets disguised payloads slip into shared storage. Validating uploads against both MIME allowlists and magic-byte signatures before serving 1-hour private signed URLs adds upload handler logic, but keeps attachment access scoped to conversation participants.
+    Checking file extensions or client MIME headers alone lets disguised payloads slip into shared storage. Validating uploads against both MIME allowlists and magic-byte signatures before serving 1-hour private signed URLs adds upload handler logic, keeping attachment access scoped to conversation participants.
   </Decision>
 </DecisionList>
 
@@ -47,14 +47,14 @@ Messenger App was rebuilt from the ground up to pair a calm two-pane web messagi
 <OutcomeList
   items={[
     {
-      label: "Full-stack real-time workspace",
+      label: "Full-stack messaging workspace",
       detail:
-        "Shipped direct and group messaging, Broadcast typing indicators, Presence status, threaded replies, reactions, voice note playback and adaptive themes live on Vercel.",
+        "Unified direct and group threads, Broadcast typing indicators, Presence status, threaded replies, reactions, voice notes and adaptive themes on Vercel.",
     },
     {
       label: "Validated media & security headers",
       detail:
-        "Implemented magic-byte attachment verification, 1-hour signed Storage URLs, per-user rate limiting, OAuth PKCE callback checks and strict HTTP security headers.",
+        "Enforced magic-byte attachment checks, 1-hour signed Storage URLs, per-user rate limits, OAuth PKCE callback validation and strict HTTP security headers.",
     },
     {
       label: "Open-source reference",

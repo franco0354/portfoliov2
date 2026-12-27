@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 import { loadOgFonts } from "@/lib/og-fonts";
 
-export const alt = `${profile.name} — ${profile.role}`;
+export const alt = `${profile.name} · ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -91,7 +91,7 @@ export default async function OpenGraphImage() {
         }}
       >
         <span style={{ color: "#EDEDEC" }}>{profile.role}</span>
-        <span>Next.js · TypeScript · Supabase · BigQuery · dbt</span>
+        <span>TypeScript · Next.js · Supabase · BigQuery · Fivetran · dbt</span>
         <span>francogregorio.com</span>
       </div>
     </div>,

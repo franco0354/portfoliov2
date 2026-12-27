@@ -12,7 +12,10 @@ export function CommandPaletteHost() {
   const { paletteOpen, setPaletteOpen } = useUi();
   const [requested, setRequested] = useState(false);
 
-  useHotkey({ key: "k", mod: true }, () => setPaletteOpen(!paletteOpen));
+  useHotkey({ key: "k", mod: true }, () => {
+    setRequested(true);
+    setPaletteOpen((prev) => !prev);
+  });
 
   useEffect(() => {
     if (paletteOpen) setRequested(true);

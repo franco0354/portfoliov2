@@ -75,19 +75,20 @@ export const workItems: WorkItem[] = [
     index: "01",
     title: "Enrolla Analytics",
     year: "2026",
-    updated: "2026-12-23",
-    role: "Web Developer",
+    updated: "2026-12-26",
+    role: "Software Engineer",
     team: "Enrolla Engineering (AU · Remote)",
-    timeline: "April 2026 — Present",
+    timeline: "Apr 2026 — Present",
     summary:
-      "Multi-tenant enrollment marketing analytics platform tracking Google and Meta ad spend, leads and campaign pacing on a Fivetran, BigQuery and dbt pipeline.",
-    // Drafted from existing work.ts + enrolla-analytics.mdx — owner to review
+      "Multi-tenant enrollment marketing platform unifying Google Ads and Meta Ads spend, lead volume and campaign pacing for Australian colleges.",
+    seoDescription:
+      "How Enrolla Analytics isolates college ad spend and lead pacing in Next.js, Supabase and BigQuery with scheduled dbt marts and passwordless auth.",
     glance: {
       problem:
-        "Colleges reconciled Google and Meta ad spend, leads and pacing across separate managers and spreadsheets while needing strict tenant data isolation.",
-      role: "Built the Fivetran-BigQuery-dbt pipeline, passwordless Supabase + Resend email-code auth, server-enforced tenant scoping and Next.js/Zustand views.",
+        "Colleges reconciled Google and Meta ad spend, leads and pacing across separate ad managers and spreadsheets without tenant boundaries.",
+      role: "Engineered the ad ingestion models, passwordless Supabase and Resend email-code sign-in, server-enforced tenant filters and Next.js reporting views.",
       outcome:
-        "Shipped unified cross-channel reporting with production multi-tenant isolation and modular dbt marts replacing raw-table lookups. Client metrics remain confidential.",
+        "Replaced raw-table queries with tenant-scoped dbt marts powering unified cross-channel pacing views. Client metrics remain confidential.",
     },
     stack: [
       "Next.js",
@@ -102,80 +103,29 @@ export const workItems: WorkItem[] = [
     keywords: ["enrollment", "analytics", "edtech"],
     // TODO(franco): add screenshot — swap `analyticsCover` for an anonymized campaign pacing & spend dashboard (and keep this login screen last in work-gallery.ts)
     cover: analyticsCover,
-    coverAlt: "Enrolla Analytics passwordless sign-in screen for college marketing teams",
+    coverAlt:
+      "Enrolla Analytics passwordless email-code sign-in screen scoped to college marketing teams",
     live: "https://analytics.enrolla.com/",
   },
   {
-    slug: "reboluzyon",
-    index: "02",
-    title: "ReboluZyon",
-    year: "2026",
-    updated: "2026-12-25",
-    role: "Solo · Game & Web",
-    team: "Solo",
-    timeline: "2026",
-    summary:
-      "Third-person zombie survival game built in Unity 6 with Wave Survival and Battle Royale modes, paired with a bilingual (FIL/EN) Next.js web dossier and download portal.",
-    seoDescription:
-      "Third-person zombie survival game in Unity 6 with Wave Survival and Battle Royale modes, paired with a bilingual (FIL/EN) Next.js dossier and download portal.",
-    // Drafted from existing work.ts + reboluzyon.mdx — owner to review
-    glance: {
-      problem:
-        "Players needed to understand a solo Unity 6 survival game's world and modes and download the Windows build without cluttered storefront pages.",
-      role: "Solo developer for both Unity 6 C# gameplay managers and the bilingual (FIL/EN) Next.js web dossier and download portal.",
-      outcome:
-        "Shipped Wave Survival and Battle Royale modes with object-pooled spawning, plus a direct one-click Windows/itch.io download site.",
-    },
-    stack: ["Unity 6", "C#", "Next.js", "TypeScript", "Tailwind CSS"],
-    cover: reboluzyonCover,
-    coverAlt: "ReboluZyon web showcase landing screen in English",
-    live: "https://reboluzyon.vercel.app/",
-  },
-  {
-    slug: "pinoy-code-x",
-    index: "03",
-    title: "Pinoy Code X",
-    year: "2024",
-    updated: "2026-12-23",
-    role: "Solo · Full-Stack",
-    team: "Solo",
-    timeline: "2024",
-    summary:
-      "Curated developer resource directory organizing UI libraries, code snippets, roadmaps, icon packs, databases and hosting tools behind Supabase OAuth.",
-    // Drafted from existing work.ts + pinoy-code-x.mdx — owner to review
-    glance: {
-      problem:
-        "Junior developers and students kept scattered bookmarks for UI libraries, snippets, roadmaps, icon packs, databases and hosting tools.",
-      role: "Solo full-stack build covering taxonomy design, Supabase Email/Google/Facebook OAuth, structured resource storage and responsive Next.js UI.",
-      outcome:
-        "Launched a searchable seven-category developer resource catalog with multi-provider Supabase authentication, deployed live on Vercel.",
-    },
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    // TODO(franco): add screenshot — replace `pinoyCodeXCover` (currently shows '0' category counts) with a populated directory screenshot showing non-zero counts
-    cover: pinoyCodeXCover,
-    coverAlt: "Pinoy Code X login and categorized developer resource overview",
-    live: "https://pinoycodex.vercel.app/",
-  },
-  {
     slug: "messenger-app",
-    index: "04",
+    index: "02",
     title: "Messenger App",
     year: "2026",
-    updated: "2026-12-25",
-    role: "Solo · Full-Stack",
+    updated: "2026-12-26",
+    role: "Full-Stack",
     team: "Solo",
     timeline: "2026",
     summary:
-      "Real-time messaging web app with direct and group conversations, Supabase Broadcast typing indicators, presence, voice notes, reactions and signed file attachments.",
+      "Real-time web messaging workspace with direct and group threads, Broadcast typing indicators, Presence status, voice notes, reactions and signed attachments.",
     seoDescription:
-      "Real-time messaging web app with direct and group chat, Supabase Broadcast typing indicators, presence, voice notes, reactions and signed file attachments.",
-    // Drafted from existing work.ts + messenger-app.mdx — owner to review
+      "Open-source Next.js 15 and Supabase chat workspace featuring Postgres RLS, Broadcast typing, Presence, magic-byte file checks and a /preview mode.",
     glance: {
       problem:
-        "Demo chat apps skip membership checks, upload validation, presence and an unauthenticated way for reviewers to inspect the full UI.",
-      role: "Solo Next.js 15 and Supabase build covering Realtime messaging, hardened API routes, magic-byte upload checks and standalone /preview mode.",
+        "Most demo chat apps skip conversation membership guards, upload inspection, online presence and an unauthenticated preview for reviewers.",
+      role: "Designed the Next.js 15 interface, hardened Route Handlers with Zod v4, magic-byte upload checks and the standalone /preview shell.",
       outcome:
-        "Shipped direct/group chat, Broadcast typing, Presence, signed 1-hour attachments, rate limits and open-source Next.js 15 + Supabase code on Vercel.",
+        "Delivered direct and group messaging, Broadcast typing, Presence, 1-hour signed attachments and rate-limited open-source code on Vercel.",
     },
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Radix UI", "Zod"],
     cover: messengerCover,
@@ -185,25 +135,75 @@ export const workItems: WorkItem[] = [
     github: githubRepo("messanger-app"),
   },
   {
+    slug: "pinoy-code-x",
+    index: "03",
+    title: "Pinoy Code X",
+    year: "2024",
+    updated: "2026-12-23",
+    role: "Full-Stack",
+    team: "Solo",
+    timeline: "2024",
+    summary:
+      "Searchable developer directory organizing UI libraries, code snippets, roadmaps, icon packs, databases and hosting tools behind Supabase OAuth.",
+    seoDescription:
+      "Seven-category developer resource catalog built with Next.js, TypeScript and Supabase OAuth for Email, Google and Facebook authentication.",
+    glance: {
+      problem:
+        "Students and junior developers kept scattered browser bookmarks across UI kits, snippets, icons, databases and hosting tools.",
+      role: "Architected the seven-category taxonomy, Email, Google and Facebook OAuth flows in Supabase and the responsive Next.js catalog.",
+      outcome:
+        "Launched a categorized developer hub with multi-provider Supabase authentication, deployed live on Vercel.",
+    },
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    // TODO(franco): add screenshot — replace `pinoyCodeXCover` (currently shows '0' category counts) with a populated directory screenshot showing non-zero counts
+    cover: pinoyCodeXCover,
+    coverAlt: "Pinoy Code X login and categorized developer resource overview",
+    live: "https://pinoycodex.vercel.app/",
+  },
+  {
+    slug: "reboluzyon",
+    index: "04",
+    title: "ReboluZyon",
+    year: "2026",
+    updated: "2026-12-25",
+    role: "Game & Web",
+    team: "Solo",
+    timeline: "2026",
+    summary:
+      "Third-person zombie survival game in Unity 6 with Wave Survival and Battle Royale modes, paired with a bilingual (FIL/EN) Next.js dossier and download portal.",
+    seoDescription:
+      "Unity 6 C# zombie survival game set in 2036 Manila with Wave Survival, Battle Royale and a bilingual (FIL/EN) Next.js web dossier and Windows build.",
+    glance: {
+      problem:
+        "Players needed a clear guide to the game's world and modes plus a direct Windows download without cluttered storefront pages.",
+      role: "Programmed the Unity 6 C# combat, spawning and AI managers alongside the bilingual (FIL/EN) Next.js web dossier and download portal.",
+      outcome:
+        "Released Wave Survival and Battle Royale with object-pooled enemy waves and one-click Windows and itch.io distribution.",
+    },
+    stack: ["Unity 6", "C#", "Next.js", "TypeScript", "Tailwind CSS"],
+    cover: reboluzyonCover,
+    coverAlt: "ReboluZyon web showcase landing screen in English",
+    live: "https://reboluzyon.vercel.app/",
+  },
+  {
     slug: "weather-dashboard",
     index: "05",
     title: "Atmos",
     year: "2026",
     updated: "2026-12-25",
-    role: "Solo · Frontend",
+    role: "Frontend",
     team: "Solo",
     timeline: "2026",
     summary:
-      "Swiss-editorial weather instrument delivering 48-hour SVG temperature curves, 10-day forecasts, an 8-cell atmospheric telemetry grid, lifestyle guidance and live RainViewer radar maps.",
+      "Swiss-editorial weather instrument with 48-hour SVG temperature curves, 10-day forecasts, an 8-cell telemetry grid, lifestyle guidance and live RainViewer radar maps.",
     seoDescription:
-      "Swiss-editorial weather app with 48-hour SVG temperature curves, 10-day forecasts, 8-cell atmospheric telemetry, lifestyle insights and live RainViewer radar.",
-    // Drafted from existing work.ts + weather-dashboard.mdx — owner to review
+      "Keyless React weather dashboard powered by Open-Meteo and RainViewer radar, with instant unit switching, 10-minute offline caching and Jest tests.",
     glance: {
       problem:
-        "Consumer weather apps crowd forecasts behind gradients, ads and repeated API requests whenever users switch units or revisit saved cities.",
-      role: "Solo React 19 and Tailwind build covering SVG temperature curves, 8-cell telemetry, Leaflet/RainViewer radar, provider abstraction and Jest tests.",
+        "Consumer weather apps bury forecasts behind gradients, ads and repeated API calls whenever users toggle units or revisit saved cities.",
+      role: "Implemented the React 19 telemetry UI, SVG curves, Leaflet and RainViewer radar, swappable weather provider layer and Jest unit tests.",
       outcome:
-        "Deployed keyless live telemetry at atweather.vercel.app with zero-refetch unit switching, 10-minute TTL offline caching and tested conversion math.",
+        "Deployed keyless forecasting at atweather.vercel.app with zero-refetch unit switching, 10-minute TTL offline caching and tested conversion math.",
     },
     stack: ["React", "Tailwind CSS", "Leaflet", "Open-Meteo", "RainViewer"],
     keywords: ["weather"],
@@ -219,18 +219,19 @@ export const workItems: WorkItem[] = [
     title: "Folio",
     year: "2026",
     updated: "2026-12-25",
-    role: "Solo · Frontend",
+    role: "Frontend",
     team: "Solo",
     timeline: "2026",
     summary:
-      "Local-first, keyboard-driven daily task manager with natural-language date parsing, inline #list tagging, subtasks, 50-step undo/redo history and JSON backup.",
-    // Drafted from existing work.ts + todo-list.mdx — owner to review
+      "Local-first, keyboard-driven task manager with plain-English date parsing, inline #list tags, subtasks, 50-step undo/redo history and JSON backup.",
+    seoDescription:
+      "Zero-account React and TypeScript daily workspace with custom date and #list parsing, keyboard shortcuts, 50-step undo/redo and Vitest coverage.",
     glance: {
       problem:
-        "Task apps lock basic capture behind account walls, slow cloud sync round-trips and multi-click date pickers.",
-      role: "Solo React 19, TypeScript and Vite 6 build covering pure reducer state, custom date/#list parsing, keyboard shortcuts and Vitest tests.",
+        "Task apps gate basic capture behind account walls, slow cloud sync round-trips and multi-click date pickers.",
+      role: "Wrote the React 19 and TypeScript reducer state, zero-dependency date and #list parser, keyboard shortcuts and Vitest test suite.",
       outcome:
-        "Shipped a local-first daily workspace with 50-step undo/redo, JSON backup, warm paper-and-ink themes and Vitest/Testing Library coverage on Vercel.",
+        "Published a browser-stored daily workspace with 50-step undo/redo, JSON export/import and warm paper-and-ink themes on Vercel.",
     },
     stack: ["React", "TypeScript", "Vite", "Vitest"],
     keywords: ["todo", "tasks"],
