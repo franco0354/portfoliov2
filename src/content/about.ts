@@ -25,7 +25,7 @@ export const about = {
     {
       label: "Education",
       value: "BS Computer Science Coursework (2nd-Year Standing)",
-      meta: "Immaculate College Institution · Jul 2023 — Mar 2026 · 1.50 / 1.00 GWA (1.00 = highest)",
+      meta: "Immaculate College Institution · Major: Software Engineering, Minor: Data Science · Jul 2023 — Mar 2026 · 1.50 / 1.00 GWA (1.00 = highest; Dean's List equivalent)",
     },
     {
       label: "Award",
