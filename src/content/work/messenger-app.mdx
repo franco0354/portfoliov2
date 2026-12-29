@@ -19,8 +19,6 @@ Messenger App pairs a calm two-pane workspace with server-side authorization che
 
 <CaseSection index="03" title="Key Decisions & Trade-offs">
 
-{/* TODO(franco): verify helper names (`requireAuth` / `requireParticipant`), group/attachment limits (50 members, 5 files / 25 MB, 1-hour signed URLs), and `/preview` claims match github.com/franco0354/messanger-app */}
-
 <DecisionList>
   <Decision title="Defense-in-depth route checks alongside RLS" tradeoff="Extra server logic vs. IDOR safety">
     Row Level Security protects tables in Postgres, while explicit server-side `requireAuth()` and `requireParticipant()` guards on every Route Handler reject unauthorized conversation reads, edits or signed-URL requests before touching storage or RPCs.

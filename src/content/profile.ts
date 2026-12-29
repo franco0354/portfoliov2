@@ -42,7 +42,7 @@ export const profile = {
   url: "https://francogregorio.com",
   resume: "/FrancoGregorioResume.pdf",
   /** Last profile / résumé content update (ISO YYYY-MM-DD) for sitemap lastModified. */
-  updated: "2026-12-26",
+  updated: "2026-12-29",
   socials: [
     { label: "GitHub", handle: GITHUB_HANDLE, href: GITHUB_URL },
     {

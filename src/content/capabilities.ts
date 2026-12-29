@@ -15,7 +15,7 @@ export const capabilityGroups: CapabilityGroup[] = [
   {
     index: "01",
     title: "Frontend",
-    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Zustand", "shadcn/ui"],
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Zustand", "shadcn/ui", "Radix UI"],
   },
   {
     index: "02",
